@@ -107,6 +107,21 @@ function copyToDist(rel) {
   fs.mkdirSync(path.dirname(dest), { recursive: true });
   fs.copyFileSync(src, dest);
 }
+function copyDirToDist(rel) {
+  const src = path.join(ROOT, rel);
+  if (!fs.existsSync(src)) return;
+  const dest = path.join(DIST, rel);
+  fs.mkdirSync(dest, { recursive: true });
+  fs.readdirSync(src).forEach(function (name) {
+    const s = path.join(src, name), d = path.join(dest, name);
+    if (fs.statSync(s).isDirectory()) {
+      fs.mkdirSync(d, { recursive: true });
+      fs.readdirSync(s).forEach(function (n) { fs.copyFileSync(path.join(s, n), path.join(d, n)); });
+    } else {
+      fs.copyFileSync(s, d);
+    }
+  });
+}
 function fail(msg) {
   console.error('[build.js] 错误：' + msg);
   process.exit(1);
@@ -336,6 +351,18 @@ function renderMarkdown(md) {
       listType = 'ol'; listItems.push(m[1]); continue;
     }
     if (listType) flushList();
+    if ((m = line.match(/^!\[([^\]]*)\]\(([^)\s]+)\)$/))) {
+      flushPara();
+      const cap = m[1].trim(), src = m[2].trim();
+      const safe = /^\.\.\/assets\/images\/[a-z0-9-]+\.(svg|png|jpe?g|webp)$/.test(src) || /^https:\/\/[^\s"']+$/.test(src);
+      if (safe) {
+        out.push('<figure class="post-figure"><img src="' + e(src) + '" alt="' + e(cap || '配图') + '" loading="lazy">' +
+          (cap ? '<figcaption>' + e(cap) + '</figcaption>' : '') + '</figure>');
+      } else {
+        out.push('<p>' + e(cap || src) + '</p>');
+      }
+      continue;
+    }
     if ((m = line.match(/^\s*>\s?(.*)$/))) {
       flushPara();
       out.push('<blockquote><p>' + renderInline(m[1]) + '</p></blockquote>');
@@ -729,6 +756,7 @@ function main() {
   });
 
   ['assets/style.css', 'assets/app.js', 'favicon.svg', 'README.md', '.nojekyll'].forEach(copyToDist);
+  copyDirToDist('assets/images');
   console.log('[build.js] 构建完成：' + posts.length + ' 篇文章、' + TOOLS.length + ' 个工具页，产物位于 dist/');
 }
 main();

@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 440" width="900" height="440" role="img" aria-label="一次改稿到上线的流程知识卡片">
+  <rect width="900" height="440" fill="#fafaf8"/>
+  <rect x="0.5" y="0.5" width="899" height="439" fill="none" stroke="#d8dcd6"/>
+  <rect x="0" y="0" width="900" height="46" fill="#176459"/>
+  <text x="28" y="29" fill="#ffffff" font-family="system-ui,'Microsoft YaHei',sans-serif" font-size="15" font-weight="600">知识卡片 · 一次改稿到上线</text>
+  <text x="872" y="29" text-anchor="end" fill="#cde5df" font-family="ui-monospace,Consolas,monospace" font-size="11">4 STEPS</text>
+
+  <!-- question -->
+  <rect x="28" y="70" width="844" height="58" rx="6" fill="#f6efe4" stroke="#e2d3bc"/>
+  <rect x="28" y="70" width="4" height="58" rx="2" fill="#8a5a22"/>
+  <text x="48" y="96" fill="#8a5a22" font-family="system-ui,'Microsoft YaHei',sans-serif" font-size="11" font-weight="600">问</text>
+  <text x="48" y="116" fill="#1f2a27" font-family="system-ui,'Microsoft YaHei',sans-serif" font-size="14" font-weight="600">一篇新文章从一句话需求到线上可见，中间到底经过什么？</text>
+
+  <!-- steps -->
+  <g font-family="system-ui,'Microsoft YaHei',sans-serif">
+    <rect x="28" y="152" width="196" height="150" rx="6" fill="#ffffff" stroke="#d8dcd6"/>
+    <rect x="28" y="152" width="196" height="30" rx="6" fill="#e8f1ee"/>
+    <text x="44" y="172" fill="#176459" font-size="11.5" font-weight="600">01  写稿</text>
+    <text x="44" y="206" fill="#1f2a27" font-size="12.5">content/posts/</text>
+    <text x="44" y="228" fill="#66726e" font-size="11.5">front matter 校验</text>
+    <text x="44" y="250" fill="#66726e" font-size="11.5">正文 + 原创配图</text>
+    <text x="44" y="280" fill="#8a5a22" font-size="10.5">人：给方向</text>
+
+    <rect x="244" y="152" width="196" height="150" rx="6" fill="#ffffff" stroke="#d8dcd6"/>
+    <rect x="244" y="152" width="196" height="30" rx="6" fill="#e8f1ee"/>
+    <text x="260" y="172" fill="#176459" font-size="11.5" font-weight="600">02  构建</text>
+    <text x="260" y="206" fill="#1f2a27" font-size="12.5">node build.js</text>
+    <text x="260" y="228" fill="#66726e" font-size="11.5">零依赖，自研 Markdown</text>
+    <text x="260" y="250" fill="#66726e" font-size="11.5">生成 dist/ 全站静态页</text>
+    <text x="260" y="280" fill="#66726e" font-size="10.5">人：不用管</text>
+
+    <rect x="460" y="152" width="196" height="150" rx="6" fill="#ffffff" stroke="#d8dcd6"/>
+    <rect x="460" y="152" width="196" height="30" rx="6" fill="#e8f1ee"/>
+    <text x="476" y="172" fill="#176459" font-size="11.5" font-weight="600">03  校验</text>
+    <text x="476" y="206" fill="#1f2a27" font-size="12.5">72 项检查</text>
+    <text x="476" y="228" fill="#66726e" font-size="11.5">目录 / RSS / sitemap</text>
+    <text x="476" y="250" fill="#66726e" font-size="11.5">链接 / 标题层级 / 资源</text>
+    <text x="476" y="280" fill="#66726e" font-size="10.5">人：不用管</text>
+
+    <rect x="676" y="152" width="196" height="150" rx="6" fill="#ffffff" stroke="#d8dcd6"/>
+    <rect x="676" y="152" width="196" height="30" rx="6" fill="#e8f1ee"/>
+    <text x="692" y="172" fill="#176459" font-size="11.5" font-weight="600">04  上线</text>
+    <text x="692" y="206" fill="#1f2a27" font-size="12.5">push → main</text>
+    <text x="692" y="228" fill="#66726e" font-size="11.5">Actions 自动部署</text>
+    <text x="692" y="250" fill="#66726e" font-size="11.5">GitHub Pages 生效</text>
+    <text x="692" y="280" fill="#8a5a22" font-size="10.5">人：点确认</text>
+  </g>
+  <g stroke="#176459" stroke-width="1.5" fill="none">
+    <path d="M226 227 L240 227 M235 223 L240 227 L235 231"/>
+    <path d="M442 227 L456 227 M451 223 L456 227 L451 231"/>
+    <path d="M658 227 L672 227 M667 223 L672 227 L667 231"/>
+  </g>
+
+  <rect x="28" y="326" width="844" height="76" rx="6" fill="#e8f1ee" stroke="#c6d9d3"/>
+  <text x="48" y="354" fill="#176459" font-family="system-ui,'Microsoft YaHei',sans-serif" font-size="12" font-weight="600">总结</text>
+  <text x="48" y="379" fill="#1f2a27" font-family="system-ui,'Microsoft YaHei',sans-serif" font-size="13.5">人只做两件事：说清楚要什么，在上线前点一下头。剩下的是文件、脚本和权限的事。</text>
+</svg>

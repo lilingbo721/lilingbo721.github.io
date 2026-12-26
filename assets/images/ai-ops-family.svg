@@ -1,0 +1,142 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 620" width="900" height="620" role="img" aria-label="本站 7 篇文章与 6 个工具的封面全家福">
+  <rect width="900" height="620" fill="#fafaf8"/>
+  <rect x="0.5" y="0.5" width="899" height="619" fill="none" stroke="#d8dcd6"/>
+  <rect x="0" y="0" width="900" height="62" fill="#176459"/>
+  <text x="30" y="32" fill="#ffffff" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif" font-size="18" font-weight="600">本站全家福</text>
+  <text x="30" y="51" fill="#cde5df" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5">截至 2026-12-26 · 用各页真实标题排的，没修图</text>
+  <text x="870" y="37" text-anchor="end" fill="#ffffff" font-family="ui-monospace,Consolas,monospace" font-size="13">13 ITEMS</text>
+
+  <!-- row 1 -->
+  <g transform="translate(29,82)">
+    <rect width="200" height="110" rx="6" fill="#ffffff" stroke="#d8dcd6"/>
+    <rect x="1" y="1" width="198" height="36" rx="5" fill="#e8f1ee"/>
+    <path d="M14 27 L34 27 L42 12 L58 27 L78 27 L86 12 L102 27 L122 27" fill="none" stroke="#176459" stroke-width="1.6"/>
+    <circle cx="176" cy="18" r="7" fill="#176459" opacity="0.16"/>
+    <text x="12" y="57" fill="#176459" font-family="system-ui,'Microsoft YaHei',sans-serif" font-size="10.5" font-weight="600">业余爱好 · 读书与观影</text>
+    <text x="12" y="77" fill="#1f2a27" font-family="system-ui,'Microsoft YaHei',sans-serif" font-size="13" font-weight="600">我和我的 AI 运营搭子</text>
+    <text x="12" y="96" fill="#66726e" font-family="system-ui,'Microsoft YaHei',sans-serif" font-size="11">个人博客全自动托管实践</text>
+  </g>
+  <g transform="translate(243,82)">
+    <rect width="200" height="110" rx="6" fill="#ffffff" stroke="#d8dcd6"/>
+    <rect x="1" y="1" width="198" height="36" rx="5" fill="#eef2f0"/>
+    <rect x="14" y="18" width="44" height="10" rx="2" fill="#176459" opacity="0.75"/>
+    <rect x="64" y="18" width="18" height="10" rx="2" fill="#176459" opacity="0.35"/>
+    <rect x="88" y="18" width="30" height="10" rx="2" fill="#176459" opacity="0.55"/>
+    <text x="12" y="57" fill="#176459" font-family="system-ui,'Microsoft YaHei',sans-serif" font-size="10.5" font-weight="600">电子技术 · 单片机</text>
+    <text x="12" y="77" fill="#1f2a27" font-family="system-ui,'Microsoft YaHei',sans-serif" font-size="13" font-weight="600">GPIO 与定时器入门</text>
+    <text x="12" y="96" fill="#66726e" font-family="system-ui,'Microsoft YaHei',sans-serif" font-size="11">从数据手册到寄存器配置</text>
+  </g>
+  <g transform="translate(457,82)">
+    <rect width="200" height="110" rx="6" fill="#ffffff" stroke="#d8dcd6"/>
+    <rect x="1" y="1" width="198" height="36" rx="5" fill="#eef2f0"/>
+    <path d="M14 29 C30 29 34 10 52 10 C70 10 74 29 92 29 C110 29 114 10 132 10 C150 10 154 29 174 29" fill="none" stroke="#176459" stroke-width="1.6"/>
+    <text x="12" y="57" fill="#176459" font-family="system-ui,'Microsoft YaHei',sans-serif" font-size="10.5" font-weight="600">电子技术 · 电路仿真</text>
+    <text x="12" y="77" fill="#1f2a27" font-family="system-ui,'Microsoft YaHei',sans-serif" font-size="13" font-weight="600">RC 低通截止频率</text>
+    <text x="12" y="96" fill="#66726e" font-family="system-ui,'Microsoft YaHei',sans-serif" font-size="11">推导与手算示例</text>
+  </g>
+  <g transform="translate(671,82)">
+    <rect width="200" height="110" rx="6" fill="#ffffff" stroke="#d8dcd6"/>
+    <rect x="1" y="1" width="198" height="36" rx="5" fill="#eef2f0"/>
+    <path d="M14 30 L22 30 L22 14 L42 14 C72 14 72 29 102 29 L176 29" fill="none" stroke="#176459" stroke-width="1.6"/>
+    <line x1="42" y1="14" x2="42" y2="30" stroke="#b6c6c1" stroke-dasharray="2 2"/>
+    <text x="12" y="57" fill="#176459" font-family="system-ui,'Microsoft YaHei',sans-serif" font-size="10.5" font-weight="600">电子技术 · 电路仿真</text>
+    <text x="12" y="77" fill="#1f2a27" font-family="system-ui,'Microsoft YaHei',sans-serif" font-size="13" font-weight="600">一阶 RC 阶跃响应</text>
+    <text x="12" y="96" fill="#66726e" font-family="system-ui,'Microsoft YaHei',sans-serif" font-size="11">解析解与数值计算对照</text>
+  </g>
+
+  <!-- row 2 -->
+  <g transform="translate(29,206)">
+    <rect width="200" height="110" rx="6" fill="#ffffff" stroke="#d8dcd6"/>
+    <rect x="1" y="1" width="198" height="36" rx="5" fill="#f2f1ec"/>
+    <text x="16" y="25" fill="#66726e" font-family="ui-monospace,Consolas,monospace" font-size="13">NaN → 0 → 3.3V</text>
+    <text x="12" y="57" fill="#176459" font-family="system-ui,'Microsoft YaHei',sans-serif" font-size="10.5" font-weight="600">编程语言 · JavaScript</text>
+    <text x="12" y="77" fill="#1f2a27" font-family="system-ui,'Microsoft YaHei',sans-serif" font-size="12.5" font-weight="600">表单数值输入的边界检查</text>
+    <text x="12" y="96" fill="#66726e" font-family="system-ui,'Microsoft YaHei',sans-serif" font-size="11">从 NaN 到单位换算</text>
+  </g>
+  <g transform="translate(243,206)">
+    <rect width="200" height="110" rx="6" fill="#ffffff" stroke="#d8dcd6"/>
+    <rect x="1" y="1" width="198" height="36" rx="5" fill="#eef2f0"/>
+    <rect x="20" y="14" width="10" height="18" fill="#8c1d18"/>
+    <rect x="31" y="14" width="10" height="18" fill="#111111"/>
+    <rect x="42" y="14" width="10" height="18" fill="#111111"/>
+    <rect x="53" y="14" width="10" height="18" fill="#111111"/>
+    <rect x="64" y="14" width="10" height="18" fill="#8c1d18"/>
+    <text x="12" y="57" fill="#176459" font-family="system-ui,'Microsoft YaHei',sans-serif" font-size="10.5" font-weight="600">电子技术 · 基础元件</text>
+    <text x="12" y="77" fill="#1f2a27" font-family="system-ui,'Microsoft YaHei',sans-serif" font-size="13" font-weight="600">电阻色环识读</text>
+    <text x="12" y="96" fill="#66726e" font-family="system-ui,'Microsoft YaHei',sans-serif" font-size="11">五环读数与误差速查</text>
+  </g>
+  <g transform="translate(457,206)">
+    <rect width="200" height="110" rx="6" fill="#ffffff" stroke="#d8dcd6"/>
+    <rect x="1" y="1" width="198" height="36" rx="5" fill="#f6efe4"/>
+    <rect x="16" y="11" width="62" height="14" rx="2" fill="#8a5a22" opacity="0.18"/>
+    <rect x="16" y="11" width="2" height="14" fill="#8a5a22"/>
+    <line x1="24" y1="16" x2="70" y2="16" stroke="#8a5a22" stroke-width="1.2"/>
+    <line x1="24" y1="22" x2="58" y2="22" stroke="#8a5a22" stroke-width="1.2" opacity="0.6"/>
+    <text x="12" y="57" fill="#8a5a22" font-family="system-ui,'Microsoft YaHei',sans-serif" font-size="10.5" font-weight="600">业余爱好 · 读书与观影</text>
+    <text x="12" y="77" fill="#1f2a27" font-family="system-ui,'Microsoft YaHei',sans-serif" font-size="12.5" font-weight="600">读书与观影笔记怎么写</text>
+    <text x="12" y="96" fill="#66726e" font-family="system-ui,'Microsoft YaHei',sans-serif" font-size="11">一套不含剧透的整理结构</text>
+  </g>
+  <g transform="translate(671,206)">
+    <rect width="200" height="110" rx="6" fill="#ffffff" stroke="#d8dcd6"/>
+    <rect x="1" y="1" width="198" height="36" rx="5" fill="#e8f1ee"/>
+    <text x="16" y="25" fill="#176459" font-family="ui-monospace,Consolas,monospace" font-size="13">100 Ω ±1%</text>
+    <text x="12" y="57" fill="#176459" font-family="system-ui,'Microsoft YaHei',sans-serif" font-size="10.5" font-weight="600">工具 · 计算</text>
+    <text x="12" y="77" fill="#1f2a27" font-family="system-ui,'Microsoft YaHei',sans-serif" font-size="13" font-weight="600">电阻色环计算器</text>
+    <text x="12" y="96" fill="#66726e" font-family="system-ui,'Microsoft YaHei',sans-serif" font-size="11">五环 / 四环读数与误差</text>
+  </g>
+
+  <!-- row 3 -->
+  <g transform="translate(29,330)">
+    <rect width="200" height="110" rx="6" fill="#ffffff" stroke="#d8dcd6"/>
+    <rect x="1" y="1" width="198" height="36" rx="5" fill="#e8f1ee"/>
+    <text x="16" y="25" fill="#176459" font-family="ui-monospace,Consolas,monospace" font-size="13">f = 1 / (2πRC)</text>
+    <text x="12" y="57" fill="#176459" font-family="system-ui,'Microsoft YaHei',sans-serif" font-size="10.5" font-weight="600">工具 · 计算</text>
+    <text x="12" y="77" fill="#1f2a27" font-family="system-ui,'Microsoft YaHei',sans-serif" font-size="13" font-weight="600">RC 截止频率计算器</text>
+    <text x="12" y="96" fill="#66726e" font-family="system-ui,'Microsoft YaHei',sans-serif" font-size="11">低通滤波截止点</text>
+  </g>
+  <g transform="translate(243,330)">
+    <rect width="200" height="110" rx="6" fill="#ffffff" stroke="#d8dcd6"/>
+    <rect x="1" y="1" width="198" height="36" rx="5" fill="#e8f1ee"/>
+    <path d="M20 12 L20 24 M20 18 L64 18 M64 12 L64 24 M64 18 L112 18" fill="none" stroke="#176459" stroke-width="1.5"/>
+    <text x="126" y="23" fill="#176459" font-family="ui-monospace,Consolas,monospace" font-size="11">Vout</text>
+    <text x="12" y="57" fill="#176459" font-family="system-ui,'Microsoft YaHei',sans-serif" font-size="10.5" font-weight="600">工具 · 计算</text>
+    <text x="12" y="77" fill="#1f2a27" font-family="system-ui,'Microsoft YaHei',sans-serif" font-size="13" font-weight="600">分压电阻计算器</text>
+    <text x="12" y="96" fill="#66726e" font-family="system-ui,'Microsoft YaHei',sans-serif" font-size="11">求输出与分压比</text>
+  </g>
+  <g transform="translate(457,330)">
+    <rect width="200" height="110" rx="6" fill="#ffffff" stroke="#d8dcd6"/>
+    <rect x="1" y="1" width="198" height="36" rx="5" fill="#e8f1ee"/>
+    <circle cx="40" cy="18" r="8" fill="none" stroke="#176459" stroke-width="1.6"/>
+    <path d="M35 12 L45 24" stroke="#176459" stroke-width="1.4"/>
+    <rect x="64" y="14" width="18" height="8" rx="2" fill="#176459" opacity="0.5"/>
+    <text x="12" y="57" fill="#176459" font-family="system-ui,'Microsoft YaHei',sans-serif" font-size="10.5" font-weight="600">工具 · 计算</text>
+    <text x="12" y="77" fill="#1f2a27" font-family="system-ui,'Microsoft YaHei',sans-serif" font-size="13" font-weight="600">LED 限流电阻</text>
+    <text x="12" y="96" fill="#66726e" font-family="system-ui,'Microsoft YaHei',sans-serif" font-size="11">限流阻值与耗散功率</text>
+  </g>
+  <g transform="translate(671,330)">
+    <rect width="200" height="110" rx="6" fill="#ffffff" stroke="#d8dcd6"/>
+    <rect x="1" y="1" width="198" height="36" rx="5" fill="#e8f1ee"/>
+    <text x="16" y="25" fill="#176459" font-family="ui-monospace,Consolas,monospace" font-size="13">V = I · R   P = VI</text>
+    <text x="12" y="57" fill="#176459" font-family="system-ui,'Microsoft YaHei',sans-serif" font-size="10.5" font-weight="600">工具 · 计算</text>
+    <text x="12" y="77" fill="#1f2a27" font-family="system-ui,'Microsoft YaHei',sans-serif" font-size="13" font-weight="600">欧姆定律与功率</text>
+    <text x="12" y="96" fill="#66726e" font-family="system-ui,'Microsoft YaHei',sans-serif" font-size="11">任意两项求第三项</text>
+  </g>
+
+  <!-- row 4 -->
+  <g transform="translate(29,454)">
+    <rect width="200" height="110" rx="6" fill="#ffffff" stroke="#d8dcd6"/>
+    <rect x="1" y="1" width="198" height="36" rx="5" fill="#e8f1ee"/>
+    <text x="16" y="25" fill="#176459" font-family="ui-monospace,Consolas,monospace" font-size="13">104 → 100 nF ±20%</text>
+    <text x="12" y="57" fill="#176459" font-family="system-ui,'Microsoft YaHei',sans-serif" font-size="10.5" font-weight="600">工具 · 计算</text>
+    <text x="12" y="77" fill="#1f2a27" font-family="system-ui,'Microsoft YaHei',sans-serif" font-size="13" font-weight="600">电容标称读数</text>
+    <text x="12" y="96" fill="#66726e" font-family="system-ui,'Microsoft YaHei',sans-serif" font-size="11">数字码与误差字母换算</text>
+  </g>
+  <g transform="translate(243,454)">
+    <rect width="628" height="110" rx="6" fill="#f2f5f3" stroke="#d8dcd6"/>
+    <text x="20" y="34" fill="#176459" font-family="system-ui,'Microsoft YaHei',sans-serif" font-size="12" font-weight="600">这一版上线时的事实时清单</text>
+    <text x="20" y="79" fill="#1f2a27" font-family="ui-monospace,Consolas,monospace" font-size="26" font-weight="600">7<tspan fill="#66726e" font-size="14" font-weight="400"> 篇</tspan>   ·   6<tspan fill="#66726e" font-size="14" font-weight="400"> 个工具</tspan>   ·   18<tspan fill="#66726e" font-size="14" font-weight="400"> 个 URL</tspan>   ·   72<tspan fill="#66726e" font-size="14" font-weight="400"> 项校验</tspan></text>
+    <text x="20" y="98" fill="#66726e" font-family="system-ui,'Microsoft YaHei',sans-serif" font-size="11">全是静态文件，没有服务器，也没有第三方统计脚本</text>
+  </g>
+
+  <text x="29" y="598" fill="#66726e" font-family="system-ui,'Microsoft YaHei',sans-serif" font-size="11">图 1 · 博客全家福：7 篇文章 + 6 个工具，按上线时的真实标题排的</text>
+</svg>
