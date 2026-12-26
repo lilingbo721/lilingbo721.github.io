@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>lilingbo 的个人空间 · 技术笔记、业余观察与顺手做的小工具</title>
+<title>lilingbo 的个人空间</title>
 <style>:root {
   --bg: #fafaf8;
   --surface: #ffffff;
@@ -24,9 +24,7 @@
 }
 
 * { box-sizing: border-box; }
-
 html { scroll-behavior: smooth; }
-
 body {
   margin: 0;
   background: var(--bg);
@@ -36,10 +34,8 @@ body {
   line-height: 1.75;
   -webkit-font-smoothing: antialiased;
 }
-
 a { color: var(--accent); text-decoration: none; }
 a:hover { color: var(--accent-hover); text-decoration: underline; text-underline-offset: 3px; }
-
 .wrap { max-width: 960px; margin: 0 auto; padding: 0 24px; }
 
 .site-header {
@@ -55,10 +51,10 @@ a:hover { color: var(--accent-hover); text-decoration: underline; text-underline
   align-items: center;
   justify-content: space-between;
   gap: 20px;
-  min-height: 62px;
+  min-height: 60px;
 }
 .brand {
-  font-size: 17px;
+  font-size: 16px;
   font-weight: 600;
   letter-spacing: -0.01em;
   color: var(--text);
@@ -74,107 +70,138 @@ a:hover { color: var(--accent-hover); text-decoration: underline; text-underline
   margin-right: 9px;
   vertical-align: 1px;
 }
-.nav { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
-.nav a {
-  padding: 6px 11px;
-  border-radius: var(--radius-sm);
-  font-size: 14px;
-  color: var(--text-soft);
-}
-.nav a:hover, .nav a.active {
-  background: var(--accent-soft);
-  color: var(--accent);
-  text-decoration: none;
-}
+.nav { display: flex; flex-wrap: nowrap; align-items: center; gap: 3px; }
+.nav a { padding: 6px 11px; border-radius: var(--radius-sm); font-size: 14px; color: var(--text-soft); white-space: nowrap; }
+.nav a:hover, .nav a.active { background: var(--accent-soft); color: var(--accent); text-decoration: none; }
 .nav a.active { font-weight: 600; }
 
-.hero { padding: 56px 0 40px; border-bottom: 1px solid var(--border); }
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: 28px;
+  align-items: center;
+  padding: 38px 0 32px;
+  border-bottom: 1px solid var(--border);
+}
 .hero-eyebrow {
   font-family: var(--mono);
   font-size: 12px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  letter-spacing: 0.06em;
   color: var(--accent);
-  margin: 0 0 14px;
+  margin: 0 0 10px;
 }
-.hero h1 { font-size: 36px; line-height: 1.3; margin: 0 0 12px; letter-spacing: -0.02em; }
-.hero-sub { font-size: 17px; color: var(--text-soft); margin: 0 0 18px; }
-.hero-bio { max-width: 660px; color: var(--text-soft); margin: 0 0 24px; }
+.hero h1 { font-size: 30px; line-height: 1.32; margin: 0 0 10px; letter-spacing: -0.02em; }
+.hero-sub { font-size: 16px; color: var(--text-soft); margin: 0 0 12px; }
+.hero-bio { max-width: 560px; color: var(--text-soft); margin: 0 0 20px; font-size: 14px; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; }
 .btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  padding: 8px 16px;
-  border-radius: var(--radius-sm);
-  border: 1px solid var(--border);
-  background: var(--surface);
-  color: var(--text);
-  font-size: 14px;
-  font-weight: 500;
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 8px 16px; border-radius: var(--radius-sm);
+  border: 1px solid var(--border); background: var(--surface); color: var(--text);
+  font-size: 14px; font-weight: 500;
 }
 .btn:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
 .btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
 .btn-primary:hover { background: var(--accent-hover); color: #fff; }
-
-.epigram {
-  margin-top: 28px;
-  padding: 12px 16px;
-  border-left: 2px solid var(--border);
-  color: var(--text-faint);
-  font-size: 13px;
-  font-style: italic;
-}
-
-.section { padding: 44px 0; border-bottom: 1px solid var(--border); }
-.section:last-of-type { border-bottom: 0; }
-.section-head {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 16px;
-  margin-bottom: 22px;
-}
-.section-head h2 { font-size: 21px; margin: 0; letter-spacing: -0.01em; }
-.section-head .more { font-size: 13px; color: var(--text-soft); }
-
-.cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-.card {
-  display: flex;
-  flex-direction: column;
+.hero-side {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius);
+  padding: 18px 20px;
+}
+.hero-side-title { font-size: 12px; font-weight: 600; color: var(--accent); margin-bottom: 8px; letter-spacing: 0.04em; }
+.hero-side-stats { font-size: 13px; color: var(--text-soft); }
+.hero-side-stats strong { color: var(--text); font-weight: 600; }
+.epigram {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+  color: var(--text-faint);
+  font-size: 12.5px;
+  font-style: italic;
+  line-height: 1.6;
+}
+.notice {
+  display: flex; align-items: baseline; gap: 10px;
+  margin-top: 18px; padding: 10px 14px;
+  background: var(--accent-soft);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-size: 13px; color: var(--text-soft);
+}
+.notice-tag { flex: none; font-size: 11px; font-weight: 600; color: var(--accent); }
+
+.section { padding: 36px 0; border-bottom: 1px solid var(--border); }
+.section:last-of-type { border-bottom: 0; }
+.section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: 18px; }
+.section-head h2 { font-size: 20px; margin: 0; letter-spacing: -0.01em; }
+.section-head .more { font-size: 13px; color: var(--text-soft); }
+
+.cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.card {
+  display: flex; flex-direction: column;
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
   padding: 20px;
   transition: border-color 0.15s ease, transform 0.15s ease;
 }
 .card:hover { border-color: var(--accent); transform: translateY(-2px); text-decoration: none; }
 .card-tag {
-  font-family: var(--mono);
-  font-size: 11px;
-  color: var(--accent);
-  background: var(--accent-soft);
-  align-self: flex-start;
-  padding: 2px 8px;
-  border-radius: 4px;
-  margin-bottom: 12px;
+  font-family: var(--mono); font-size: 11px; color: var(--accent); background: var(--accent-soft);
+  align-self: flex-start; padding: 2px 8px; border-radius: 4px; margin-bottom: 12px;
 }
 .card-tag.warm { color: var(--warm); background: var(--warm-soft); }
 .card h3 { font-size: 17px; margin: 0 0 6px; color: var(--text); }
+.card h3 a { color: var(--text); }
+.card h3 a:hover { color: var(--accent); text-decoration: none; }
 .card p { font-size: 13px; color: var(--text-soft); margin: 0 0 14px; }
+.section-list { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+.section-list a {
+  display: inline-flex; align-items: center; gap: 5px;
+  font-size: 12px; color: var(--text-soft);
+  border: 1px solid var(--border); border-radius: 4px; padding: 3px 8px;
+}
+.section-list a:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+.section-list a span { font-family: var(--mono); font-size: 11px; color: var(--text-faint); }
 .card-foot { margin-top: auto; font-size: 12px; color: var(--text-faint); border-top: 1px solid var(--border); padding-top: 12px; }
-.card-foot strong { color: var(--text-soft); font-weight: 500; }
-.tool-links { display: flex; flex-direction: column; gap: 8px; margin-top: auto; padding-top: 12px; border-top: 1px solid var(--border); }
-.tool-links a { font-size: 13px; display: flex; align-items: center; justify-content: space-between; }
-.tool-links a::after { content: "→"; color: var(--text-faint); }
+.card-foot:hover { color: var(--accent); text-decoration: none; }
+
+.tool-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+.tool-chip {
+  display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 2px 10px;
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 14px 16px;
+}
+.tool-chip:hover { border-color: var(--accent); text-decoration: none; }
+.tool-chip strong { font-size: 14px; color: var(--text); font-weight: 600; }
+.tool-chip span { grid-column: 1; font-size: 12px; color: var(--text-faint); }
+.tool-chip i { grid-row: 1 / span 2; grid-column: 2; font-style: normal; color: var(--text-faint); }
+.tool-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; padding-top: 26px; }
+.tool-card {
+  display: flex; flex-direction: column; gap: 6px;
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px;
+}
+.tool-card:hover { border-color: var(--accent); text-decoration: none; }
+.tool-card strong { font-size: 16px; color: var(--text); }
+.tool-card span { font-size: 13px; color: var(--text-soft); }
+.tool-card i { margin-top: auto; padding-top: 10px; font-style: normal; font-size: 13px; color: var(--accent); }
+
+.filter-row { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
+.home-cat-row { margin-bottom: 14px; }
+.cat-tab, .section-btn, .home-cat-btn {
+  border: 1px solid var(--border); background: var(--surface); color: var(--text-soft);
+  border-radius: 20px; padding: 4px 13px; font: inherit; font-size: 12.5px; cursor: pointer;
+}
+.cat-tab:hover, .section-btn:hover, .home-cat-btn:hover,
+.cat-tab.active, .section-btn.active, .home-cat-btn.active {
+  background: var(--accent-soft); border-color: var(--accent); color: var(--accent);
+}
+.cat-tab.active, .home-cat-btn.active { font-weight: 600; }
+.section-btn { border-radius: var(--radius-sm); font-size: 12px; padding: 3px 10px; }
 
 .post-list { display: flex; flex-direction: column; }
 .post-row {
-  display: grid;
-  grid-template-columns: 108px 1fr;
-  gap: 20px;
-  padding: 18px 0;
-  border-bottom: 1px solid var(--border);
+  display: grid; grid-template-columns: 108px 1fr; gap: 20px;
+  padding: 18px 0; border-bottom: 1px solid var(--border);
 }
 .post-row:first-child { border-top: 1px solid var(--border); }
 .post-date { font-family: var(--mono); font-size: 12px; color: var(--text-faint); padding-top: 3px; }
@@ -183,145 +210,131 @@ a:hover { color: var(--accent-hover); text-decoration: underline; text-underline
 .post-main h3 a:hover { color: var(--accent); text-decoration: none; }
 .post-excerpt { font-size: 13.5px; color: var(--text-soft); margin: 0 0 10px; }
 .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 12px; color: var(--text-faint); }
-.cat {
-  color: var(--accent);
-  background: var(--accent-soft);
-  padding: 1px 8px;
-  border-radius: 4px;
-}
+.cat { color: var(--accent); background: var(--accent-soft); padding: 1px 8px; border-radius: 4px; }
 .cat.warm { color: var(--warm); background: var(--warm-soft); }
-.tag {
-  border: 1px solid var(--border);
-  padding: 1px 7px;
-  border-radius: 4px;
-  color: var(--text-soft);
+.section-label { color: var(--text-soft); border: 1px solid var(--border); padding: 1px 7px; border-radius: 4px; }
+.series-label { color: var(--warm); background: var(--warm-soft); padding: 1px 7px; border-radius: 4px; }
+.tag { border: 1px solid var(--border); padding: 1px 7px; border-radius: 4px; color: var(--text-soft); }
+
+.series-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; }
+.series-card {
+  display: flex; justify-content: space-between; align-items: center;
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 12px 14px;
 }
+.series-card:hover { border-color: var(--accent); text-decoration: none; }
+.series-card strong { font-size: 14px; color: var(--text); font-weight: 600; }
+.series-card span { font-size: 12px; color: var(--text-faint); }
 
-.page-head { padding: 44px 0 26px; border-bottom: 1px solid var(--border); }
-.page-head h1 { font-size: 30px; margin: 0 0 8px; letter-spacing: -0.02em; }
-.page-head p { color: var(--text-soft); margin: 0; }
-
-.filters { display: flex; flex-direction: column; gap: 14px; padding: 24px 0; }
+.page-head { padding: 36px 0 22px; border-bottom: 1px solid var(--border); }
+.page-head h1 { font-size: 28px; margin: 0 0 8px; letter-spacing: -0.02em; }
+.page-head p { color: var(--text-soft); margin: 0; font-size: 14px; }
+.filters { display: flex; flex-direction: column; gap: 12px; padding: 22px 0; }
 .search-input {
-  width: 100%;
-  max-width: 420px;
-  padding: 9px 13px;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
-  background: var(--surface);
-  color: var(--text);
-  font: inherit;
-  font-size: 14px;
+  width: 100%; max-width: 420px; padding: 9px 13px;
+  border: 1px solid var(--border); border-radius: var(--radius-sm);
+  background: var(--surface); color: var(--text); font: inherit; font-size: 14px;
 }
 .search-input:focus { outline: 2px solid var(--accent-soft); border-color: var(--accent); }
 .tag-filters { display: flex; flex-wrap: wrap; gap: 7px; }
 .tag-btn {
-  border: 1px solid var(--border);
-  background: var(--surface);
-  color: var(--text-soft);
-  border-radius: 20px;
-  padding: 4px 12px;
-  font: inherit;
-  font-size: 12.5px;
-  cursor: pointer;
+  border: 1px solid var(--border); background: var(--surface); color: var(--text-soft);
+  border-radius: 20px; padding: 4px 12px; font: inherit; font-size: 12.5px; cursor: pointer;
 }
 .tag-btn:hover, .tag-btn.active { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
 .empty { color: var(--text-faint); font-size: 14px; padding: 20px 0; }
 
-.archive-year { padding: 28px 0 8px; }
+.archive-year { padding: 26px 0 8px; }
 .archive-year h2 { font-family: var(--mono); font-size: 19px; color: var(--accent); margin: 0 0 6px; }
 .archive-list { list-style: none; padding: 0; margin: 0; }
-.archive-list li { display: flex; gap: 14px; padding: 8px 0; border-bottom: 1px dashed var(--border); font-size: 14px; }
+.archive-list li { display: flex; flex-wrap: wrap; gap: 14px; padding: 8px 0; border-bottom: 1px dashed var(--border); font-size: 14px; }
 .archive-list .d { font-family: var(--mono); font-size: 12px; color: var(--text-faint); min-width: 86px; padding-top: 2px; }
+.archive-sec { margin-left: auto; font-size: 12px; color: var(--text-faint); }
 
-.article { padding: 44px 0 60px; max-width: 760px; margin: 0 auto; }
-.breadcrumb { font-size: 13px; color: var(--text-faint); margin-bottom: 20px; }
-.article h1 { font-size: 32px; line-height: 1.35; margin: 0 0 14px; letter-spacing: -0.02em; }
-.article-meta { padding-bottom: 24px; border-bottom: 1px solid var(--border); margin-bottom: 30px; }
-.prose h2 { font-size: 21px; margin: 34px 0 12px; padding-top: 8px; }
-.prose h3 { font-size: 17px; margin: 26px 0 10px; }
+.article { padding: 36px 0 56px; }
+.breadcrumb { font-size: 13px; color: var(--text-faint); margin-bottom: 18px; }
+.article h1 { font-size: 30px; line-height: 1.35; margin: 0 0 14px; letter-spacing: -0.02em; }
+.article-meta { padding-bottom: 22px; border-bottom: 1px solid var(--border); margin-bottom: 28px; }
+.article-layout { display: grid; grid-template-columns: minmax(0, 1fr) 190px; gap: 32px; align-items: start; }
+.prose { min-width: 0; max-width: 740px; }
+.prose h2 { font-size: 21px; margin: 32px 0 12px; padding-top: 6px; scroll-margin-top: 80px; }
+.prose h3 { font-size: 17px; margin: 24px 0 10px; scroll-margin-top: 80px; }
 .prose p { margin: 0 0 16px; }
 .prose ul, .prose ol { margin: 0 0 16px; padding-left: 24px; }
 .prose li { margin: 5px 0; }
 .prose blockquote {
-  margin: 20px 0;
-  padding: 8px 18px;
-  border-left: 3px solid var(--accent);
-  background: var(--surface-soft);
-  color: var(--text-soft);
+  margin: 20px 0; padding: 8px 18px;
+  border-left: 3px solid var(--accent); background: var(--surface-soft); color: var(--text-soft);
 }
 .prose blockquote p:last-child { margin-bottom: 0; }
 .prose code {
-  font-family: var(--mono);
-  font-size: 0.88em;
-  background: var(--surface-soft);
-  padding: 2px 5px;
-  border-radius: 4px;
+  font-family: var(--mono); font-size: 0.88em; background: var(--surface-soft);
+  padding: 2px 5px; border-radius: 4px;
 }
-.prose pre {
-  background: #f4f6f5;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
-  padding: 14px 16px;
-  overflow-x: auto;
-  line-height: 1.6;
+.code-block { margin: 20px 0; border: 1px solid var(--border); border-radius: var(--radius-sm); overflow: hidden; background: #f4f6f5; }
+.code-bar {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 5px 10px 5px 14px; border-bottom: 1px solid var(--border);
+  background: var(--surface-soft); font-family: var(--mono); font-size: 11px; color: var(--text-faint);
 }
+.copy-btn {
+  border: 1px solid var(--border); background: var(--surface); color: var(--text-soft);
+  border-radius: 4px; padding: 2px 9px; font: inherit; font-family: var(--sans); font-size: 11px; cursor: pointer;
+}
+.copy-btn:hover { border-color: var(--accent); color: var(--accent); }
+.prose pre { margin: 0; padding: 14px 16px; overflow-x: auto; line-height: 1.6; }
 .prose pre code { background: none; padding: 0; font-size: 13px; }
 .prose hr { border: 0; border-top: 1px solid var(--border); margin: 30px 0; }
-.prose img { max-width: 100%; border-radius: var(--radius-sm); }
-.prose table { width: 100%; border-collapse: collapse; margin: 20px 0; font-size: 13.5px; }
+.prose img { max-width: 100%; border-radius: var(--radius-sm); display: block; margin: 16px 0; }
+.table-wrap { overflow-x: auto; margin: 20px 0; }
+.prose table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
 .prose th, .prose td { border: 1px solid var(--border); padding: 8px 11px; text-align: left; }
 .prose th { background: var(--surface-soft); font-weight: 600; }
+.toc {
+  position: sticky; top: 84px;
+  border-left: 2px solid var(--border); padding-left: 14px; font-size: 12.5px;
+}
+.toc-title { font-weight: 600; color: var(--text); margin-bottom: 8px; }
+.toc ol { list-style: none; padding: 0; margin: 0; }
+.toc li { margin: 5px 0; line-height: 1.5; }
+.toc a { color: var(--text-soft); }
+.toc a:hover { color: var(--accent); text-decoration: none; }
+.toc .toc-l3 { padding-left: 12px; font-size: 12px; }
 .post-nav { display: flex; justify-content: space-between; gap: 16px; margin-top: 44px; padding-top: 24px; border-top: 1px solid var(--border); font-size: 14px; }
 .post-nav a { max-width: 48%; }
 
-.tool-panel { max-width: 720px; margin: 0 auto; padding: 40px 0 60px; }
-.tool-box { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; margin-top: 24px; }
-.field-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; margin-bottom: 18px; }
-.field { display: flex; flex-direction: column; gap: 5px; font-size: 13px; color: var(--text-soft); }
-.field select, .field input {
-  padding: 8px 10px;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
-  background: var(--bg);
-  color: var(--text);
-  font: inherit;
-  font-size: 14px;
-}
-.result {
-  background: var(--accent-soft);
-  border-radius: var(--radius-sm);
-  padding: 16px 18px;
-  font-family: var(--mono);
-  font-size: 15px;
-  color: var(--accent-hover);
-}
-.result small { display: block; font-family: var(--sans); font-size: 12px; color: var(--text-soft); margin-top: 6px; }
-.bands { display: flex; gap: 4px; margin: 16px 0; flex-wrap: wrap; }
-.band { width: 26px; height: 34px; border-radius: 3px; border: 1px solid rgba(0,0,0,0.12); }
-.color-list { font-size: 12px; color: var(--text-faint); margin-top: 14px; line-height: 1.9; }
-
 .info-list { list-style: none; padding: 0; }
-.info-list li { padding: 12px 0; border-bottom: 1px solid var(--border); }
-.info-list strong { display: block; font-size: 14px; margin-bottom: 3px; }
-.info-list span { font-size: 13px; color: var(--text-soft); }
-
-.site-footer { border-top: 1px solid var(--border); padding: 28px 0 40px; color: var(--text-faint); font-size: 12.5px; }
+.info-list li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px; padding: 11px 0; border-bottom: 1px solid var(--border); }
+.info-list li > a { font-size: 14px; font-weight: 500; }
+.info-list li > span { font-size: 12.5px; color: var(--text-faint); }
+.quotes { border-top: 1px solid var(--border); background: var(--surface-soft); padding: 22px 0 26px; }
+.quotes-label { font-size: 12px; font-weight: 600; color: var(--accent); margin-bottom: 8px; }
+.quotes ul { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 13px; color: var(--text-soft); }
+.site-footer { border-top: 1px solid var(--border); padding: 24px 0 36px; color: var(--text-faint); font-size: 12.5px; }
 .footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
 .footer-links { display: flex; gap: 16px; }
 
+@media (max-width: 820px) {
+  .hero { grid-template-columns: 1fr; gap: 18px; }
+  .article-layout { grid-template-columns: 1fr; }
+  .toc { position: static; border-left: 0; border-bottom: 1px solid var(--border); padding: 0 0 12px; margin-bottom: 20px; }
+  .toc ol { display: flex; flex-wrap: wrap; gap: 6px 14px; }
+  .toc .toc-l3 { padding-left: 0; }
+}
 @media (max-width: 720px) {
   .wrap { padding: 0 18px; }
-  .header-inner { flex-direction: column; align-items: flex-start; gap: 8px; padding: 12px 0; }
-  .nav { gap: 2px; }
-  .nav a { padding: 5px 9px; font-size: 13px; }
-  .hero { padding: 36px 0 30px; }
-  .hero h1 { font-size: 28px; }
+  .header-inner { gap: 10px; min-height: 54px; }
+  .brand { font-size: 14px; }
+  .nav { overflow-x: auto; gap: 1px; scrollbar-width: none; }
+  .nav::-webkit-scrollbar { display: none; }
+  .nav a { padding: 5px 8px; font-size: 13px; }
+  .hero { padding: 28px 0 24px; }
+  .hero h1 { font-size: 24px; }
   .cards { grid-template-columns: 1fr; }
   .post-row { grid-template-columns: 1fr; gap: 4px; }
-  .article h1 { font-size: 26px; }
+  .article h1 { font-size: 25px; }
   .post-nav { flex-direction: column; }
   .post-nav a { max-width: 100%; }
+  .archive-sec { margin-left: 0; width: 100%; }
 }
 </style>
 </head>
@@ -329,58 +342,85 @@ a:hover { color: var(--accent-hover); text-decoration: underline; text-underline
 <header class="site-header"><div class="wrap header-inner">
   <a class="brand" href="#home"><span class="brand-mark"></span>lilingbo 的个人空间</a>
   <nav class="nav" id="nav">
-    <a href="#home">首页</a><a href="#posts">文章</a><a href="#archive">归档</a><a href="#tools/resistor">工具</a><a href="#about">关于</a>
+    <a href="#home">首页</a><a href="#posts">文章</a><a href="#archive">归档</a><a href="#tools">工具</a><a href="#about">关于</a>
   </nav>
 </div></header>
 <div id="app"></div>
+<section class="quotes"><div class="wrap"><div class="quotes-label">名言警句</div><ul><li>人之道，为而弗争</li><li>读万卷书，行万里路</li><li>宁静以致远，淡泊以明志</li></ul></div></section>
 <footer class="site-footer"><div class="wrap footer-inner">
   <span>用纯静态文件搭建 · 无需服务器 · 支持 RSS · 单文件离线版 · © 2026 lilingbo</span>
   <span>双击即可打开，无需服务器</span>
 </div></footer>
 <script>
-const DATA = {"site":{"title":"lilingbo 的个人空间","subtitle":"技术笔记、业余观察与顺手做的小工具","author":"lilingbo","bio":"这里存放电子技术、编程与建站方面的笔记，也记录旅行、摄影和读书。文章用 Markdown 写，推送后自动更新上线。","epigram":"Experience is something you don't get until just after you need it.","footer":"用纯静态文件搭建 · 无需服务器 · 支持 RSS","baseUrl":"https://lilingbo721.github.io","links":[{"name":"我的 GitHub","url":"https://github.com/lilingbo721"},{"name":"Markdown 语法速查","url":"https://commonmark.org/help/"}]},"posts":[]};
+const DATA = {"site":{"title":"lilingbo 的个人空间","tagline":"电子技术 · 旅行摄影 · 顺手做的工具","subtitle":"技术笔记、业余观察与顺手做的小工具","author":"lilingbo","identity":"写技术笔记，也记业余观察","bio":"这里存放电子技术、编程与建站方面的笔记，也记录旅行、摄影和读书。文章用 Markdown 写，推送后自动更新上线。","epigram":"Experience is something you don't get until just after you need it.","announcement":"站点刚整理好，文章会陆续补充；页面里的小工具可以直接用。","quotes":["人之道，为而弗争","读万卷书，行万里路","宁静以致远，淡泊以明志"],"footer":"用纯静态文件搭建 · 无需服务器 · 支持 RSS","baseUrl":"https://lilingbo721.github.io","sections":{"专业技术":["电子技术","单片机与嵌入式","仿真与计算","编程语言","建站与网页"],"业余爱好":["旅行游记","摄影与近摄","读书与观影","科技史与历史"]},"tools":[{"name":"电阻色环计算器","url":"tools/resistor.html","desc":"五环读数与误差范围"},{"name":"RC 截止频率计算器","url":"tools/rc-filter.html","desc":"低通滤波 f = 1/(2πRC)"}],"links":[{"name":"我的 GitHub","url":"https://github.com/lilingbo721","desc":"源码与仓库"},{"name":"Markdown 语法速查","url":"https://commonmark.org/help/","desc":"写作参考"}]},"posts":[],"tools":[{"name":"电阻色环计算器","url":"tools/resistor.html","desc":"五环读数与误差范围","key":"resistor"},{"name":"RC 截止频率计算器","url":"tools/rc-filter.html","desc":"低通滤波 f = 1/(2πRC)","key":"rc-filter"}]};
 const SITE = DATA.site, POSTS = DATA.posts;
+const SECTIONS = SITE.sections || {}, CATS = Object.keys(SECTIONS), TOOLS = DATA.tools || [], LINKS = SITE.links || [];
 const app = document.getElementById('app');
-const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const esc = s => String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 const catCls = c => c === '业余爱好' ? ' cat warm' : ' cat';
-let query = '', activeTag = '';
+const state = { category: '', section: '', series: '', tag: '', query: '' };
+const countBy = (c, s) => POSTS.filter(p => p.category === c && (!s || p.section === s)).length;
 
 function row(p) {
-  return '<article class="post-row" data-post-row data-tags="'+esc((p.tags||[]).join('|'))+'" data-search="'+esc(p.title+' '+p.excerpt+' '+(p.tags||[]).join(' ')+' '+p.category+' '+p.html.replace(/<[^>]+>/g,' '))+'">'
+  return '<article class="post-row" data-post-row data-category="'+esc(p.category)+'" data-section="'+esc(p.section||'')+'" data-series="'+esc(p.series||'')+'" data-tags="'+esc((p.tags||[]).join('|'))+'" data-search="'+esc(p.title+' '+p.excerpt+' '+(p.tags||[]).join(' ')+' '+p.category+' '+(p.section||'')+' '+(p.series||'')+' '+p.html.replace(/<[^>]+>/g,' '))+'">'
     +'<div class="post-date">'+esc(p.date)+'</div><div class="post-main">'
     +'<h3><a href="#post/'+p.slug+'">'+esc(p.title)+'</a></h3>'
     +'<p class="post-excerpt">'+esc(p.excerpt)+'</p>'
     +'<div class="meta"><span class="'+catCls(p.category)+'">'+esc(p.category)+'</span>'
+    +(p.section?'<span class="section-label">'+esc(p.section)+'</span>':'')
+    +(p.series?'<span class="series-label">系列：'+esc(p.series)+'</span>':'')
     +(p.tags||[]).map(t=>'<span class="tag">#'+esc(t)+'</span>').join(' ')+'</div></div></article>';
 }
 
 function renderHome() {
-  const tech = POSTS.filter(p=>p.category==='专业技术'), hobby = POSTS.filter(p=>p.category==='业余爱好');
-  const card = (num,title,desc,list,warm) => '<a class="card" href="#posts"><span class="card-tag'+(warm?' warm':'')+'">'+num+'</span><h3>'+title+'</h3><p>'+desc+'</p>'
-    +'<div class="card-foot">'+list.length+' 篇'+(list[0]?' · 最近：<strong>'+esc(list[0].title)+'</strong>':'')+'</div></a>';
+  const card = (cat, num, desc, warm) => '<div class="card">'
+    +'<span class="card-tag'+(warm?' warm':'')+'">'+num+'</span><h3><a href="#posts" data-go-category="'+esc(cat)+'">'+esc(cat)+'</a></h3><p>'+desc+'</p>'
+    +'<div class="section-list">'+(SECTIONS[cat]||[]).map(sec=>'<a href="#posts" data-go-category="'+esc(cat)+'" data-go-section="'+esc(sec)+'">'+esc(sec)+'<span>'+countBy(cat,sec)+'</span></a>').join('')+'</div>'
+    +'<a class="card-foot" href="#posts" data-go-category="'+esc(cat)+'">共 '+countBy(cat)+' 篇 · 进入分类 →</a></div>';
+  const seriesNames = Array.from(new Set(POSTS.map(p=>p.series).filter(Boolean)));
+  const notice = SITE.announcement ? '<div class="wrap"><div class="notice"><span class="notice-tag">公告</span><span>'+esc(SITE.announcement)+'</span></div></div>' : '';
   return '<main class="wrap"><section class="hero">'
-    +'<p class="hero-eyebrow">Personal space · '+esc(SITE.author)+'</p><h1>'+esc(SITE.title)+'</h1>'
-    +'<p class="hero-sub">'+esc(SITE.subtitle)+'</p><p class="hero-bio">'+esc(SITE.bio)+'</p>'
-    +'<div class="hero-actions"><a class="btn btn-primary" href="#posts">阅读文章</a><a class="btn" href="#tools/resistor">打开小工具</a></div>'
-    +'<div class="epigram">'+esc(SITE.epigram)+'</div></section>'
+    +'<div class="hero-main"><p class="hero-eyebrow">'+esc(SITE.identity||SITE.author)+'</p>'
+    +'<h1>'+esc(SITE.tagline||SITE.title)+'</h1><p class="hero-sub">'+esc(SITE.subtitle)+'</p>'
+    +'<p class="hero-bio">'+esc(SITE.bio)+'</p>'
+    +'<div class="hero-actions"><a class="btn btn-primary" href="#posts">阅读文章</a><a class="btn" href="#tools">打开小工具</a></div></div>'
+    +'<aside class="hero-side"><div class="hero-side-title">站点速览</div>'
+    +'<div class="hero-side-stats"><strong>'+POSTS.length+'</strong> 篇文章 · <strong>'+TOOLS.length+'</strong> 个小工具 · <strong>'+CATS.length+'</strong> 个大类</div>'
+    +'<div class="epigram">'+esc(SITE.epigram)+'</div></aside></section>'
+    +notice
     +'<section class="section"><div class="section-head"><h2>分区导航</h2><a class="more" href="#posts">全部文章 →</a></div><div class="cards">'
-    +card('01','专业技术','电子技术、编程与建站笔记',tech,false)
-    +card('02','业余爱好','旅行、摄影与读书记录',hobby,true)
-    +'<div class="card"><span class="card-tag">03</span><h3>工具与资料</h3><p>随手做的在线小工具与常用导航</p><div class="tool-links">'
-    +'<a href="#tools/resistor">电阻色环计算器</a><a href="#tools/rc-filter">RC 截止频率计算器</a></div></div></div></section>'
+    +CATS.map((c,i)=>card(c,String(i+1).padStart(2,'0'),i===0?'电子技术、编程与建站笔记':'旅行、摄影与读书记录',c==='业余爱好')).join('')
+    +'</div></section>'
+    +'<section class="section"><div class="section-head"><h2>在线工具</h2><a class="more" href="#tools">工具索引 →</a></div><div class="tool-strip">'
+    +TOOLS.map(t=>'<a class="tool-chip" href="#tools/'+esc(t.key)+'"><strong>'+esc(t.name)+'</strong><span>'+esc(t.desc||'')+'</span><i>→</i></a>').join('')
+    +'</div></section>'
     +'<section class="section"><div class="section-head"><h2>最新文章</h2><a class="more" href="#archive">按年归档 →</a></div>'
-    +'<div class="post-list">'+(POSTS.length?POSTS.slice(0,5).map(row).join(''):'<p class="empty">还没有文章，第一篇写完就会出现在这里。</p>')+'</div></section>'
-    +'<section class="section"><div class="section-head"><h2>资料导航</h2></div><ul class="info-list">'
-    +(SITE.links||[]).map(l=>'<li><a href="'+esc(l.url)+'">'+esc(l.name)+'</a></li>').join('')+'</ul></section></main>';
+    +'<div class="filter-row home-cat-row"><button type="button" class="home-cat-btn active" data-home-category="">全部</button>'
+    +CATS.map(c=>'<button type="button" class="home-cat-btn" data-home-category="'+esc(c)+'">'+esc(c)+'</button>').join('')+'</div>'
+    +'<div class="post-list" data-home-list>'+(POSTS.length?POSTS.slice(0,5).map(row).join(''):'<p class="empty">还没有文章，第一篇写完就会出现在这里。</p>')+'</div>'
+    +'<p class="empty" id="home-empty" style="display:none">没有匹配的文章。</p></section>'
+    +(seriesNames.length?'<section class="section"><div class="section-head"><h2>专题与系列</h2></div><div class="series-grid">'
+      +seriesNames.map(s=>'<a class="series-card" href="#posts" data-go-series="'+esc(s)+'"><strong>'+esc(s)+'</strong><span>'+POSTS.filter(p=>p.series===s).length+' 篇</span></a>').join('')
+      +'</div></section>':'')
+    +'<section class="section"><div class="section-head"><h2>资料名录</h2></div><ul class="info-list">'
+    +LINKS.map(l=>'<li><a href="'+esc(l.url)+'">'+esc(l.name)+'</a>'+(l.desc?'<span>'+esc(l.desc)+'</span>':'')+'</li>').join('')
+    +'</ul></section></main>';
 }
 
 function renderPosts() {
   const tags = Array.from(new Set(POSTS.flatMap(p=>p.tags||[])));
-  return '<main class="wrap"><div class="page-head"><h1>全部文章</h1><p>共 '+POSTS.length+' 篇 · 输入关键词或按标签筛选</p></div>'
-    +'<div class="filters"><input class="search-input" id="post-search" type="search" placeholder="搜索标题、摘要或正文…" value="'+esc(query)+'">'
-    +'<div class="tag-filters"><button class="tag-btn'+(activeTag?'':' active')+'" data-tag-filter="">全部</button>'
-    +tags.map(t=>'<button class="tag-btn'+(activeTag===t?' active':'')+'" data-tag-filter="'+esc(t)+'">#'+esc(t)+'</button>').join('')+'</div></div>'
-    +'<div class="post-list">'+POSTS.map(row).join('')+'</div><p class="empty" id="filter-empty"'+(POSTS.length?' style="display:none"':'')+'>'+(POSTS.length?'没有匹配的文章。':'还没有文章，等第一篇吧。')+'</p></main>';
+  const allSecs = Array.from(new Set(Object.values(SECTIONS).flat()));
+  return '<main class="wrap"><div class="page-head"><h1>全部文章</h1><p id="posts-summary">共 '+POSTS.length+' 篇 · 按大类、栏目、标签或关键词筛选</p></div>'
+    +'<div class="filters">'
+    +'<div class="filter-row" id="cat-tabs"><button type="button" class="cat-tab'+(state.category?'':' active')+'" data-category="">全部</button>'
+    +CATS.map(c=>'<button type="button" class="cat-tab'+(state.category===c?' active':'')+'" data-category="'+esc(c)+'">'+esc(c)+'</button>').join('')+'</div>'
+    +'<div class="filter-row" id="section-tabs"><button type="button" class="section-btn'+(state.section?'':' active')+'" data-section="">全部栏目</button>'
+    +allSecs.map(s=>'<button type="button" class="section-btn'+(state.section===s?' active':'')+'" data-section="'+esc(s)+'" data-parent="'+esc(CATS.find(c=>(SECTIONS[c]||[]).includes(s))||'')+'">'+esc(s)+'</button>').join('')+'</div>'
+    +'<input class="search-input" id="post-search" type="search" placeholder="搜索标题、摘要或正文…" value="'+esc(state.query)+'">'
+    +'<div class="tag-filters"><button class="tag-btn'+(state.tag?'':' active')+'" data-tag-filter="">全部标签</button>'
+    +tags.map(t=>'<button class="tag-btn'+(state.tag===t?' active':'')+'" data-tag-filter="'+esc(t)+'">#'+esc(t)+'</button>').join('')+'</div></div>'
+    +'<div class="post-list" id="all-post-list">'+POSTS.map(row).join('')+'</div>'
+    +'<p class="empty" id="filter-empty"'+(POSTS.length?' style="display:none"':'')+'>'+(POSTS.length?'没有匹配的文章。':'还没有文章，等第一篇吧。')+'</p></main>';
 }
 
 function renderArchive() {
@@ -388,28 +428,35 @@ function renderArchive() {
   POSTS.forEach(p=>{ const y=p.date.slice(0,4); (years[y]=years[y]||[]).push(p); });
   return '<main class="wrap"><div class="page-head"><h1>归档</h1><p>按年份浏览全部文章</p></div>'
     +(Object.keys(years).sort().reverse().map(y=>'<section class="archive-year"><h2>'+y+'</h2><ul class="archive-list">'
-    +years[y].map(p=>'<li><span class="d">'+esc(p.date.slice(5))+'</span><a href="#post/'+p.slug+'">'+esc(p.title)+'</a></li>').join('')+'</ul></section>').join('')||'<p class="empty">还没有归档文章。</p>')+'</main>';
+    +years[y].map(p=>'<li><span class="d">'+esc(p.date.slice(5))+'</span><a href="#post/'+p.slug+'">'+esc(p.title)+'</a>'
+    +(p.section?'<span class="archive-sec">'+esc(p.category)+' / '+esc(p.section)+'</span>':'')+'</li>').join('')+'</ul></section>').join('')||'<p class="empty">还没有归档文章。</p>')+'</main>';
 }
 
 function renderPost(slug) {
   const idx = POSTS.findIndex(p=>p.slug===slug);
   if (idx < 0) return '<main class="wrap"><div class="page-head"><h1>文章不存在</h1><p><a href="#posts">返回文章列表</a></p></div></main>';
   const p = POSTS[idx];
-  return '<main class="wrap"><article class="article"><div class="breadcrumb"><a href="#home">首页</a> / <a href="#posts">文章</a> / '+esc(p.category)+'</div>'
-    +'<h1>'+esc(p.title)+'</h1><div class="article-meta meta"><span>'+esc(p.date)+'</span><span class="'+catCls(p.category)+'">'+esc(p.category)+'</span>'
-    +(p.tags||[]).map(t=>'<span class="tag">#'+esc(t)+'</span>').join(' ')+'</div><div class="prose">'+p.html+'</div>'
+  const tocHtml = (p.toc||[]).length ? '<aside class="toc"><div class="toc-title">目录</div><ol>'
+    +p.toc.map(it=>'<li class="toc-l'+it.level+'"><a href="#'+it.id+'">'+esc(it.text)+'</a></li>').join('')+'</ol></aside>' : '';
+  return '<main class="wrap"><article class="article"><div class="breadcrumb"><a href="#home">首页</a> / <a href="#posts">文章</a> / '
+    +esc(p.category)+(p.section?' / '+esc(p.section):'')+'</div><h1>'+esc(p.title)+'</h1>'
+    +'<div class="article-meta meta"><span>'+esc(p.date)+'</span><span class="'+catCls(p.category)+'">'+esc(p.category)+'</span>'
+    +(p.section?'<span class="section-label">'+esc(p.section)+'</span>':'')
+    +(p.series?'<a class="series-label" href="#posts" data-go-series="'+esc(p.series)+'">系列：'+esc(p.series)+'</a>':'')
+    +(p.tags||[]).map(t=>'<span class="tag">#'+esc(t)+'</span>').join(' ')+'</div>'
+    +'<div class="article-layout"><div class="prose">'+p.html+'</div>'+tocHtml+'</div>'
     +'<div class="post-nav">'+(POSTS[idx+1]?'<a href="#post/'+POSTS[idx+1].slug+'">← '+esc(POSTS[idx+1].title)+'</a>':'<span></span>')
     +(POSTS[idx-1]?'<a href="#post/'+POSTS[idx-1].slug+'" style="text-align:right">'+esc(POSTS[idx-1].title)+' →</a>':'<span></span>')+'</div></article></main>';
 }
 
-function renderAbout() {
-  return '<main class="wrap"><div class="page-head"><h1>关于</h1><p>'+esc(SITE.subtitle)+'</p></div><div class="article"><div class="prose">'
-    +'<p>'+esc(SITE.bio)+'</p><h2>这是单文件离线版</h2><p>这个 HTML 文件把样式、脚本和全部 '+POSTS.length+' 篇文章都打包在了一起，双击就能打开，也可以直接发给别人，不依赖服务器和网络。</p>'
-    +'<h2>完整站点怎么维护</h2><p>在 <code>content/</code> 里用 Markdown 写文章，运行 <code>node build.js</code> 会同时生成完整站点目录和这个单文件版本。</p>'
-    +'<h2>费用</h2><p>0 元起步；只有需要自己的专属域名时才按年购买。</p></div></div></main>';
+function renderToolsIndex() {
+  return '<main class="wrap"><div class="page-head"><h1>工具与计算</h1><p>纯本地计算，打开即用，不上传任何数据</p></div>'
+    +'<div class="tool-grid">'+TOOLS.map(t=>'<a class="tool-card" href="#tools/'+esc(t.key)+'"><strong>'+esc(t.name)+'</strong><span>'+esc(t.desc||'')+'</span><i>打开 →</i></a>').join('')+'</div>'
+    +'<section class="section"><div class="section-head"><h2>资料名录</h2></div><ul class="info-list">'
+    +LINKS.map(l=>'<li><a href="'+esc(l.url)+'">'+esc(l.name)+'</a>'+(l.desc?'<span>'+esc(l.desc)+'</span>':'')+'</li>').join('')+'</ul></section></main>';
 }
 
-function renderTools(which) {
+function renderTool(which) {
   let box;
   if (which === 'rc-filter') {
     box = '<div class="page-head"><h1>RC 低通截止频率</h1><p>f<sub>c</sub> = 1 / (2πRC)</p></div><div class="tool-panel"><div class="tool-box" id="rc-app">'
@@ -427,17 +474,57 @@ function renderTools(which) {
   return '<main class="wrap">'+box+'</main>';
 }
 
+function renderAbout() {
+  return '<main class="wrap"><div class="page-head"><h1>关于</h1><p>'+esc(SITE.subtitle)+'</p></div><div class="article"><div class="prose">'
+    +'<p>'+esc(SITE.bio)+'</p><h2>栏目结构</h2><ul>'
+    +CATS.map(c=>'<li><strong>'+esc(c)+'</strong>：'+(SECTIONS[c]||[]).map(esc).join(' · ')+'</li>').join('')
+    +'</ul><h2>这是单文件离线版</h2><p>这个 HTML 文件把样式、脚本和全部 '+POSTS.length+' 篇文章都打包在了一起，双击就能打开，也可以直接发给别人，不依赖服务器和网络。</p>'
+    +'<h2>完整站点怎么维护</h2><p>在 <code>content/</code> 里用 Markdown 写文章，运行 <code>node build.js</code> 会同时生成完整站点目录和这个单文件版本。</p>'
+    +'<h2>费用</h2><p>0 元起步；只有需要自己的专属域名时才按年购买。</p></div></div></main>';
+}
+
+function syncFilterBtns() {
+  document.querySelectorAll('#cat-tabs .cat-tab').forEach(b => b.classList.toggle('active',(b.getAttribute('data-category')||'')===state.category));
+  document.querySelectorAll('#section-tabs .section-btn').forEach(b => {
+    const parent = b.getAttribute('data-parent')||'';
+    b.style.display = (!state.category || !parent || parent===state.category) ? '' : 'none';
+    b.classList.toggle('active',(b.getAttribute('data-section')||'')===state.section);
+  });
+  document.querySelectorAll('.tag-filters .tag-btn').forEach(b => b.classList.toggle('active',(b.getAttribute('data-tag-filter')||'')===state.tag));
+  const summary = document.getElementById('posts-summary');
+  if (summary) summary.textContent = (state.series?'系列「'+state.series+'」· ':'')+'显示 '+document.querySelectorAll('#all-post-list [data-post-row]:not([style*="display: none"])').length+' / '+POSTS.length+' 篇 · 按大类、栏目、标签或关键词筛选';
+}
+
 function applyFilters() {
-  const rows = Array.from(document.querySelectorAll('[data-post-row]'));
+  const q = state.query.trim().toLowerCase();
   let n = 0;
-  rows.forEach(r => {
+  document.querySelectorAll('#all-post-list [data-post-row]').forEach(r => {
     const hay = (r.getAttribute('data-search')||'').toLowerCase();
     const tags = (r.getAttribute('data-tags')||'').split('|');
-    const show = (!query || hay.indexOf(query) !== -1) && (!activeTag || tags.indexOf(activeTag) !== -1);
+    const show = (!state.category||r.getAttribute('data-category')===state.category)
+      && (!state.section||r.getAttribute('data-section')===state.section)
+      && (!state.series||r.getAttribute('data-series')===state.series)
+      && (!state.tag||tags.indexOf(state.tag)!==-1)
+      && (!q||hay.indexOf(q)!==-1);
     r.style.display = show ? '' : 'none';
     if (show) n++;
   });
   const empty = document.getElementById('filter-empty');
+  if (empty) empty.style.display = n ? 'none' : 'block';
+  const summary = document.getElementById('posts-summary');
+  if (summary) summary.textContent = (state.series?'系列「'+state.series+'」· ':'')+'显示 '+n+' / '+POSTS.length+' 篇 · 按大类、栏目、标签或关键词筛选';
+}
+
+function applyHomeFilter() {
+  let active = '';
+  document.querySelectorAll('.home-cat-btn').forEach(b => { if (b.classList.contains('active')) active = b.getAttribute('data-home-category')||''; });
+  let n = 0;
+  document.querySelectorAll('[data-home-list] [data-post-row]').forEach(r => {
+    const show = !active || r.getAttribute('data-category') === active;
+    r.style.display = show ? '' : 'none';
+    if (show) n++;
+  });
+  const empty = document.getElementById('home-empty');
   if (empty) empty.style.display = n ? 'none' : 'block';
 }
 
@@ -488,11 +575,69 @@ function initTools() {
   }
 }
 
+function bindEvents() {
+  document.querySelectorAll('.home-cat-btn').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('.home-cat-btn').forEach(x => x.classList.remove('active'));
+    b.classList.add('active'); applyHomeFilter();
+  }));
+  document.querySelectorAll('#cat-tabs .cat-tab').forEach(b => b.addEventListener('click', () => {
+    state.category = b.getAttribute('data-category') || '';
+    if (state.section) {
+      const sb = Array.from(document.querySelectorAll('#section-tabs .section-btn')).find(x => x.getAttribute('data-section') === state.section);
+      if (!sb || (state.category && sb.getAttribute('data-parent') !== state.category)) state.section = '';
+    }
+    syncFilterBtns(); applyFilters();
+  }));
+  document.querySelectorAll('#section-tabs .section-btn').forEach(b => b.addEventListener('click', () => {
+    const s = b.getAttribute('data-section') || '';
+    state.section = state.section === s ? '' : s;
+    syncFilterBtns(); applyFilters();
+  }));
+  document.querySelectorAll('.tag-filters .tag-btn').forEach(b => b.addEventListener('click', () => {
+    const t = b.getAttribute('data-tag-filter') || '';
+    state.tag = state.tag === t ? '' : t;
+    syncFilterBtns(); applyFilters();
+  }));
+  const search = document.getElementById('post-search');
+  if (search) search.addEventListener('input', () => { state.query = search.value; applyFilters(); });
+  if (document.getElementById('all-post-list')) { syncFilterBtns(); applyFilters(); }
+}
+
+document.addEventListener('click', e => {
+  const go = e.target.closest && e.target.closest('[data-go-category],[data-go-series]');
+  if (go) {
+    e.preventDefault();
+    state.category = go.getAttribute('data-go-category') || '';
+    state.section = go.getAttribute('data-go-section') || '';
+    state.series = go.getAttribute('data-go-series') || '';
+    state.tag = ''; state.query = '';
+    if (location.hash === '#posts') render(); else location.hash = '#posts';
+    return;
+  }
+  const btn = e.target.closest && e.target.closest('.copy-btn');
+  if (btn) {
+    const block = btn.closest('.code-block');
+    const code = block && block.querySelector('pre code');
+    if (!code) return;
+    const text = code.textContent;
+    const done = () => { const old = btn.textContent; btn.textContent = '已复制'; setTimeout(()=>{btn.textContent=old;},1500); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done).catch(fallback);
+    else fallback();
+    function fallback() {
+      const ta = document.createElement('textarea'); ta.value = text; ta.style.position='fixed'; ta.style.opacity='0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); done(); } catch (err) {}
+      document.body.removeChild(ta);
+    }
+  }
+});
+
 function render() {
   const hash = location.hash.slice(1) || 'home';
   let body, active;
   if (hash.startsWith('post/')) { body = renderPost(hash.slice(5)); active = 'posts'; }
-  else if (hash.startsWith('tools/')) { body = renderTools(hash.slice(6)); active = 'tools'; }
+  else if (hash.startsWith('tools/')) { body = renderTool(hash.slice(6)); active = 'tools'; }
+  else if (hash === 'tools') { body = renderToolsIndex(); active = 'tools'; }
   else if (hash === 'posts') { body = renderPosts(); active = 'posts'; }
   else if (hash === 'archive') { body = renderArchive(); active = 'archive'; }
   else if (hash === 'about') { body = renderAbout(); active = 'about'; }
@@ -500,20 +645,9 @@ function render() {
   app.innerHTML = body;
   Array.from(document.querySelectorAll('#nav a')).forEach(a => {
     const h = a.getAttribute('href').slice(1);
-    a.classList.toggle('active', active === h || (active === 'tools' && h.startsWith('tools/')));
+    a.classList.toggle('active', active === h || (active === 'tools' && h.startsWith('tools')));
   });
-  const search = document.getElementById('post-search');
-  if (search) {
-    search.addEventListener('input', () => { query = search.value.trim().toLowerCase(); applyFilters(); });
-    Array.from(document.querySelectorAll('[data-tag-filter]')).forEach(b => {
-      b.addEventListener('click', () => {
-        const t = b.getAttribute('data-tag-filter');
-        activeTag = activeTag === t ? '' : t;
-        render();
-      });
-    });
-    applyFilters();
-  }
+  bindEvents();
   initTools();
   window.scrollTo(0, 0);
 }

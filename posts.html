@@ -12,20 +12,22 @@
 <body>
 <header class="site-header"><div class="wrap header-inner">
   <a class="brand" href="index.html"><span class="brand-mark"></span>lilingbo 的个人空间</a>
-  <nav class="nav"><a href="index.html">首页</a><a href="posts.html" class="active">文章</a><a href="archive.html">归档</a><a href="tools/resistor.html">工具</a><a href="about.html">关于</a></nav>
+  <nav class="nav"><a href="index.html">首页</a><a href="posts.html" class="active">文章</a><a href="archive.html">归档</a><a href="tools.html">工具</a><a href="about.html">关于</a></nav>
 </div></header>
 <main class="wrap">
-    <div class="page-head"><h1>全部文章</h1><p>共 0 篇 · 输入关键词或按标签筛选</p></div>
+    <div class="page-head"><h1>全部文章</h1><p>共 0 篇 · 按大类、栏目、标签或关键词筛选</p></div>
     <div class="filters">
+      <div class="filter-row" id="cat-tabs"><button type="button" class="cat-tab active" data-category="">全部</button><button type="button" class="cat-tab" data-category="专业技术">专业技术</button><button type="button" class="cat-tab" data-category="业余爱好">业余爱好</button></div>
+      <div class="filter-row" id="section-tabs"><button type="button" class="section-btn active" data-section="" data-parent="">全部栏目</button><button type="button" class="section-btn" data-section="电子技术" data-parent="专业技术">电子技术</button><button type="button" class="section-btn" data-section="单片机与嵌入式" data-parent="专业技术">单片机与嵌入式</button><button type="button" class="section-btn" data-section="仿真与计算" data-parent="专业技术">仿真与计算</button><button type="button" class="section-btn" data-section="编程语言" data-parent="专业技术">编程语言</button><button type="button" class="section-btn" data-section="建站与网页" data-parent="专业技术">建站与网页</button><button type="button" class="section-btn" data-section="旅行游记" data-parent="业余爱好">旅行游记</button><button type="button" class="section-btn" data-section="摄影与近摄" data-parent="业余爱好">摄影与近摄</button><button type="button" class="section-btn" data-section="读书与观影" data-parent="业余爱好">读书与观影</button><button type="button" class="section-btn" data-section="科技史与历史" data-parent="业余爱好">科技史与历史</button></div>
       <input class="search-input" id="post-search" type="search" placeholder="搜索标题、摘要或正文…">
-      <div class="tag-filters"><button class="tag-btn active" data-tag-filter="">全部</button></div>
+      <div class="tag-filters"><button class="tag-btn active" data-tag-filter="">全部标签</button></div>
     </div>
-    <div class="post-list"></div>
+    <div class="post-list" id="all-post-list"></div>
     <p class="empty" id="filter-empty">还没有文章，等第一篇吧。</p>
   </main>
 <footer class="site-footer"><div class="wrap footer-inner">
   <span>用纯静态文件搭建 · 无需服务器 · 支持 RSS · © 2026 lilingbo</span>
-  <div class="footer-links"><a href="rss.xml">RSS</a><a href="posts.html">全部文章</a></div>
+  <div class="footer-links"><a href="rss.xml">RSS</a><a href="posts.html">全部文章</a><a href="tools.html">工具索引</a></div>
 </div></footer>
 <script src="assets/app.js"></script>
 </body>

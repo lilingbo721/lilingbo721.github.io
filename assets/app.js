@@ -1,35 +1,142 @@
 (function () {
+  var params = new URLSearchParams(window.location.search);
+
+  function applyHomeFilter() {
+    var btns = document.querySelectorAll('.home-cat-btn');
+    var rows = document.querySelectorAll('[data-home-list] [data-post-row]');
+    var empty = document.getElementById('home-empty');
+    var active = '';
+    btns.forEach(function (b) { if (b.classList.contains('active')) active = b.getAttribute('data-home-category') || ''; });
+    var visible = 0;
+    rows.forEach(function (row) {
+      var ok = !active || row.getAttribute('data-category') === active;
+      row.style.display = ok ? '' : 'none';
+      if (ok) visible++;
+    });
+    if (empty) empty.style.display = visible ? 'none' : 'block';
+  }
+  document.querySelectorAll('.home-cat-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      document.querySelectorAll('.home-cat-btn').forEach(function (b) { b.classList.remove('active'); });
+      btn.classList.add('active');
+      applyHomeFilter();
+    });
+  });
+
   var search = document.getElementById('post-search');
-  var rows = Array.prototype.slice.call(document.querySelectorAll('[data-post-row]'));
-  var tagButtons = Array.prototype.slice.call(document.querySelectorAll('[data-tag-filter]'));
-  var activeTag = '';
+  var rows = Array.prototype.slice.call(document.querySelectorAll('#all-post-list [data-post-row]'));
+  var catBtns = Array.prototype.slice.call(document.querySelectorAll('#cat-tabs .cat-tab'));
+  var sectionBtns = Array.prototype.slice.call(document.querySelectorAll('#section-tabs .section-btn'));
+  var tagButtons = Array.prototype.slice.call(document.querySelectorAll('.tag-filters .tag-btn'));
   var empty = document.getElementById('filter-empty');
+  var summary = document.getElementById('posts-summary');
+  var state = {
+    category: params.get('category') || '',
+    section: params.get('section') || '',
+    series: params.get('series') || '',
+    tag: params.get('tag') || '',
+    query: ''
+  };
+
+  function syncButtons() {
+    catBtns.forEach(function (b) {
+      b.classList.toggle('active', (b.getAttribute('data-category') || '') === state.category);
+    });
+    sectionBtns.forEach(function (b) {
+      var parent = b.getAttribute('data-parent') || '';
+      var show = !state.category || !parent || parent === state.category;
+      b.style.display = show ? '' : 'none';
+      b.classList.toggle('active', (b.getAttribute('data-section') || '') === state.section);
+    });
+    tagButtons.forEach(function (b) {
+      b.classList.toggle('active', (b.getAttribute('data-tag-filter') || '') === state.tag);
+    });
+  }
 
   function applyFilters() {
-    var q = search ? search.value.trim().toLowerCase() : '';
+    var q = state.query.trim().toLowerCase();
     var visible = 0;
     rows.forEach(function (row) {
       var haystack = (row.getAttribute('data-search') || '').toLowerCase();
       var tags = (row.getAttribute('data-tags') || '').split('|');
+      var okCat = !state.category || row.getAttribute('data-category') === state.category;
+      var okSec = !state.section || row.getAttribute('data-section') === state.section;
+      var okSeries = !state.series || row.getAttribute('data-series') === state.series;
+      var okTag = !state.tag || tags.indexOf(state.tag) !== -1;
       var okText = !q || haystack.indexOf(q) !== -1;
-      var okTag = !activeTag || tags.indexOf(activeTag) !== -1;
-      var show = okText && okTag;
+      var show = okCat && okSec && okSeries && okTag && okText;
       row.style.display = show ? '' : 'none';
       if (show) visible++;
     });
     if (empty) empty.style.display = visible ? 'none' : 'block';
+    if (summary) {
+      var label = state.series ? '系列「' + state.series + '」· ' : '';
+      summary.textContent = label + '显示 ' + visible + ' / ' + rows.length + ' 篇 · 按大类、栏目、标签或关键词筛选';
+    }
   }
 
-  if (search) search.addEventListener('input', applyFilters);
-  tagButtons.forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      var tag = btn.getAttribute('data-tag-filter');
-      activeTag = activeTag === tag ? '' : tag;
-      tagButtons.forEach(function (b) {
-        b.classList.toggle('active', b.getAttribute('data-tag-filter') === activeTag);
+  if (rows.length) {
+    if (search) search.value = state.query;
+    syncButtons();
+    applyFilters();
+    catBtns.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        state.category = btn.getAttribute('data-category') || '';
+        if (state.section) {
+          var secBtn = sectionBtns.filter(function (b) { return b.getAttribute('data-section') === state.section; })[0];
+          if (!secBtn || (state.category && secBtn.getAttribute('data-parent') !== state.category)) state.section = '';
+        }
+        syncButtons();
+        applyFilters();
       });
+    });
+    sectionBtns.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var sec = btn.getAttribute('data-section') || '';
+        state.section = state.section === sec ? '' : sec;
+        syncButtons();
+        applyFilters();
+      });
+    });
+    if (search) search.addEventListener('input', function () {
+      state.query = search.value;
       applyFilters();
     });
+    tagButtons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var tag = btn.getAttribute('data-tag-filter') || '';
+        state.tag = state.tag === tag ? '' : tag;
+        syncButtons();
+        applyFilters();
+      });
+    });
+  }
+
+  document.addEventListener('click', function (e) {
+    var btn = e.target.closest && e.target.closest('.copy-btn');
+    if (!btn) return;
+    var block = btn.closest('.code-block');
+    var code = block && block.querySelector('pre code');
+    if (!code) return;
+    var text = code.textContent;
+    function done() {
+      var old = btn.textContent;
+      btn.textContent = '已复制';
+      setTimeout(function () { btn.textContent = old; }, 1500);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done).catch(fallback);
+    } else fallback();
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); done(); } catch (err) {}
+      document.body.removeChild(ta);
+    }
   });
 
   var colors = [
