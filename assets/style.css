@@ -209,7 +209,16 @@ a:hover { color: var(--accent-hover); text-decoration: underline; text-underline
 .result.error { color: var(--warm-text); background: var(--warm-soft); }
 .color-list { font-size: 12.5px; line-height: 1.7; color: var(--text-muted); margin: 8px 0 0; }
 .bands { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; height: 28px; margin-bottom: 18px; border-radius: var(--radius-sm); overflow: hidden; }
+.bands.bands-4 { grid-template-columns: repeat(4, 1fr); }
 .band { height: 100%; border: 1px solid rgba(30, 38, 36, 0.08); }
+.mode-row { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; font-size: 13px; color: var(--text-soft); }
+.mode-row select { padding: 6px 10px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface); color: var(--text); font-family: var(--sans); font-size: 13px; }
+.read-progress { position: fixed; top: 0; left: 0; right: 0; height: 2px; z-index: 21; pointer-events: none; }
+.read-progress span { display: block; height: 100%; width: 0; background: var(--accent); transition: width 0.08s linear; }
+.tok-com { color: var(--text-muted); font-style: italic; }
+.tok-str { color: var(--accent-hover); }
+.tok-kw { color: var(--accent); font-weight: 600; }
+.tok-num { color: var(--warm-text); }
 .formula-box {
   background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm);
   padding: 14px 18px; margin: 0 0 14px;
@@ -247,9 +256,9 @@ a:hover { color: var(--accent-hover); text-decoration: underline; text-underline
 }
 .post-row:first-child { border-top: 1px solid var(--border); }
 .post-date { font-family: var(--mono); font-size: 12px; color: var(--text-muted); padding-top: 3px; }
-.post-main h3 { font-size: 17px; margin: 0 0 6px; line-height: 1.4; }
-.post-main h3 a { color: var(--text); }
-.post-main h3 a:hover { color: var(--accent); text-decoration: none; }
+.post-main h2, .post-main h3 { font-size: 17px; margin: 0 0 6px; line-height: 1.4; font-weight: 600; }
+.post-main h2 a, .post-main h3 a { color: var(--text); }
+.post-main h2 a:hover, .post-main h3 a:hover { color: var(--accent); text-decoration: none; }
 .post-excerpt { font-size: 13.5px; color: var(--text-soft); margin: 0 0 10px; }
 .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 12px; color: var(--text-muted); }
 .cat { color: var(--accent); background: var(--accent-soft); padding: 1px 8px; border-radius: 4px; }
@@ -389,4 +398,5 @@ a:hover { color: var(--accent-hover); text-decoration: underline; text-underline
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .card { transition: none; }
+  .read-progress span { transition: none; }
 }

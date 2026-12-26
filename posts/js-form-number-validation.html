@@ -66,6 +66,7 @@
   <nav class="nav" aria-label="主导航"><a href="../index.html">首页</a><a href="../posts.html" class="active" aria-current="page">文章</a><a href="../archive.html">归档</a><a href="../tools.html">工具</a><a href="../about.html">关于</a></nav>
 </div></header>
 <main class="wrap">
+    <div class="read-progress" aria-hidden="true"><span id="read-progress-bar"></span></div>
     <article class="article">
       <nav class="breadcrumb" aria-label="面包屑"><a href="../index.html">首页</a> / <a href="../posts.html?category=%E4%B8%93%E4%B8%9A%E6%8A%80%E6%9C%AF">专业技术</a> / <a href="../posts.html?category=%E4%B8%93%E4%B8%9A%E6%8A%80%E6%9C%AF&section=%E7%BC%96%E7%A8%8B%E8%AF%AD%E8%A8%80">编程语言</a> / <span>JavaScript 表单数值输入的边界检查：从 NaN 到单位换算</span></nav>
       <h1>JavaScript 表单数值输入的边界检查：从 NaN 到单位换算</h1>
@@ -77,16 +78,16 @@
 <p>还需区分全局 <code>isNaN()</code> 与 <code>Number.isNaN()</code>：<code>isNaN(&quot;10k&quot;)</code> 会先把字符串转成数字失败而返回 <code>true</code>，而 <code>Number.isNaN()</code> 只判断值是否严格等于 <code>NaN</code>，不会做隐式转换。另外，<code>type=&quot;number&quot;</code> 的输入框在用户键入非法字符时，浏览器可能把 <code>input.value</code> 返回为空字符串，看起来与「未填写」一致；若需要区分这两种情况，应使用 <code>input.validity.badInput</code> 判断，再给出对应的中文提示。</p>
 <h2 id="sec-2">二、先判空、再判有限、最后判范围</h2>
 <p>校验顺序建议固定为：判空 → 判字符格式 → 判有限与范围。提示文案直接说明原因，避免把所有错误都归为「输入错误」。</p>
-<div class="code-block"><div class="code-bar"><span>js</span><button class="copy-btn" type="button" data-label="复制">复制</button></div><pre><code>function readPositive(raw) {
-  var s = String(raw).trim();
-  if (s === &#39;&#39;) return { ok: false, error: &#39;请输入大于 0 的数值&#39; };
-  if (!/^[+]?(\d+\.?\d*|\.\d+)([eE][+-]?\d+)?$/.test(s)) {
-    return { ok: false, error: &#39;输入含非法字符，请检查&#39; };
+<div class="code-block"><div class="code-bar"><span>js</span><button class="copy-btn" type="button" data-label="复制">复制</button></div><pre><code><span class="tok-kw">function</span> readPositive(raw) {
+  <span class="tok-kw">var</span> s = String(raw).trim();
+  <span class="tok-kw">if</span> (s === <span class="tok-str">&#39;&#39;</span>) <span class="tok-kw">return</span> { ok: <span class="tok-kw">false</span>, error: <span class="tok-str">&#39;请输入大于 0 的数值&#39;</span> };
+  <span class="tok-kw">if</span> (!/^[+]?(\d+\.?\d*|\.\d+)([eE][+-]?\d+)?$/.test(s)) {
+    <span class="tok-kw">return</span> { ok: <span class="tok-kw">false</span>, error: <span class="tok-str">&#39;输入含非法字符，请检查&#39;</span> };
   }
-  var v = Number(s);
-  if (!Number.isFinite(v)) return { ok: false, error: &#39;数值过大，无法计算&#39; };
-  if (v &lt;= 0) return { ok: false, error: &#39;请输入大于 0 的数值&#39; };
-  return { ok: true, value: v };
+  <span class="tok-kw">var</span> v = Number(s);
+  <span class="tok-kw">if</span> (!Number.isFinite(v)) <span class="tok-kw">return</span> { ok: <span class="tok-kw">false</span>, error: <span class="tok-str">&#39;数值过大，无法计算&#39;</span> };
+  <span class="tok-kw">if</span> (v &lt;= <span class="tok-num">0</span>) <span class="tok-kw">return</span> { ok: <span class="tok-kw">false</span>, error: <span class="tok-str">&#39;请输入大于 0 的数值&#39;</span> };
+  <span class="tok-kw">return</span> { ok: <span class="tok-kw">true</span>, value: v };
 }</code></pre></div>
 <div class="table-wrap"><table><thead><tr><th>输入</th><th>判定</th><th>提示文案</th></tr></thead><tbody><tr><td><code>&quot;&quot;</code></td><td>空值</td><td>请输入大于 0 的数值</td></tr><tr><td><code>&quot;0&quot;</code>、<code>&quot;-3&quot;</code></td><td>非正</td><td>请输入大于 0 的数值</td></tr><tr><td><code>&quot;10k&quot;</code>、<code>&quot;abc&quot;</code></td><td>非法字符</td><td>输入含非法字符，请检查</td></tr><tr><td><code>&quot;1e400&quot;</code></td><td>溢出</td><td>数值过大，无法计算</td></tr><tr><td><code>&quot;1e3&quot;</code></td><td>合法</td><td>通过，值为 1000</td></tr></tbody></table></div>
 <p>校验通过后，把结果集中写回一处输出元素，并清除上一次的错误态样式，避免界面残留旧结果。</p>

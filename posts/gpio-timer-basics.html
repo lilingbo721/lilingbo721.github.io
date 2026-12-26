@@ -66,6 +66,7 @@
   <nav class="nav" aria-label="主导航"><a href="../index.html">首页</a><a href="../posts.html" class="active" aria-current="page">文章</a><a href="../archive.html">归档</a><a href="../tools.html">工具</a><a href="../about.html">关于</a></nav>
 </div></header>
 <main class="wrap">
+    <div class="read-progress" aria-hidden="true"><span id="read-progress-bar"></span></div>
     <article class="article">
       <nav class="breadcrumb" aria-label="面包屑"><a href="../index.html">首页</a> / <a href="../posts.html?category=%E4%B8%93%E4%B8%9A%E6%8A%80%E6%9C%AF">专业技术</a> / <a href="../posts.html?category=%E4%B8%93%E4%B8%9A%E6%8A%80%E6%9C%AF&section=%E5%8D%95%E7%89%87%E6%9C%BA%E4%B8%8E%E5%B5%8C%E5%85%A5%E5%BC%8F">单片机与嵌入式</a> / <span>GPIO 与定时器入门：从数据手册到寄存器配置</span></nav>
       <h1>GPIO 与定时器入门：从数据手册到寄存器配置</h1>
@@ -90,7 +91,7 @@
 <p>调试时先确认计数器寄存器是否递增，再看中断标志是否置位，最后排查中断服务程序是否进入。逐层定位比一次性改动多个寄存器更容易复现问题。</p>
 <h2 id="sec-5">小结</h2>
 <p>从数据手册到可运行的 GPIO 与定时器配置，核心是「时钟 → 引脚 → 模式 → 分频 → 周期 → 中断 → 启动」这条固定链路。本文刻意不绑定具体芯片，所有寄存器名、手册章节号与电气参数都留作占位（示例待替换）；实际项目里只需把这套核对清单逐项替换为所用器件的具体位定义即可。</p>
-          <div class="post-nav"><span></span><a href="../posts/js-form-number-validation.html">下一篇：JavaScript 表单数值输入的边界检查：从 NaN 到单位换算 →</a></div>
+          <div class="post-nav"><a href="../posts/ai-agent-colleague-notes.html">← 上一篇：从工具到同事：企微 Agent 实践读后拆解</a><a href="../posts/js-form-number-validation.html">下一篇：JavaScript 表单数值输入的边界检查：从 NaN 到单位换算 →</a></div>
           <a class="back-top" href="#top">返回顶部 ↑</a>
         </div>
         <aside class="toc" aria-label="文章目录"><div class="toc-title">目录</div><ol><li class=""><a href="#sec-1">一、先看时钟与引脚复用</a></li><li class=""><a href="#sec-2">二、推挽与开漏输出怎么选</a></li><li class=""><a href="#sec-3">三、预分频与计数周期</a></li><li class=""><a href="#sec-4">四、配置顺序核对清单</a></li><li class=""><a href="#sec-5">小结</a></li></ol></aside>

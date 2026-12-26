@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>从工具到同事：企微 Agent 实践读后拆解 · lilingbo 的个人空间</title>
+<meta name="description" content="以一篇企微 Agent 实践文章为对象，拆解其从辅助编程到全权托管的三阶段演进，并梳理协作节点、权限与成本边界。">
+<link rel="canonical" href="https://lilingbo721.github.io/posts/ai-agent-colleague-notes.html">
+<meta property="og:site_name" content="lilingbo 的个人空间">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:type" content="article">
+<meta property="og:title" content="从工具到同事：企微 Agent 实践读后拆解 · lilingbo 的个人空间">
+<meta property="og:description" content="以一篇企微 Agent 实践文章为对象，拆解其从辅助编程到全权托管的三阶段演进，并梳理协作节点、权限与成本边界。">
+<meta property="og:url" content="https://lilingbo721.github.io/posts/ai-agent-colleague-notes.html">
+<script type="application/ld+json">
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "从工具到同事：企微 Agent 实践读后拆解",
+    "description": "以一篇企微 Agent 实践文章为对象，拆解其从辅助编程到全权托管的三阶段演进，并梳理协作节点、权限与成本边界。",
+    "datePublished": "2026-12-26",
+    "dateModified": "2026-12-26",
+    "author": {
+      "@type": "Person",
+      "name": "lilingbo"
+    },
+    "mainEntityOfPage": "https://lilingbo721.github.io/posts/ai-agent-colleague-notes.html",
+    "inLanguage": "zh-CN",
+    "articleSection": "读书与观影",
+    "keywords": "读书笔记,AI Agent,工作流"
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "首页",
+        "item": "https://lilingbo721.github.io/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "业余爱好",
+        "item": "https://lilingbo721.github.io/posts.html?category=%E4%B8%9A%E4%BD%99%E7%88%B1%E5%A5%BD"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "从工具到同事：企微 Agent 实践读后拆解",
+        "item": "https://lilingbo721.github.io/posts/ai-agent-colleague-notes.html"
+      }
+    ]
+  }
+]
+</script>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="lilingbo 的个人空间" href="../rss.xml">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body id="top">
+<header class="site-header"><div class="wrap header-inner">
+  <a class="brand" href="../index.html"><span class="brand-mark"></span>lilingbo 的个人空间</a>
+  <nav class="nav" aria-label="主导航"><a href="../index.html">首页</a><a href="../posts.html" class="active" aria-current="page">文章</a><a href="../archive.html">归档</a><a href="../tools.html">工具</a><a href="../about.html">关于</a></nav>
+</div></header>
+<main class="wrap">
+    <div class="read-progress" aria-hidden="true"><span id="read-progress-bar"></span></div>
+    <article class="article">
+      <nav class="breadcrumb" aria-label="面包屑"><a href="../index.html">首页</a> / <a href="../posts.html?category=%E4%B8%9A%E4%BD%99%E7%88%B1%E5%A5%BD">业余爱好</a> / <a href="../posts.html?category=%E4%B8%9A%E4%BD%99%E7%88%B1%E5%A5%BD&section=%E8%AF%BB%E4%B9%A6%E4%B8%8E%E8%A7%82%E5%BD%B1">读书与观影</a> / <span>从工具到同事：企微 Agent 实践读后拆解</span></nav>
+      <h1>从工具到同事：企微 Agent 实践读后拆解</h1>
+      <div class="article-meta"><div class="meta"><time datetime="2026-12-26">2026-12-26</time><span class="cat warm">业余爱好</span><span class="section-label">读书与观影</span><span class="tag">读书笔记</span><span class="tag">AI Agent</span><span class="tag">工作流</span></div></div>
+      <div class="article-layout">
+        <div class="prose"><h2 id="sec-1">一、文章讲了什么</h2>
+<p>这是一篇个人项目与 AI 共同运转的实践自述。作者运营一个桌游平台，据原作者自述，累计 4000+ 用户、上线近 150 款桌游，代码完全由 AI 编写与运维，未经独立核实。文章讨论的不是「AI 能不能写代码」，而是模型能力与执行权限接通后，人在项目里还剩什么位置。</p>
+<p>作者的判断是：人从实现者退到验收者，只决定「做什么」和「什么重要」，不再指导技术实现。这个判断基于特殊样本——单人主导、历史包袱轻、允许快速试错，宜作观察样本，不宜直接套用。</p>
+<h2 id="sec-2">二、三阶段演进的可复现拆解</h2>
+<p>文章把协作变化分成三段，分界线不是工具更替，而是上下文覆盖范围与执行权限扩大了几次：</p>
+<div class="table-wrap"><table><thead><tr><th>阶段</th><th>人的位置</th><th>AI 的位置</th><th>关键前提与限制</th></tr></thead><tbody><tr><td>辅助编程</td><td>提需求与改进建议，负责上线</td><td>编辑器内生成代码</td><td>人逐项判断方向</td></tr><tr><td>本地工具人</td><td>交代任务，验收结果</td><td>操作界面、填表、整理信息、升级运维</td><td>限于 Codex 界面，受网络直连约束</td></tr><tr><td>同事与高管</td><td>描述目标，关键节点确认</td><td>掌握全部上下文，控制本地与云端机器</td><td>需整机权限、企业 IM 入口与云资源授权</td></tr></tbody></table></div>
+<p>此表为读后重新归类，非原文复制。第三阶段的关键变化是「不分角色」：早期曾按管理、客服、运营、开发、测试、运维分设 6 个 AI 员工，后来判断这属于 AI 内部协作，人不必参与分工。多智能体分工未必优于共享上下文的总负责人，是文中一处有价值的自我修正。</p>
+<h2 id="sec-3">三、关键节点与权限、成本边界</h2>
+<h3 id="sec-3-1">部署链条的三个环节</h3>
+<p>按原文披露的路径：本机安装 Codex，远程控制另一台闲置本地机器，在局域网开启 SSH 与 3389 远程桌面，用 Codex API 对接企业微信；另配云端主机作生产环境。文中开源项目 <a href="https://github.com/dustss/codex-wecom-agent">dustss/codex-wecom-agent</a> 仅作事实引用，不构成推荐或背书。据原作者自述，对外部署约半小时，主要需人授权开通企微 Bot，其余交给 Codex，该耗时未经独立核实。</p>
+<h3 id="sec-3-2">确认点与预算约束</h3>
+<p>协作入口是向 AI 总负责人描述需求，由它做过程汇报：简单任务直接完成，复杂任务先出 Demo 或 UI 样例；上线发布等关键节点等人确认。权限之外还有预算闸门。据原作者自述，Codex 100 美元/月套餐附带 API 额度，100–200 美元够日常使用；OSS、CDN 与短期虚拟机可自行配置，前提是云厂商开放相应权限控制，以上均未经独立核实。先定额度与授权范围，比讨论模型多强更接近可操作的一层。</p>
+<h2 id="sec-4">四、我关注的几点</h2>
+<p>第一，瓶颈已从「生成」移到「授权与验收」。文中的查数据统计、知识库问答、联网搜索、读取服务器内存并绘制占用图、生成知识卡片，都不依赖特殊算法；难的是让代理长期持有上下文并稳定拿到执行权限。</p>
+<p>第二，「能交给 AI」与「愿意交给 AI」是两回事。作者提到核心玩家群仍由自己维护，承认 AI 完全能做，却用「不舍得」解释。工作流外包到一定程度后，人保留的往往不是效率，而是与真实用户接触的反馈渠道。</p>
+<p>第三，对文末「请把工作全都交给AI」应保持距离。它描述的是特定样本下的个人选择，依赖单人决策链、低合规要求与可承受的试错成本；放到多人协作或需审计追责的场景，结论并不自动成立。当作一份 AI Agent 工作流的边界记录来读，比当作行动号召更稳妥。</p>
+<h2 id="sec-5">五、出处与说明</h2>
+<p>原文：《我和我的AI同事——Codex企微Agent实践》，作者「千金难买我乐意」，公众号「千金难买我乐意」，发布日期 2026-12-05，原文链接 <a href="https://mp.weixin.qq.com/s/BNyTZ2rPhFxVTtZd1kxqCQ">https://mp.weixin.qq.com/s/BNyTZ2rPhFxVTtZd1kxqCQ</a> 。</p>
+<p>本文为读后整理与评述，观点归属原作者。文中用户规模、产品数量、部署耗时与费用等数据均据原作者自述，未经独立核实；开源仓库仅作事实引用，不构成部署建议或商业推广。本篇作为读书笔记归档，侧重结构与边界，不提供操作教程。</p>
+          <div class="post-nav"><span></span><a href="../posts/gpio-timer-basics.html">下一篇：GPIO 与定时器入门：从数据手册到寄存器配置 →</a></div>
+          <a class="back-top" href="#top">返回顶部 ↑</a>
+        </div>
+        <aside class="toc" aria-label="文章目录"><div class="toc-title">目录</div><ol><li class=""><a href="#sec-1">一、文章讲了什么</a></li><li class=""><a href="#sec-2">二、三阶段演进的可复现拆解</a></li><li class=""><a href="#sec-3">三、关键节点与权限、成本边界</a></li><li class="toc-l3"><a href="#sec-3-1">部署链条的三个环节</a></li><li class="toc-l3"><a href="#sec-3-2">确认点与预算约束</a></li><li class=""><a href="#sec-4">四、我关注的几点</a></li><li class=""><a href="#sec-5">五、出处与说明</a></li></ol></aside>
+      </div>
+    </article>
+</main>
+<footer class="site-footer"><div class="wrap footer-inner">
+  <span>用纯静态文件搭建 · 无需服务器 · 支持 RSS · © 2026 lilingbo</span>
+  <div class="footer-links"><a href="../rss.xml">RSS</a><a href="../posts.html">全部文章</a><a href="../tools.html">工具索引</a><a href="../index.html">返回首页</a></div>
+</div></footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>

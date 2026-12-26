@@ -216,6 +216,8 @@
         sel.appendChild(opt);
       });
     }
+    var modeSel = document.getElementById('resistor-mode');
+    var thirdField = selects[2] && (selects[2].closest('label') || selects[2].parentNode);
     // 棕 黑 黑 黑 棕 = 100 × 1 Ω ±1%，与文章 01 手算用例一致
     var defaults = ['1', '0', '0', '0', '1'];
     selects.forEach(function (sel, idx) {
@@ -226,10 +228,14 @@
     });
 
     function calcResistor() {
-      var vals = selects.map(function (s) { return colors[Number(s.value)]; });
-      var digits = vals.slice(0, 3).map(function (c) { return c.digit; }).join('');
-      var ohm = parseInt(digits, 10) * vals[3].mult;
-      var tol = vals[4].tol;
+      var isFour = modeSel && modeSel.value === '4';
+      var active = isFour ? selects.filter(function (_, i) { return i !== 2; }) : selects;
+      var digitCount = isFour ? 2 : 3;
+      var vals = active.map(function (s) { return colors[Number(s.value)]; });
+      var digits = vals.slice(0, digitCount).map(function (c) { return c.digit; }).join('');
+      var ohm = parseInt(digits, 10) * vals[digitCount].mult;
+      var tol = vals[digitCount + 1].tol;
+      bandsEl.className = 'bands' + (isFour ? ' bands-4' : '');
       bandsEl.innerHTML = '';
       vals.forEach(function (c) {
         var d = document.createElement('div');
@@ -242,7 +248,14 @@
       resultEl.classList.remove('error');
       tolEl.textContent = '最小 ' + formatOhm(ohm * (1 - tol / 100)) + '  ·  最大 ' + formatOhm(ohm * (1 + tol / 100));
     }
-    calcResistor();
+
+    function applyMode() {
+      var isFour = modeSel && modeSel.value === '4';
+      if (thirdField) thirdField.style.display = isFour ? 'none' : '';
+      calcResistor();
+    }
+    if (modeSel) modeSel.addEventListener('change', applyMode);
+    applyMode();
   }
 
   /* ---------- 工具 2：RC 截止频率 ---------- */
@@ -406,5 +419,19 @@
     codeInput.addEventListener('input', calcCap);
     tolSelect.addEventListener('change', calcCap);
     calcCap();
+  }
+
+  /* ---------- 文章阅读进度 ---------- */
+  var progressBar = document.getElementById('read-progress-bar');
+  if (progressBar) {
+    function updateProgress() {
+      var doc = document.documentElement;
+      var max = doc.scrollHeight - doc.clientHeight;
+      var pct = max > 0 ? Math.min(100, Math.max(0, window.scrollY / max * 100)) : 0;
+      progressBar.style.width = pct.toFixed(1) + '%';
+    }
+    window.addEventListener('scroll', updateProgress, { passive: true });
+    window.addEventListener('resize', updateProgress);
+    updateProgress();
   }
 })();

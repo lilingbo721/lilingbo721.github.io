@@ -66,6 +66,7 @@
   <nav class="nav" aria-label="主导航"><a href="../index.html">首页</a><a href="../posts.html" class="active" aria-current="page">文章</a><a href="../archive.html">归档</a><a href="../tools.html">工具</a><a href="../about.html">关于</a></nav>
 </div></header>
 <main class="wrap">
+    <div class="read-progress" aria-hidden="true"><span id="read-progress-bar"></span></div>
     <article class="article">
       <nav class="breadcrumb" aria-label="面包屑"><a href="../index.html">首页</a> / <a href="../posts.html?category=%E4%B8%9A%E4%BD%99%E7%88%B1%E5%A5%BD">业余爱好</a> / <a href="../posts.html?category=%E4%B8%9A%E4%BD%99%E7%88%B1%E5%A5%BD&section=%E8%AF%BB%E4%B9%A6%E4%B8%8E%E8%A7%82%E5%BD%B1">读书与观影</a> / <span>读书与观影笔记怎么写：一套不含剧透的整理结构</span></nav>
       <h1>读书与观影笔记怎么写：一套不含剧透的整理结构</h1>
@@ -86,7 +87,7 @@
 <h2 id="sec-3">三、与专业技术笔记共用的部分</h2>
 <p>读书观影笔记与技术笔记放在同一套目录规则下，共用日期、标签与归档方式：文件命名用 <code>YYYY-MM-DD-英文短名.md</code>，标签从受控词表选取（<code>读书笔记</code>、<code>观影记录</code>、<code>摄影</code>、<code>近摄</code>、<code>旅行</code>、<code>科技史</code>），年份归档、RSS 与 sitemap 由构建脚本从 front matter 统一生成。差别只在 <code>category</code> 填「业余爱好」、<code>section</code> 填「读书与观影」等固定栏目，正文结构保持一致，便于日后统一检索，也避免为爱好内容另起一套维护流程。</p>
 <p>摘要字段 <code>excerpt</code> 同样遵守不含剧透的规则：它会出现在首页卡片、文章列表与 RSS 中，是公开范围最广的一段文字。写完摘要后单独读一遍，确认其中没有情节走向与结局信息，再提交推送。</p>
-<div class="code-block"><div class="code-bar"><span>markdown</span><button class="copy-btn" type="button" data-label="复制">复制</button></div><pre><code>---
+<div class="code-block"><div class="code-bar"><span>markdown</span><button class="copy-btn" type="button" data-label="复制">复制</button></div><pre><code><span class="tok-com">---</span>
 title: 条目名称
 date: YYYY-MM-DD
 category: 业余爱好
@@ -95,19 +96,19 @@ series:
 tags: [读书笔记, 观影记录]
 excerpt: 用一句话概括主题与结构，不透露情节走向与结局。
 draft: false
----
+<span class="tok-com">---</span>
 
-## 基本信息
-- 条目名称：
-- 完成时间：YYYY-MM-DD
-- 类型：读书 / 观影
+<span class="tok-kw">## 基本信息</span>
+<span class="tok-num">- </span>条目名称：
+<span class="tok-num">- </span>完成时间：YYYY-MM-DD
+<span class="tok-num">- </span>类型：读书 / 观影
 
-## 三句要点
+<span class="tok-kw">## 三句要点</span>
 1.
 2.
 3.
 
-## 一个待验证的疑问</code></pre></div>
+<span class="tok-kw">## 一个待验证的疑问</span></code></pre></div>
 <p>模板中的条目名称与空字段均为占位示例（示例待替换），使用时逐项填入即可。</p>
 <h2 id="sec-4">四、空白条目示例</h2>
 <p>下面是一份未填写内容的空白条目，用于演示字段位置，不代表任何真实书目或影片（示例待替换）：</p>

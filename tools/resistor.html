@@ -51,6 +51,13 @@
   <div class="page-head"><h1>电阻色环计算器</h1><p>五环与四环标法｜四环 (D1D2)×倍率，五环 (D1D2D3)×倍率</p></div>
   <div class="tool-panel">
     <div class="tool-box" id="resistor-app">
+      <div class="mode-row">
+        <label for="resistor-mode">色环标法</label>
+        <select id="resistor-mode" aria-label="选择色环标法">
+          <option value="5" selected>五环（三位有效数字）</option>
+          <option value="4">四环（两位有效数字）</option>
+        </select>
+      </div>
       <div class="field-row">
         <label class="field">第 1 环<select data-band="1"></select></label>
         <label class="field">第 2 环<select data-band="2"></select></label>
@@ -67,19 +74,20 @@
   <section class="section">
     <div class="section-head"><h2>公式与单位说明</h2></div>
     <p class="formula-box">四环：R = (D1×10 + D2) × 倍率　｜　五环：R = (D1×100 + D2×10 + D3) × 倍率</p>
-    <p>前三环为有效数字，第四环为倍率，第五环为标准误差档。结果单位取 Ω、kΩ（10³ Ω）或 MΩ（10⁶ Ω）；上下限按标称值 × (1 ± 误差) 计算。完整色码表见<a href="../posts/resistor-color-code.html">电阻色环识读：五环读数与误差速查</a>。</p>
+    <p>选择「五环」时，前三环为有效数字、第四环为倍率、第五环为标准误差档；选择「四环」时，前两环为有效数字、第三环为倍率、第四环为误差档，第三有效数字环自动隐藏。结果单位取 Ω、kΩ（10³ Ω）或 MΩ（10⁶ Ω）；上下限按标称值 × (1 ± 误差) 计算。完整色码表见<a href="../posts/resistor-color-code.html">电阻色环识读：五环读数与误差速查</a>。</p>
   </section>
   <section class="section">
     <div class="section-head"><h2>手算用例</h2></div>
     <ul class="cases">
-      <li><strong>棕 黑 黑 黑 棕</strong>：有效数字 100，倍率 ×1，误差 ±1% → <code>100 × 1 = 100 Ω ±1%</code>，范围 99 ~ 101 Ω。</li>
-      <li><strong>棕 黑 黑 棕 金</strong>：有效数字 100，倍率 ×10，误差 ±5% → <code>100 × 10 = 1000 Ω = 1 kΩ ±5%</code>，范围 950 ~ 1050 Ω。</li>
-      <li><strong>黄 紫 黑 银 棕</strong>：有效数字 470，倍率 ×0.01，误差 ±1% → <code>470 × 0.01 = 4.7 Ω ±1%</code>，范围 4.653 ~ 4.747 Ω。</li>
+      <li><strong>五环 · 棕 黑 黑 黑 棕</strong>：有效数字 100，倍率 ×1，误差 ±1% → <code>100 × 1 = 100 Ω ±1%</code>，范围 99 ~ 101 Ω。</li>
+      <li><strong>五环 · 棕 黑 黑 棕 金</strong>：有效数字 100，倍率 ×10，误差 ±5% → <code>100 × 10 = 1000 Ω = 1 kΩ ±5%</code>，范围 950 ~ 1050 Ω。</li>
+      <li><strong>五环 · 黄 紫 黑 银 棕</strong>：有效数字 470，倍率 ×0.01，误差 ±1% → <code>470 × 0.01 = 4.7 Ω ±1%</code>，范围 4.653 ~ 4.747 Ω。</li>
+      <li><strong>四环 · 棕 黑 棕 金</strong>：有效数字 10，倍率 ×10，误差 ±5% → <code>10 × 10 = 100 Ω ±5%</code>，范围 95 ~ 105 Ω。</li>
     </ul>
   </section>
   <section class="section">
     <div class="section-head"><h2>非法输入提示</h2></div>
-    <p>本工具使用下拉选择，误差环只开放标准误差档，倍率环开放金与银，有效数字环不开放金与银，因此不会出现黑色误差环或 ±20% 估算。若读取结果与手算用例不一致，请按「误差环位置 → 环序 → 倍率」顺序复核。</p>
+    <p>本工具使用下拉选择，误差环只开放标准误差档，倍率环开放金与银，有效数字环不开放金与银，因此不会出现黑色误差环或 ±20% 估算。若读取结果与手算用例不一致，请先核对「四环 / 五环」标法，再按「误差环位置 → 环序 → 倍率」顺序复核。</p>
   </section>
 </main>
 <footer class="site-footer"><div class="wrap footer-inner">

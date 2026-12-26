@@ -229,6 +229,32 @@ function renderInline(text) {
   return s;
 }
 
+/* 轻量构建期语法高亮：零依赖、先分词后转义，不执行任意代码 */
+function highlightCode(raw, lang) {
+  const l = (lang || '').toLowerCase();
+  if (l === 'js' || l === 'javascript') {
+    const re = /(\/\/[^\n]*|\/\*[\s\S]*?\*\/)|("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|`(?:\\.|[^`\\])*`)|\b(const|let|var|function|return|if|else|for|while|true|false|null|undefined|new|typeof|throw|try|catch)\b|\b(\d+(?:\.\d+)?)\b/g;
+    let out = '', last = 0, m;
+    while ((m = re.exec(raw)) !== null) {
+      out += e(raw.slice(last, m.index));
+      const cls = m[1] ? 'tok-com' : m[2] ? 'tok-str' : m[3] ? 'tok-kw' : 'tok-num';
+      out += '<span class="' + cls + '">' + e(m[0]) + '</span>';
+      last = re.lastIndex;
+    }
+    return out + e(raw.slice(last));
+  }
+  if (l === 'markdown' || l === 'md') {
+    return raw.split('\n').map(function (line) {
+      if (/^\s*#{1,6}\s/.test(line)) return '<span class="tok-kw">' + e(line) + '</span>';
+      if (/^\s*(?:---+|\*\*\*+)\s*$/.test(line)) return '<span class="tok-com">' + e(line) + '</span>';
+      const mm = line.match(/^(\s*(?:[-*+]|\d+\.)\s)(.*)$/);
+      if (mm) return '<span class="tok-num">' + e(mm[1]) + '</span>' + e(mm[2]);
+      return e(line);
+    }).join('\n');
+  }
+  return e(raw);
+}
+
 function renderMarkdown(md) {
   const lines = md.replace(/<!--[\s\S]*?-->/g, '').replace(/\r\n/g, '\n').split('\n');
   const out = [];
@@ -249,7 +275,7 @@ function renderMarkdown(md) {
   function flushFence() {
     const label = fenceLang ? e(fenceLang) : '代码';
     out.push('<div class="code-block"><div class="code-bar"><span>' + label + '</span><button class="copy-btn" type="button" data-label="复制">复制</button></div><pre><code>' +
-      e(fenceLines.join('\n')) + '</code></pre></div>');
+      highlightCode(fenceLines.join('\n'), fenceLang) + '</code></pre></div>');
     fenceLines = []; fenceLang = ''; inFence = false;
   }
   function isTableSep(line) { return /^\s*\|?[\s:-]+\|[\s|:-]*$/.test(line); }
@@ -386,7 +412,7 @@ function postRow(post) {
     '" data-series="' + e(post.series) + '" data-tags="' + e(post.tags.join('|')) + '" data-search="' + e(search) + '">\n' +
     '  <div class="post-date">' + e(post.date) + '</div>\n' +
     '  <div class="post-main">\n' +
-    '    <h3><a href="' + e(post.url) + '">' + e(post.title) + '</a></h3>\n' +
+    '    <h2><a href="' + e(post.url) + '">' + e(post.title) + '</a></h2>\n' +
     '    <p class="post-excerpt">' + e(post.excerpt) + '</p>\n' +
     '    <div class="meta"><span class="cat' + (post.category === '业余爱好' ? ' warm' : '') + '">' + e(post.category) + '</span>' +
     '<span class="section-label">' + e(post.section) + '</span>' +
@@ -552,6 +578,7 @@ function articleHtml(post, prev, next) {
     '<span>' + e(post.title) + '</span>'
   ].join(' / ');
   const body =
+    '    <div class="read-progress" aria-hidden="true"><span id="read-progress-bar"></span></div>\n' +
     '    <article class="article">\n' +
     '      <nav class="breadcrumb" aria-label="面包屑">' + crumbs + '</nav>\n' +
     '      <h1>' + e(post.title) + '</h1>\n' +
