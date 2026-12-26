@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>关于 · 我的个人空间</title>
+<meta name="description" content="这里存放电子技术、编程与建站方面的笔记，也记录旅行、摄影和读书。文章用 Markdown 写，推送后自动更新上线。">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="我的个人空间" href="rss.xml">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="site-header"><div class="wrap header-inner">
+  <a class="brand" href="index.html"><span class="brand-mark"></span>我的个人空间</a>
+  <nav class="nav"><a href="index.html">首页</a><a href="posts.html">文章</a><a href="archive.html">归档</a><a href="tools/resistor.html">工具</a><a href="about.html" class="active">关于</a></nav>
+</div></header>
+<main class="wrap"><div class="page-head"><h1>关于</h1><p>技术笔记、业余观察与顺手做的小工具</p></div>
+    <div class="article">
+      <div class="prose">
+        <p>这里存放电子技术、编程与建站方面的笔记，也记录旅行、摄影和读书。文章用 Markdown 写，推送后自动更新上线。</p>
+        <h2>这个站是怎么搭的</h2>
+        <p>纯静态文件，没有服务器和数据库。所有文章以 Markdown 存在 <code>content/</code> 目录，运行 <code>node build.js</code> 生成 <code>dist/</code>，再部署到任意静态托管即可。</p>
+        <h2>以后怎么加文章</h2>
+        <ol>
+          <li>在 <code>content/</code> 里新建 <code>YYYY-MM-DD-英文短名.md</code></li>
+          <li>复制下面这段头部并改掉内容：</li>
+        </ol>
+        <pre><code>---
+title: 文章标题
+date: 2026-12-26
+category: 专业技术
+tags: [标签一, 标签二]
+excerpt: 一句话摘要
+---
+
+正文用 Markdown 写。</code></pre>
+        <ol start="3"><li>运行 <code>node build.js</code>，预览 <code>dist/index.html</code>；确认后把 <code>dist/</code> 发布出去。</li></ol>
+        <h2>费用</h2>
+        <p>程序、托管、HTTPS、二级域名、评论和搜索都免费。只有想换成自己的专属域名时才需要按年购买。</p>
+        <h2>联系与订阅</h2>
+        <p>可以通过 <a href="rss.xml">RSS</a> 订阅更新。</p>
+      </div>
+    </div>
+  </main>
+<footer class="site-footer"><div class="wrap footer-inner">
+  <span>用纯静态文件搭建 · 无需服务器 · 支持 RSS · © 2026 你的名字</span>
+  <div class="footer-links"><a href="rss.xml">RSS</a><a href="posts.html">全部文章</a></div>
+</div></footer>
+<script src="assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>全部文章 · 我的个人空间</title>
+<meta name="description" content="这里存放电子技术、编程与建站方面的笔记，也记录旅行、摄影和读书。文章用 Markdown 写，推送后自动更新上线。">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="我的个人空间" href="rss.xml">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="site-header"><div class="wrap header-inner">
+  <a class="brand" href="index.html"><span class="brand-mark"></span>我的个人空间</a>
+  <nav class="nav"><a href="index.html">首页</a><a href="posts.html" class="active">文章</a><a href="archive.html">归档</a><a href="tools/resistor.html">工具</a><a href="about.html">关于</a></nav>
+</div></header>
+<main class="wrap">
+    <div class="page-head"><h1>全部文章</h1><p>共 5 篇 · 输入关键词或按标签筛选</p></div>
+    <div class="filters">
+      <input class="search-input" id="post-search" type="search" placeholder="搜索标题、摘要或正文…">
+      <div class="tag-filters"><button class="tag-btn active" data-tag-filter="">全部</button><button class="tag-btn" data-tag-filter="建站">#建站</button><button class="tag-btn" data-tag-filter="静态站点">#静态站点</button><button class="tag-btn" data-tag-filter="工具选型">#工具选型</button><button class="tag-btn" data-tag-filter="电子">#电子</button><button class="tag-btn" data-tag-filter="工具">#工具</button><button class="tag-btn" data-tag-filter="旅行">#旅行</button><button class="tag-btn" data-tag-filter="摄影">#摄影</button><button class="tag-btn" data-tag-filter="读书">#读书</button><button class="tag-btn" data-tag-filter="科技史">#科技史</button></div>
+    </div>
+    <div class="post-list"><article class="post-row" data-post-row data-tags="建站|静态站点" data-search="用纯静态文件搭一个个人空间 不买服务器、不装数据库，把文章写成 Markdown，推上去就自动上线。这篇记录整个站点是怎么组织的。 建站 静态站点 专业技术 搭个人站最容易半途而废的原因，往往不是技术难，而是**维护成本太高**：服务器要续费、系统要打补丁、数据库要备份，写两篇文章之后就懒得管了。
+
+这个站点换了个思路：所有页面都是预先生成好的静态文件，托管在免费平台上。发布一次，剩下的交给 CDN。
+
+## 站点的两部分
+
+我把「个人门户」和「博客」合在了一起：
+
+- **门户**：首页分「专业技术 / 业余爱好 / 工具与资料」三块，一眼能看清这个站是做什么的
+- **博客**：每篇文章是一个 Markdown 文件，自动生成列表、归档、标签和 RSS
+
+这样既有目录式的清晰感，也有持续写作的时间线。
+
+## 写新文章只要三步
+
+1. 在 `content/` 下新建一个 `.md` 文件，文件名以日期开头
+2. 填好头部的标题、日期、分类、标签和摘要
+3. 运行 `node build.js`，把 `dist/` 目录推到托管平台
+
+```bash
+node build.js
+git add . &amp;&amp; git commit -m &quot;新增文章&quot; &amp;&amp; git push
+```
+
+## 为什么带个小工具
+
+资料型页面和工具型页面比纯文章更耐看。比如 tools/resistor.html 和 tools/rc-filter.html，都是几十行 JavaScript 的本地计算，没有后端，也不收集任何数据。
+
+&gt; 一个个人站最好的状态，是写完文章之后几乎不需要再「运维」它。
+
+下一步可以看看 [Astro、Hugo 与 Hexo 怎么选](posts/astro-hugo-hexo.html)，决定要不要换成更成熟的生成器。">
+  <div class="post-date">2026-12-20</div>
+  <div class="post-main">
+    <h3><a href="posts/static-site-from-scratch.html">用纯静态文件搭一个个人空间</a></h3>
+    <p class="post-excerpt">不买服务器、不装数据库，把文章写成 Markdown，推上去就自动上线。这篇记录整个站点是怎么组织的。</p>
+    <div class="meta"><span class="cat">专业技术</span><span class="tag">#建站</span> <span class="tag">#静态站点</span></div>
+  </div>
+</article><article class="post-row" data-post-row data-tags="工具选型|静态站点" data-search="Astro、Hugo 与 Hexo：静态博客怎么选 三个主流静态站点生成器的取舍：构建速度、主题生态、上手门槛，以及什么时候其实不必上框架。 工具选型 静态站点 专业技术 问「用哪个做博客」之前，先问自己：**要写多少篇、要不要定制页面、愿不愿碰命令行**。
+
+## 一句话对比
+
+| 工具 | 语言 | 特点 | 适合谁 |
+|---|---|---|---|
+| Hugo | Go | 单文件、极快，几百篇也是秒级 | 文章多、追求速度和简洁 |
+| Astro | JavaScript | 组件化，内容和交互页面都好做 | 想要门户 + 博客 + 工具页混合站 |
+| Hexo | Node.js | 中文主题多、生态老牌 | 想挑现成主题、快速开写 |
+
+## 我的判断
+
+如果只是「按时间倒序写文章」，Hugo 最省心，一个可执行文件加一个主题就能跑很多年。
+
+但如果你像这个站一样，首页要分区导航、要嵌小工具、以后还可能加作品集或资料库，**Astro 更顺手**：组件化的写法让「门户」和「博客」能自然拼在一起，而不是硬套一个博客主题。
+
+## 什么时候不必上框架
+
+页面数量在几十以内、布局改动不频繁时，纯静态文件 + 一个几十行的构建脚本完全够用，就像这个站现在这样：
+
+- 零依赖，不用装几百个 npm 包
+- 文章是纯 Markdown，换个工具也能直接搬走
+- 构建结果就是最终文件，可直接拖到任意静态托管
+
+&gt; 工具是为内容服务的。先把第一篇写出来，再决定要不要换更重的框架，通常不会错。
+
+真要迁移到 Astro 时，Markdown 文件可以原样带过去，不会浪费。">
+  <div class="post-date">2026-12-10</div>
+  <div class="post-main">
+    <h3><a href="posts/astro-hugo-hexo.html">Astro、Hugo 与 Hexo：静态博客怎么选</a></h3>
+    <p class="post-excerpt">三个主流静态站点生成器的取舍：构建速度、主题生态、上手门槛，以及什么时候其实不必上框架。</p>
+    <div class="meta"><span class="cat">专业技术</span><span class="tag">#工具选型</span> <span class="tag">#静态站点</span></div>
+  </div>
+</article><article class="post-row" data-post-row data-tags="电子|工具" data-search="电阻色环速记与在线计算 整理五环电阻的色环读数规则，顺手做了一个本地计算的色环计算器，不用再对着表格数颜色。 电子 工具 专业技术 每回路转查一次色环表挺浪费时间的，干脆把规则记下来，再配一个 tools/resistor.html。
+
+## 五环怎么读
+
+前 **3 环**是有效数字，第 **4 环**是倍率，第 **5 环**是误差：
+
+| 颜色 | 数字 | 倍率 | 误差 |
+|---|---|---|---|
+| 黑 | 0 | ×1 | — |
+| 棕 | 1 | ×10 | ±1% |
+| 红 | 2 | ×100 | ±2% |
+| 橙 | 3 | ×1k | — |
+| 黄 | 4 | ×10k | — |
+| 绿 | 5 | ×100k | ±0.5% |
+| 蓝 | 6 | ×1M | ±0.25% |
+| 紫 | 7 | ×10M | ±0.1% |
+| 灰 | 8 | ×100M | ±0.05% |
+| 白 | 9 | ×1G | — |
+| 金 | — | ×0.1 | ±5% |
+| 银 | — | ×0.01 | ±10% |
+
+举个例：棕、黑、黑、红、棕 → `100 × 100 = 10 kΩ`，误差 ±1%。
+
+## 辨认第一环的小技巧
+
+- 靠近引线一端的通常是第一环，误差环（金/银）一般单独隔得稍远
+- 五环电阻的前两环不会是金或银
+- 实在分不清方向时，两个方向各算一次，看哪个值落在常见阻值系列（E24 / E96）里
+
+配合 tools/rc-filter.html 可以把阻值和电容一起代进去估算截止频率。
+
+&gt; 测量永远比猜色环可靠，色环表只用来在没带万用表的时候兜底。">
+  <div class="post-date">2026-11-22</div>
+  <div class="post-main">
+    <h3><a href="posts/resistor-color-code.html">电阻色环速记与在线计算</a></h3>
+    <p class="post-excerpt">整理五环电阻的色环读数规则，顺手做了一个本地计算的色环计算器，不用再对着表格数颜色。</p>
+    <div class="meta"><span class="cat">专业技术</span><span class="tag">#电子</span> <span class="tag">#工具</span></div>
+  </div>
+</article><article class="post-row" data-post-row data-tags="旅行|摄影" data-search="一次周末徒步：带上相机出门 不赶景点、不做攻略，只挑一条安静的山路，把上午交给光线和风。 旅行 摄影 业余爱好 工作日大多对着屏幕，周末最想做的是去一个没有信号也不太要紧的地方。
+
+## 轻装清单
+
+- 一台相机 + 一支常用定焦，不带三脚架
+- 水、一件防风外套、一小包零食
+- 手机离线地图，纸质地图偶尔反而更安心
+
+## 关于拍照
+
+这次没给自己定「要拍出什么」的目标，反而是最放松的一次。早晨的侧光打在石阶和树皮上，随手拍的几张比刻意构图的更耐看。
+
+&gt; 带相机出门的意义，很多时候是逼自己慢下来，认真看一眼路边的东西。
+
+## 路线记录
+
+| 时间 | 行程 |
+|---|---|
+| 07:30 | 山脚出发，气温刚好 |
+| 09:10 | 半山腰歇脚，补水 |
+| 10:40 | 到顶，云散开了一阵 |
+| 12:20 | 原路下山，顺路吃碗面 |
+
+下次想试试傍晚出发，看看日落前的光线。">
+  <div class="post-date">2026-10-08</div>
+  <div class="post-main">
+    <h3><a href="posts/weekend-hike.html">一次周末徒步：带上相机出门</a></h3>
+    <p class="post-excerpt">不赶景点、不做攻略，只挑一条安静的山路，把上午交给光线和风。</p>
+    <div class="meta"><span class="cat warm">业余爱好</span><span class="tag">#旅行</span> <span class="tag">#摄影</span></div>
+  </div>
+</article><article class="post-row" data-post-row data-tags="读书|科技史" data-search="读技术史时，我到底在看什么 技术史最迷人的部分不是&quot;谁发明了什么&quot;，而是一个个看似偶然的选择如何慢慢变成了今天的基础设施。 读书 科技史 业余爱好 最近翻了几本讲计算机与电子技术演进的书，越读越觉得：很多我们现在习以为常的东西，当年都只是某个工程师在资源极其有限时做的一个妥协。
+
+## 打动我的三个瞬间
+
+1. **晶体管诞生之前**，真空管占了整间屋子，散热和寿命是每天要面对的问题
+2. **早期编程语言**几乎没有&quot;用户体验&quot;这个概念，能跑通就是胜利
+3. **互联网最初的设计目标**只是让几台机器互相备份资料，没人预判到后来的规模
+
+## 为什么值得读
+
+做技术的人容易只盯着当下的工具链，觉得新框架一出旧经验就作废了。技术史提供的其实是一种**时间尺度**：哪些原理几十年没变，哪些热闹只是周期。
+
+&gt; 理解一样东西是怎么来的，比记住它怎么用，更能帮你判断它接下来会往哪去。
+
+## 顺手记一句
+
+书里反复出现的一件事是：真正改变行业的，往往不是最&quot;聪明&quot;的方案，而是**在合适的时机、以合适的成本可量产**的方案。这条规律放在今天的工程选型里，一样成立。">
+  <div class="post-date">2026-09-15</div>
+  <div class="post-main">
+    <h3><a href="posts/reading-tech-history.html">读技术史时，我到底在看什么</a></h3>
+    <p class="post-excerpt">技术史最迷人的部分不是&quot;谁发明了什么&quot;，而是一个个看似偶然的选择如何慢慢变成了今天的基础设施。</p>
+    <div class="meta"><span class="cat warm">业余爱好</span><span class="tag">#读书</span> <span class="tag">#科技史</span></div>
+  </div>
+</article></div>
+    <p class="empty" id="filter-empty" style="display:none">没有匹配的文章。</p>
+  </main>
+<footer class="site-footer"><div class="wrap footer-inner">
+  <span>用纯静态文件搭建 · 无需服务器 · 支持 RSS · © 2026 你的名字</span>
+  <div class="footer-links"><a href="rss.xml">RSS</a><a href="posts.html">全部文章</a></div>
+</div></footer>
+<script src="assets/app.js"></script>
+</body>
+</html>

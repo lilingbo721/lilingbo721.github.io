@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>电阻色环速记与在线计算 · 我的个人空间</title>
+<meta name="description" content="这里存放电子技术、编程与建站方面的笔记，也记录旅行、摄影和读书。文章用 Markdown 写，推送后自动更新上线。">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="我的个人空间" href="../rss.xml">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="site-header"><div class="wrap header-inner">
+  <a class="brand" href="../index.html"><span class="brand-mark"></span>我的个人空间</a>
+  <nav class="nav"><a href="../index.html">首页</a><a href="../posts.html" class="active">文章</a><a href="../archive.html">归档</a><a href="../tools/resistor.html">工具</a><a href="../about.html">关于</a></nav>
+</div></header>
+<main class="wrap"><article class="article">
+      <div class="breadcrumb"><a href="../index.html">首页</a> / <a href="../posts.html">文章</a> / 专业技术</div>
+      <h1>电阻色环速记与在线计算</h1>
+      <div class="article-meta meta"><span>2026-11-22</span><span class="cat">专业技术</span><span class="tag">#电子</span> <span class="tag">#工具</span></div>
+      <div class="prose"><p>每回路转查一次色环表挺浪费时间的，干脆把规则记下来，再配一个 ../tools/resistor.html。</p>
+
+<h2>五环怎么读</h2>
+
+<p>前 <strong>3 环</strong>是有效数字，第 <strong>4 环</strong>是倍率，第 <strong>5 环</strong>是误差：</p>
+
+<table><thead><tr><th>颜色</th><th>数字</th><th>倍率</th><th>误差</th></tr></thead><tbody><tr><td>黑</td><td>0</td><td>×1</td><td>—</td></tr><tr><td>棕</td><td>1</td><td>×10</td><td>±1%</td></tr><tr><td>红</td><td>2</td><td>×100</td><td>±2%</td></tr><tr><td>橙</td><td>3</td><td>×1k</td><td>—</td></tr><tr><td>黄</td><td>4</td><td>×10k</td><td>—</td></tr><tr><td>绿</td><td>5</td><td>×100k</td><td>±0.5%</td></tr><tr><td>蓝</td><td>6</td><td>×1M</td><td>±0.25%</td></tr><tr><td>紫</td><td>7</td><td>×10M</td><td>±0.1%</td></tr><tr><td>灰</td><td>8</td><td>×100M</td><td>±0.05%</td></tr><tr><td>白</td><td>9</td><td>×1G</td><td>—</td></tr><tr><td>金</td><td>—</td><td>×0.1</td><td>±5%</td></tr><tr><td>银</td><td>—</td><td>×0.01</td><td>±10%</td></tr></tbody></table>
+
+<p>举个例：棕、黑、黑、红、棕 → <code>100 × 100 = 10 kΩ</code>，误差 ±1%。</p>
+
+<h2>辨认第一环的小技巧</h2>
+
+<ul><li>靠近引线一端的通常是第一环，误差环（金/银）一般单独隔得稍远</li><li>五环电阻的前两环不会是金或银</li><li>实在分不清方向时，两个方向各算一次，看哪个值落在常见阻值系列（E24 / E96）里</li></ul>
+
+<p>配合 ../tools/rc-filter.html 可以把阻值和电容一起代进去估算截止频率。</p>
+
+<blockquote><p>测量永远比猜色环可靠，色环表只用来在没带万用表的时候兜底。</p></blockquote></div>
+      <div class="post-nav">
+      <a href="../posts/weekend-hike.html">← 一次周末徒步：带上相机出门</a>
+      <a href="../posts/astro-hugo-hexo.html" style="text-align:right">Astro、Hugo 与 Hexo：静态博客怎么选 →</a>
+    </div>
+    </article></main>
+<footer class="site-footer"><div class="wrap footer-inner">
+  <span>用纯静态文件搭建 · 无需服务器 · 支持 RSS · © 2026 你的名字</span>
+  <div class="footer-links"><a href="../rss.xml">RSS</a><a href="../posts.html">全部文章</a></div>
+</div></footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>

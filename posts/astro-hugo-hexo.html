@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Astro、Hugo 与 Hexo：静态博客怎么选 · 我的个人空间</title>
+<meta name="description" content="这里存放电子技术、编程与建站方面的笔记，也记录旅行、摄影和读书。文章用 Markdown 写，推送后自动更新上线。">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="我的个人空间" href="../rss.xml">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="site-header"><div class="wrap header-inner">
+  <a class="brand" href="../index.html"><span class="brand-mark"></span>我的个人空间</a>
+  <nav class="nav"><a href="../index.html">首页</a><a href="../posts.html" class="active">文章</a><a href="../archive.html">归档</a><a href="../tools/resistor.html">工具</a><a href="../about.html">关于</a></nav>
+</div></header>
+<main class="wrap"><article class="article">
+      <div class="breadcrumb"><a href="../index.html">首页</a> / <a href="../posts.html">文章</a> / 专业技术</div>
+      <h1>Astro、Hugo 与 Hexo：静态博客怎么选</h1>
+      <div class="article-meta meta"><span>2026-12-10</span><span class="cat">专业技术</span><span class="tag">#工具选型</span> <span class="tag">#静态站点</span></div>
+      <div class="prose"><p>问「用哪个做博客」之前，先问自己：<strong>要写多少篇、要不要定制页面、愿不愿碰命令行</strong>。</p>
+
+<h2>一句话对比</h2>
+
+<table><thead><tr><th>工具</th><th>语言</th><th>特点</th><th>适合谁</th></tr></thead><tbody><tr><td>Hugo</td><td>Go</td><td>单文件、极快，几百篇也是秒级</td><td>文章多、追求速度和简洁</td></tr><tr><td>Astro</td><td>JavaScript</td><td>组件化，内容和交互页面都好做</td><td>想要门户 + 博客 + 工具页混合站</td></tr><tr><td>Hexo</td><td>Node.js</td><td>中文主题多、生态老牌</td><td>想挑现成主题、快速开写</td></tr></tbody></table>
+
+<h2>我的判断</h2>
+
+<p>如果只是「按时间倒序写文章」，Hugo 最省心，一个可执行文件加一个主题就能跑很多年。</p>
+
+<p>但如果你像这个站一样，首页要分区导航、要嵌小工具、以后还可能加作品集或资料库，<strong>Astro 更顺手</strong>：组件化的写法让「门户」和「博客」能自然拼在一起，而不是硬套一个博客主题。</p>
+
+<h2>什么时候不必上框架</h2>
+
+<p>页面数量在几十以内、布局改动不频繁时，纯静态文件 + 一个几十行的构建脚本完全够用，就像这个站现在这样：</p>
+
+<ul><li>零依赖，不用装几百个 npm 包</li><li>文章是纯 Markdown，换个工具也能直接搬走</li><li>构建结果就是最终文件，可直接拖到任意静态托管</li></ul>
+
+<blockquote><p>工具是为内容服务的。先把第一篇写出来，再决定要不要换更重的框架，通常不会错。</p></blockquote>
+
+<p>真要迁移到 Astro 时，Markdown 文件可以原样带过去，不会浪费。</p></div>
+      <div class="post-nav">
+      <a href="../posts/resistor-color-code.html">← 电阻色环速记与在线计算</a>
+      <a href="../posts/static-site-from-scratch.html" style="text-align:right">用纯静态文件搭一个个人空间 →</a>
+    </div>
+    </article></main>
+<footer class="site-footer"><div class="wrap footer-inner">
+  <span>用纯静态文件搭建 · 无需服务器 · 支持 RSS · © 2026 你的名字</span>
+  <div class="footer-links"><a href="../rss.xml">RSS</a><a href="../posts.html">全部文章</a></div>
+</div></footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>

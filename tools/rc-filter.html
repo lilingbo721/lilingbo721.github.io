@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RC 截止频率计算器 · 我的个人空间</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="site-header"><div class="wrap header-inner">
+  <a class="brand" href="../index.html"><span class="brand-mark"></span>我的个人空间</a>
+  <nav class="nav"><a href="../index.html">首页</a><a href="../posts.html">文章</a><a href="../archive.html">归档</a><a href="../about.html">关于</a></nav>
+</div></header>
+<main class="wrap">
+  <div class="page-head"><h1>RC 低通截止频率</h1><p>f<sub>c</sub> = 1 / (2πRC)</p></div>
+  <div class="tool-panel">
+    <div class="tool-box" id="rc-app">
+      <div class="field-row">
+        <label class="field">电阻 R (kΩ)<input id="rc-r" type="number" step="any" value="10"></label>
+        <label class="field">电容 C (µF)<input id="rc-c" type="number" step="any" value="0.1"></label>
+      </div>
+      <div class="result" id="rc-out">—</div>
+      <p class="color-list" id="rc-detail"></p>
+    </div>
+  </div>
+</main>
+<footer class="site-footer"><div class="wrap footer-inner"><span>纯静态小工具 · 本地计算，不上传任何数据</span><div class="footer-links"><a href="../index.html">返回首页</a></div></div></footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>

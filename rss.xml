@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0"><channel>
+  <title>我的个人空间</title><link>https://lilingbo721.github.io</link>
+  <description>技术笔记、业余观察与顺手做的小工具</description><language>zh-CN</language>
+  <item>
+    <title>用纯静态文件搭一个个人空间</title>
+    <link>https://lilingbo721.github.io/posts/static-site-from-scratch.html</link>
+    <guid>https://lilingbo721.github.io/posts/static-site-from-scratch.html</guid>
+    <pubDate>Sun, 20 Dec 2026 00:00:00 GMT</pubDate>
+    <description>不买服务器、不装数据库，把文章写成 Markdown，推上去就自动上线。这篇记录整个站点是怎么组织的。</description>
+    <category>专业技术</category>
+  </item>
+<item>
+    <title>Astro、Hugo 与 Hexo：静态博客怎么选</title>
+    <link>https://lilingbo721.github.io/posts/astro-hugo-hexo.html</link>
+    <guid>https://lilingbo721.github.io/posts/astro-hugo-hexo.html</guid>
+    <pubDate>Thu, 10 Dec 2026 00:00:00 GMT</pubDate>
+    <description>三个主流静态站点生成器的取舍：构建速度、主题生态、上手门槛，以及什么时候其实不必上框架。</description>
+    <category>专业技术</category>
+  </item>
+<item>
+    <title>电阻色环速记与在线计算</title>
+    <link>https://lilingbo721.github.io/posts/resistor-color-code.html</link>
+    <guid>https://lilingbo721.github.io/posts/resistor-color-code.html</guid>
+    <pubDate>Sun, 22 Nov 2026 00:00:00 GMT</pubDate>
+    <description>整理五环电阻的色环读数规则，顺手做了一个本地计算的色环计算器，不用再对着表格数颜色。</description>
+    <category>专业技术</category>
+  </item>
+<item>
+    <title>一次周末徒步：带上相机出门</title>
+    <link>https://lilingbo721.github.io/posts/weekend-hike.html</link>
+    <guid>https://lilingbo721.github.io/posts/weekend-hike.html</guid>
+    <pubDate>Thu, 08 Oct 2026 00:00:00 GMT</pubDate>
+    <description>不赶景点、不做攻略，只挑一条安静的山路，把上午交给光线和风。</description>
+    <category>业余爱好</category>
+  </item>
+<item>
+    <title>读技术史时，我到底在看什么</title>
+    <link>https://lilingbo721.github.io/posts/reading-tech-history.html</link>
+    <guid>https://lilingbo721.github.io/posts/reading-tech-history.html</guid>
+    <pubDate>Tue, 15 Sep 2026 00:00:00 GMT</pubDate>
+    <description>技术史最迷人的部分不是&quot;谁发明了什么&quot;，而是一个个看似偶然的选择如何慢慢变成了今天的基础设施。</description>
+    <category>业余爱好</category>
+  </item>
+</channel></rss>
