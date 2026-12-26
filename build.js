@@ -477,7 +477,8 @@ function homeHtml(posts) {
     '<button type="button" class="home-cat-btn active" data-home-category="" aria-pressed="true">全部</button>' +
     '<button type="button" class="home-cat-btn" data-home-category="专业技术" aria-pressed="false">专业技术</button>' +
     '<button type="button" class="home-cat-btn" data-home-category="业余爱好" aria-pressed="false">业余爱好</button></div>\n' +
-    '      <div class="post-list" data-home-list>' + (count ? posts.slice(0, 6).map(postRow).join('\n') : '<p class="empty">还没有文章，第一篇写完就会出现在这里。</p>') + '</div>\n' +
+    // 首页「最新文章」最多展示 12 篇，完整列表见 posts.html
+    '      <div class="post-list" data-home-list>' + (count ? posts.slice(0, 12).map(postRow).join('\n') : '<p class="empty">还没有文章，第一篇写完就会出现在这里。</p>') + '</div>\n' +
     '      <p class="empty" id="home-empty" style="display:none">没有匹配的文章。</p>\n' +
     '    </section>\n' +
     '    <section class="section">\n' +
