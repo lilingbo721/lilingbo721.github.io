@@ -1,0 +1,27 @@
+  <div class="page-head"><h1>RC 低通截止频率</h1><p>一阶 RC 低通｜f<sub>c</sub> = 1 / (2πRC)</p></div>
+  <div class="tool-panel">
+    <div class="tool-box" id="rc-app">
+      <div class="field-row">
+        <label class="field">电阻 R (kΩ)<input id="rc-r" type="number" step="any" value="1"></label>
+        <label class="field">电容 C (µF)<input id="rc-c" type="number" step="any" value="1"></label>
+      </div>
+      <div class="result" id="rc-out">—</div>
+      <p class="color-list" id="rc-detail"></p>
+    </div>
+  </div>
+  <section class="section">
+    <div class="section-head"><h2>公式与单位说明</h2></div>
+    <p class="formula-box">f<sub>c</sub> = 1 / (2πRC)　｜　τ = RC</p>
+    <p>输入 R 单位为 kΩ（10³ Ω），C 单位为 µF（10⁻⁶ F）；换算后 <code>R(kΩ) × C(µF) = τ(ms)</code>。截止频率处幅值降为输入的 1/√2（约 0.707，−3.01 dB），相位 −45°。公式假设理想电压源、忽略源阻抗与负载。推导见<a href="../posts/rc-lowpass-cutoff.html">RC 低通截止频率：推导与手算示例</a>。</p>
+  </section>
+  <section class="section">
+    <div class="section-head"><h2>手算用例</h2></div>
+    <ul class="cases">
+      <li><strong>1 kΩ + 1 µF</strong>：<code>RC = 10³ × 10⁻⁶ = 1 ms</code> → <code>f<sub>c</sub> = 1/(2π×0.001) ≈ 159.15 Hz</code>。</li>
+      <li><strong>10 kΩ + 0.1 µF</strong>：<code>RC = 10⁴ × 10⁻⁷ = 1 ms</code> → <code>f<sub>c</sub> ≈ 159.15 Hz</code>。</li>
+    </ul>
+  </section>
+  <section class="section">
+    <div class="section-head"><h2>非法输入提示</h2></div>
+    <p>空值、0 与负数提示「请输入大于 0 的数值」；含字母或其他非法字符提示「输入含非法字符，请检查」；超出可计算范围提示「数值过大，无法计算」。页面不输出 NaN。</p>
+  </section>

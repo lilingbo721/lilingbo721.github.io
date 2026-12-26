@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>欧姆定律与功率计算器 · lilingbo 的个人空间</title>
+<meta name="description" content="在电压、电流、电阻任意两项之间换算第三项并计算功率 V = IR、P = VI，附手算示例，纯本地计算，不上传数据。">
+<link rel="canonical" href="https://lilingbo721.github.io/tools/ohm-law.html">
+<meta property="og:site_name" content="lilingbo 的个人空间">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:type" content="website">
+<meta property="og:title" content="欧姆定律与功率计算器 · lilingbo 的个人空间">
+<meta property="og:description" content="在电压、电流、电阻任意两项之间换算第三项并计算功率 V = IR、P = VI，附手算示例，纯本地计算，不上传数据。">
+<meta property="og:url" content="https://lilingbo721.github.io/tools/ohm-law.html">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "首页",
+      "item": "https://lilingbo721.github.io/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "工具与计算",
+      "item": "https://lilingbo721.github.io/tools.html"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "欧姆定律与功率",
+      "item": "https://lilingbo721.github.io/tools/ohm-law.html"
+    }
+  ]
+}
+</script>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="lilingbo 的个人空间" href="../rss.xml">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body id="top">
+<header class="site-header"><div class="wrap header-inner">
+  <a class="brand" href="../index.html"><span class="brand-mark"></span>lilingbo 的个人空间</a>
+  <nav class="nav" aria-label="主导航"><a href="../index.html">首页</a><a href="../posts.html">文章</a><a href="../archive.html">归档</a><a href="../tools.html" class="active" aria-current="page">工具</a><a href="../about.html">关于</a></nav>
+</div></header>
+<main class="wrap">
+  <div class="page-head"><h1>欧姆定律与功率计算器</h1><p>任意两项求第三项｜V = IR，P = VI</p></div>
+  <div class="tool-panel">
+    <div class="tool-box" id="ohm-law-app">
+      <div class="field-row">
+        <label class="field">计算方式<select id="ohm-mode">
+          <option value="vi">由电压 V 与电流 I 求电阻 R</option>
+          <option value="vr">由电压 V 与电阻 R 求电流 I</option>
+          <option value="ir">由电流 I 与电阻 R 求电压 V</option>
+        </select></label>
+      </div>
+      <div class="field-row">
+        <label class="field" data-ohm-field="v">电压 V (V)<input id="ohm-v" type="number" step="any" value="5"></label>
+        <label class="field" data-ohm-field="i">电流 I (mA)<input id="ohm-i" type="number" step="any" value="5"></label>
+        <label class="field" data-ohm-field="r">电阻 R (kΩ)<input id="ohm-r" type="number" step="any" value="4"></label>
+      </div>
+      <div class="result" id="ohm-out">—</div>
+      <p class="color-list" id="ohm-detail"></p>
+    </div>
+  </div>
+  <section class="section">
+    <div class="section-head"><h2>公式与单位说明</h2></div>
+    <p class="formula-box">V = I × R　｜　P = V × I = I² × R = V² / R</p>
+    <p>统一到 SI 基本单位：V 用 V，I 用 A（1 mA = 10⁻³ A），R 用 Ω（1 kΩ = 10³ Ω），P 用 W（1 mW = 10⁻³ W）。选择计算方式后，只填写对应的两个已知量；功率由三项中的任意两项推导，结果以 mW 显示。</p>
+  </section>
+  <section class="section">
+    <div class="section-head"><h2>手算用例</h2></div>
+    <ul class="cases">
+      <li><strong>5 V + 5 mA（求 R）</strong>：<code>R = 5 / 0.005 = 1000 Ω = 1 kΩ</code>，<code>P = 5 × 5 = 25 mW</code>。</li>
+      <li><strong>12 V + 4 kΩ（求 I）</strong>：<code>I = 12 / 4000 = 0.003 A = 3 mA</code>，<code>P = 12 × 3 = 36 mW</code>。</li>
+    </ul>
+  </section>
+  <section class="section">
+    <div class="section-head"><h2>非法输入提示</h2></div>
+    <p>空值、0 与负数提示「请输入大于 0 的数值」；含非法字符提示「输入含非法字符，请检查」；超出可计算范围提示「数值过大，无法计算」。切换计算方式时仅读取当前显示的两个输入项。</p>
+  </section>
+</main>
+<footer class="site-footer"><div class="wrap footer-inner">
+  <span>纯静态小工具 · 本地计算，不上传任何数据</span>
+  <div class="footer-links"><a href="../tools.html">工具索引</a><a href="led-resistor.html">LED 限流电阻</a><a href="capacitor-code.html">电容标称读数</a><a href="../index.html">返回首页</a></div>
+</div></footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>

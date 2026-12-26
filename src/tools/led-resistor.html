@@ -1,0 +1,28 @@
+  <div class="page-head"><h1>LED 限流电阻计算器</h1><p>串联限流｜R = (V<sub>s</sub> − V<sub>f</sub>) / I</p></div>
+  <div class="tool-panel">
+    <div class="tool-box" id="led-resistor-app">
+      <div class="field-row">
+        <label class="field">供电电压 V<sub>s</sub> (V)<input id="led-vs" type="number" step="any" value="5"></label>
+        <label class="field">LED 正向压降 V<sub>f</sub> (V)<input id="led-vf" type="number" step="any" value="2"></label>
+        <label class="field">目标电流 I (mA)<input id="led-i" type="number" step="any" value="10"></label>
+      </div>
+      <div class="result" id="led-out">—</div>
+      <p class="color-list" id="led-detail"></p>
+    </div>
+  </div>
+  <section class="section">
+    <div class="section-head"><h2>公式与单位说明</h2></div>
+    <p class="formula-box">R = (V<sub>s</sub> − V<sub>f</sub>) / I　｜　P<sub>R</sub> = (V<sub>s</sub> − V<sub>f</sub>) × I</p>
+    <p>V<sub>s</sub> 为供电电压，V<sub>f</sub> 为 LED 在该电流下的正向压降，I 为目标电流（mA，换算为 A 后代入）。电阻耗散功率 P<sub>R</sub> 单位为 mW。必须满足 V<sub>s</sub> &gt; V<sub>f</sub>，否则电阻无法起到限流作用。V<sub>f</sub> 随器件与电流变化，实际选型请查所用 LED 数据手册并留足功率余量。</p>
+  </section>
+  <section class="section">
+    <div class="section-head"><h2>手算用例</h2></div>
+    <ul class="cases">
+      <li><strong>5 V / 2 V / 10 mA</strong>：压降 <code>5 − 2 = 3 V</code> → <code>R = 3 / 0.01 = 300 Ω</code>，<code>P<sub>R</sub> = 3 × 10 = 30 mW</code>。</li>
+      <li><strong>12 V / 2 V / 20 mA</strong>：压降 <code>12 − 2 = 10 V</code> → <code>R = 10 / 0.02 = 500 Ω</code>，<code>P<sub>R</sub> = 10 × 20 = 200 mW</code>。</li>
+    </ul>
+  </section>
+  <section class="section">
+    <div class="section-head"><h2>非法输入提示</h2></div>
+    <p>空值、0 与负数提示「请输入大于 0 的数值」；含非法字符提示「输入含非法字符，请检查」；超出可计算范围提示「数值过大，无法计算」；V<sub>s</sub> ≤ V<sub>f</sub> 时提示「供电电压必须高于 LED 正向压降」。</p>
+  </section>

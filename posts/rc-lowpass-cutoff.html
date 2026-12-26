@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RC 低通截止频率：推导与手算示例 · lilingbo 的个人空间</title>
+<meta name="description" content="从容抗出发推导 f_c = 1/(2πRC)，给出两组手算与单位换算核对，并说明 −3 dB 与公式前提。">
+<link rel="canonical" href="https://lilingbo721.github.io/posts/rc-lowpass-cutoff.html">
+<meta property="og:site_name" content="lilingbo 的个人空间">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:type" content="article">
+<meta property="og:title" content="RC 低通截止频率：推导与手算示例 · lilingbo 的个人空间">
+<meta property="og:description" content="从容抗出发推导 f_c = 1/(2πRC)，给出两组手算与单位换算核对，并说明 −3 dB 与公式前提。">
+<meta property="og:url" content="https://lilingbo721.github.io/posts/rc-lowpass-cutoff.html">
+<script type="application/ld+json">
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "RC 低通截止频率：推导与手算示例",
+    "description": "从容抗出发推导 f_c = 1/(2πRC)，给出两组手算与单位换算核对，并说明 −3 dB 与公式前提。",
+    "datePublished": "2026-12-26",
+    "dateModified": "2026-12-26",
+    "author": {
+      "@type": "Person",
+      "name": "lilingbo"
+    },
+    "mainEntityOfPage": "https://lilingbo721.github.io/posts/rc-lowpass-cutoff.html",
+    "inLanguage": "zh-CN",
+    "articleSection": "电子技术",
+    "keywords": "RC,截止频率,单位换算"
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "首页",
+        "item": "https://lilingbo721.github.io/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "专业技术",
+        "item": "https://lilingbo721.github.io/posts.html?category=%E4%B8%93%E4%B8%9A%E6%8A%80%E6%9C%AF"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "RC 低通截止频率：推导与手算示例",
+        "item": "https://lilingbo721.github.io/posts/rc-lowpass-cutoff.html"
+      }
+    ]
+  }
+]
+</script>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="lilingbo 的个人空间" href="../rss.xml">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body id="top">
+<header class="site-header"><div class="wrap header-inner">
+  <a class="brand" href="../index.html"><span class="brand-mark"></span>lilingbo 的个人空间</a>
+  <nav class="nav" aria-label="主导航"><a href="../index.html">首页</a><a href="../posts.html" class="active" aria-current="page">文章</a><a href="../archive.html">归档</a><a href="../tools.html">工具</a><a href="../about.html">关于</a></nav>
+</div></header>
+<main class="wrap">
+    <article class="article">
+      <nav class="breadcrumb" aria-label="面包屑"><a href="../index.html">首页</a> / <a href="../posts.html?category=%E4%B8%93%E4%B8%9A%E6%8A%80%E6%9C%AF">专业技术</a> / <a href="../posts.html?category=%E4%B8%93%E4%B8%9A%E6%8A%80%E6%9C%AF&section=%E7%94%B5%E5%AD%90%E6%8A%80%E6%9C%AF">电子技术</a> / <span>RC 低通截止频率：推导与手算示例</span></nav>
+      <h1>RC 低通截止频率：推导与手算示例</h1>
+      <div class="article-meta"><div class="meta"><time datetime="2026-12-26">2026-12-26</time><span class="cat">专业技术</span><span class="section-label">电子技术</span><span class="tag">RC</span><span class="tag">截止频率</span><span class="tag">单位换算</span></div></div>
+      <div class="article-layout">
+        <div class="prose"><h2 id="sec-1">一、传递函数与推导</h2>
+<p>一阶 RC 低通电路由串联电阻 R 与对地电容 C 组成，输出取电容两端。电容容抗为 <code>X_C = 1/(jωC)</code>，由分压关系得到传递函数：</p>
+<p><code>H(jω) = Z_C / (R + Z_C) = 1 / (1 + jωRC)</code></p>
+<p>其幅值为 <code>|H(jω)| = 1 / √(1 + (ωRC)²)</code>。截止频率定义为输出幅值下降到输入的 <code>1/√2</code>（约 0.707）时的频率，对应功率减半，即 −3.01 dB：</p>
+<p><code>1 / √(1 + (ω_c RC)²) = 1/√2  ⇒  ω_c = 1/(RC)  ⇒  f_c = 1 / (2πRC)</code></p>
+<p>在截止频率处，相位为 <code>−arctan(ω_c RC) = −45°</code>。公式中 <code>ω</code> 单位为 rad/s，<code>f</code> 单位为 Hz，R 用 Ω、C 用 F，结果才是 Hz。</p>
+<p>从幅频关系还能看出两个常用性质：当 <code>f ≪ f_c</code> 时，<code>ωRC ≪ 1</code>，<code>|H| ≈ 1</code>，信号基本无衰减通过；当 <code>f ≫ f_c</code> 时，<code>|H| ≈ 1/(ωRC)</code>，频率每提高 10 倍，幅值约降为十分之一，即 −20 dB/十倍频。由于 <code>ω_c = 1/(RC)</code> 与 <code>f_c = ω_c/(2π)</code> 相差一个 2π，手算时最易犯的错误是把角频率 ω（rad/s）与频率 f（Hz）混用，漏掉或多乘一次 2π。</p>
+<h2 id="sec-2">二、单位换算与两组手算</h2>
+<p>常用电子元件标注为 kΩ 与 µF，换算关系为 <code>1 kΩ = 10³ Ω</code>、<code>1 µF = 10⁻⁶ F</code>，因此 <code>R(kΩ) × C(µF)</code> 对应的时间常数是 <code>R × C ms</code>（因为 10³ × 10⁻⁶ = 10⁻³ s）。</p>
+<div class="table-wrap"><table><thead><tr><th>单位</th><th>与基本单位的关系</th><th>说明</th></tr></thead><tbody><tr><td>kΩ</td><td>10³ Ω</td><td>千欧</td></tr><tr><td>MΩ</td><td>10⁶ Ω</td><td>兆欧</td></tr><tr><td>µF</td><td>10⁻⁶ F</td><td>微法</td></tr><tr><td>nF</td><td>10⁻⁹ F</td><td>纳法，1 µF = 1000 nF</td></tr><tr><td>pF</td><td>10⁻¹² F</td><td>皮法，1 nF = 1000 pF</td></tr></tbody></table></div>
+<p><strong>例一：R = 1 kΩ，C = 1 µF</strong>。乘积 <code>RC = 10³ × 10⁻⁶ = 10⁻³ s = 1 ms</code>，所以 <code>f_c = 1/(2π × 10⁻³) ≈ 159.15 Hz</code>。</p>
+<p><strong>例二：R = 10 kΩ，C = 0.1 µF</strong>。乘积同样是 <code>10⁴ × 10⁻⁷ = 10⁻³ s = 1 ms</code>，所以 <code>f_c ≈ 159.15 Hz</code>。两组取值的 RC 乘积相同，截止频率必然相同；这一对照可用于检查单位换算是否漏掉 10 的幂次。</p>
+<p><strong>例三：R = 1 kΩ，C = 10 nF</strong>。先把 nF 换为 µF：<code>10 nF = 0.01 µF</code>，于是 <code>RC = 1 × 0.01 = 0.01 ms = 10⁻⁵ s</code>，<code>f_c = 1/(2π × 10⁻⁵) ≈ 15.92 kHz</code>。三组例子覆盖 µF 与 nF 两种常见量级，换算时可统一遵循「先把电容写成 µF、电阻写成 kΩ，再得到 τ(ms)」的顺序，减少中间步骤出错的机会。</p>
+<p>若要由目标截止频率反推元件值，可先用 <code>τ = 1/(2π f_c)</code> 求出时间常数，再在 R 与 C 之间分配：先选常见电容值，再算 <code>R = τ / C</code>。例如目标 <code>f_c ≈ 159.15 Hz</code> 时 <code>τ = 1 ms</code>，选 <code>C = 0.1 µF</code> 得 <code>R = 10 kΩ</code>，与例二一致。</p>
+<p>反推时还要留意两件事：一是电容在相同容值下不同介质类型的体积、温度稳定性与等效串联电阻差别很大，不能只看容值；二是算出的电阻值若落在标准阻值系列之外，应取最接近的标准值再回代公式重算 <code>f_c</code>。例如算得 31.8 kΩ 时取 31.6 kΩ 或 33 kΩ，截止频率会相应略有偏移，偏移量由所选阻值直接代入公式得到，不需要额外假设。</p>
+<p>把三例的 <code>R × C</code> 与 <code>f_c</code> 并列看，可以得到一条快速自检规律：<code>R(kΩ) × C(µF) = 1</code> 时 <code>f_c ≈ 159.15 Hz</code>；乘积变为 0.01 时，截止频率提高 100 倍，变为约 15.92 kHz。频域按 10 倍频线性变化，而 RC 乘积按相同倍数反向变化，这条关系可用于口算校验数量级。</p>
+<h2 id="sec-3">三、公式前提与边界</h2>
+<p>上述推导假设理想电压源、电阻与电容为理想元件，且输出端不接负载、信号源内阻可忽略。实际电路中，源阻抗 <code>R_s</code> 与电阻 R 串联，使等效电阻变为 <code>R_s + R</code>；负载电阻 <code>R_L</code> 与电容 C 并联，使等效电容支路的极点变为 <code>1 / ((R_s + R) ∥ R_L) C</code>，同时引入静态分压衰减。因此带负载时不能只把 R 替换为 <code>R ∥ R_L</code>，还要把源阻抗与直流分压一并考虑。</p>
+<p>电容容差、介质类型、温度特性与漏电流也会带来偏差，尤其是 µF 级电解电容的容差通常远大于标称精度。本文只给公式可推出的理论值，不给出未经测量的实测数据。</p>
+<p>当 R 或 C 不大于 0、或输入含非法字符时，公式无物理意义，计算程序应先判错并给出中文提示，而不是输出 NaN 或无穷大。</p>
+<h2 id="sec-4">四、用工具核对</h2>
+<p>站内<a href="../../tools/rc-filter.html">RC 截止频率计算器</a>以 kΩ 与 µF 为输入单位，直接套用 <code>f_c = 1/(2πRC)</code>，并同时显示时间常数 τ = RC。输入 1 与 1、或 10 与 0.1，均应得到 159.15 Hz 与 τ = 1.00 ms，可与上面的手算结果对照。</p>
+<h2 id="sec-5">小结</h2>
+<p>记住 <code>f_c = 1/(2πRC)</code> 的关键是把 R、C 统一到 Ω 与 F，或利用 <code>R(kΩ) × C(µF) = τ(ms)</code> 快速核对量级。两组 RC 乘积相同的实例得到同一截止频率，说明单位换算正确；涉及源阻抗与负载时，需要先把实际等效电路化简到一阶模型再套公式。</p>
+          <div class="post-nav"><a href="../posts/js-form-number-validation.html">← 上一篇：JavaScript 表单数值输入的边界检查：从 NaN 到单位换算</a><a href="../posts/rc-step-response.html">下一篇：一阶 RC 阶跃响应：解析解与数值计算对照 →</a></div>
+          <a class="back-top" href="#top">返回顶部 ↑</a>
+        </div>
+        <aside class="toc" aria-label="文章目录"><div class="toc-title">目录</div><ol><li class=""><a href="#sec-1">一、传递函数与推导</a></li><li class=""><a href="#sec-2">二、单位换算与两组手算</a></li><li class=""><a href="#sec-3">三、公式前提与边界</a></li><li class=""><a href="#sec-4">四、用工具核对</a></li><li class=""><a href="#sec-5">小结</a></li></ol></aside>
+      </div>
+    </article>
+</main>
+<footer class="site-footer"><div class="wrap footer-inner">
+  <span>用纯静态文件搭建 · 无需服务器 · 支持 RSS · © 2026 lilingbo</span>
+  <div class="footer-links"><a href="../rss.xml">RSS</a><a href="../posts.html">全部文章</a><a href="../tools.html">工具索引</a><a href="../index.html">返回首页</a></div>
+</div></footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>

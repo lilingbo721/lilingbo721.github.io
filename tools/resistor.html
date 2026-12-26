@@ -3,16 +3,52 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>电阻色环计算器 · 我的个人空间</title>
+<title>电阻色环计算器 · lilingbo 的个人空间</title>
+<meta name="description" content="按五环或四环颜色计算电阻阻值、倍率与标准误差档，附标准色码对照与手算示例，纯本地计算。">
+<link rel="canonical" href="https://lilingbo721.github.io/tools/resistor.html">
+<meta property="og:site_name" content="lilingbo 的个人空间">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:type" content="website">
+<meta property="og:title" content="电阻色环计算器 · lilingbo 的个人空间">
+<meta property="og:description" content="按五环或四环颜色计算电阻阻值、倍率与标准误差档，附标准色码对照与手算示例，纯本地计算。">
+<meta property="og:url" content="https://lilingbo721.github.io/tools/resistor.html">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "首页",
+      "item": "https://lilingbo721.github.io/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "工具与计算",
+      "item": "https://lilingbo721.github.io/tools.html"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "电阻色环计算器",
+      "item": "https://lilingbo721.github.io/tools/resistor.html"
+    }
+  ]
+}
+</script>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="lilingbo 的个人空间" href="../rss.xml">
 <link rel="stylesheet" href="../assets/style.css">
 </head>
-<body>
+<body id="top">
 <header class="site-header"><div class="wrap header-inner">
-  <a class="brand" href="../index.html"><span class="brand-mark"></span>我的个人空间</a>
-  <nav class="nav"><a href="../index.html">首页</a><a href="../posts.html">文章</a><a href="../archive.html">归档</a><a href="../tools.html" class="active">工具</a><a href="../about.html">关于</a></nav>
+  <a class="brand" href="../index.html"><span class="brand-mark"></span>lilingbo 的个人空间</a>
+  <nav class="nav" aria-label="主导航"><a href="../index.html">首页</a><a href="../posts.html">文章</a><a href="../archive.html">归档</a><a href="../tools.html" class="active" aria-current="page">工具</a><a href="../about.html">关于</a></nav>
 </div></header>
 <main class="wrap">
-  <div class="page-head"><h1>电阻色环计算器</h1><p>五环电阻：前三位有效数字、倍率、误差</p></div>
+  <div class="page-head"><h1>电阻色环计算器</h1><p>五环与四环标法｜四环 (D1D2)×倍率，五环 (D1D2D3)×倍率</p></div>
   <div class="tool-panel">
     <div class="tool-box" id="resistor-app">
       <div class="field-row">
@@ -25,11 +61,31 @@
       <div class="bands" id="resistor-bands"></div>
       <div class="result" id="resistor-result">—</div>
       <p class="color-list" id="resistor-tolerance"></p>
-      <p class="color-list">色环顺序：黑0 / 棕1 / 红2 / 橙3 / 黄4 / 绿5 / 蓝6 / 紫7 / 灰8 / 白9；倍率金 ×0.1、银 ×0.01；误差金 ±5%、银 ±10%。</p>
+      <p class="color-list">色环顺序：黑0 / 棕1 / 红2 / 橙3 / 黄4 / 绿5 / 蓝6 / 紫7 / 灰8 / 白9；倍率金 ×0.1、银 ×0.01；误差金 ±5%、银 ±10%、棕 ±1%、红 ±2%、绿 ±0.5%、蓝 ±0.25%、紫 ±0.1%、灰 ±0.05%。黑色不作误差环。</p>
     </div>
   </div>
+  <section class="section">
+    <div class="section-head"><h2>公式与单位说明</h2></div>
+    <p class="formula-box">四环：R = (D1×10 + D2) × 倍率　｜　五环：R = (D1×100 + D2×10 + D3) × 倍率</p>
+    <p>前三环为有效数字，第四环为倍率，第五环为标准误差档。结果单位取 Ω、kΩ（10³ Ω）或 MΩ（10⁶ Ω）；上下限按标称值 × (1 ± 误差) 计算。完整色码表见<a href="../posts/resistor-color-code.html">电阻色环识读：五环读数与误差速查</a>。</p>
+  </section>
+  <section class="section">
+    <div class="section-head"><h2>手算用例</h2></div>
+    <ul class="cases">
+      <li><strong>棕 黑 黑 黑 棕</strong>：有效数字 100，倍率 ×1，误差 ±1% → <code>100 × 1 = 100 Ω ±1%</code>，范围 99 ~ 101 Ω。</li>
+      <li><strong>棕 黑 黑 棕 金</strong>：有效数字 100，倍率 ×10，误差 ±5% → <code>100 × 10 = 1000 Ω = 1 kΩ ±5%</code>，范围 950 ~ 1050 Ω。</li>
+      <li><strong>黄 紫 黑 银 棕</strong>：有效数字 470，倍率 ×0.01，误差 ±1% → <code>470 × 0.01 = 4.7 Ω ±1%</code>，范围 4.653 ~ 4.747 Ω。</li>
+    </ul>
+  </section>
+  <section class="section">
+    <div class="section-head"><h2>非法输入提示</h2></div>
+    <p>本工具使用下拉选择，误差环只开放标准误差档，倍率环开放金与银，有效数字环不开放金与银，因此不会出现黑色误差环或 ±20% 估算。若读取结果与手算用例不一致，请按「误差环位置 → 环序 → 倍率」顺序复核。</p>
+  </section>
 </main>
-<footer class="site-footer"><div class="wrap footer-inner"><span>纯静态小工具 · 本地计算，不上传任何数据</span><div class="footer-links"><a href="../tools.html">工具索引</a><a href="rc-filter.html">RC 截止频率计算器</a><a href="../index.html">返回首页</a></div></div></footer>
+<footer class="site-footer"><div class="wrap footer-inner">
+  <span>纯静态小工具 · 本地计算，不上传任何数据</span>
+  <div class="footer-links"><a href="../tools.html">工具索引</a><a href="capacitor-code.html">电容标称读数</a><a href="rc-filter.html">RC 截止频率计算器</a><a href="../index.html">返回首页</a></div>
+</div></footer>
 <script src="../assets/app.js"></script>
 </body>
 </html>

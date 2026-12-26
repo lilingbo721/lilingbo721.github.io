@@ -4,30 +4,84 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>全部文章 · lilingbo 的个人空间</title>
-<meta name="description" content="这里存放电子技术、编程与建站方面的笔记，也记录旅行、摄影和读书。文章用 Markdown 写，推送后自动更新上线。">
+<meta name="description" content="按专业技术（电子技术、单片机与嵌入式、仿真与计算、编程语言、建站与网页）与业余爱好两大类浏览全部文章，支持按栏目、标签与关键词筛选。">
+<link rel="canonical" href="https://lilingbo721.github.io/posts.html">
+<meta property="og:site_name" content="lilingbo 的个人空间">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:type" content="website">
+<meta property="og:title" content="全部文章 · lilingbo 的个人空间">
+<meta property="og:description" content="按专业技术（电子技术、单片机与嵌入式、仿真与计算、编程语言、建站与网页）与业余爱好两大类浏览全部文章，支持按栏目、标签与关键词筛选。">
+<meta property="og:url" content="https://lilingbo721.github.io/posts.html">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="alternate" type="application/rss+xml" title="lilingbo 的个人空间" href="rss.xml">
 <link rel="stylesheet" href="assets/style.css">
 </head>
-<body>
+<body id="top">
 <header class="site-header"><div class="wrap header-inner">
   <a class="brand" href="index.html"><span class="brand-mark"></span>lilingbo 的个人空间</a>
-  <nav class="nav"><a href="index.html">首页</a><a href="posts.html" class="active">文章</a><a href="archive.html">归档</a><a href="tools.html">工具</a><a href="about.html">关于</a></nav>
+  <nav class="nav" aria-label="主导航"><a href="index.html">首页</a><a href="posts.html" class="active" aria-current="page">文章</a><a href="archive.html">归档</a><a href="tools.html">工具</a><a href="about.html">关于</a></nav>
 </div></header>
 <main class="wrap">
-    <div class="page-head"><h1>全部文章</h1><p>共 0 篇 · 按大类、栏目、标签或关键词筛选</p></div>
+    <div class="page-head"><h1>全部文章</h1><p>共 6 篇 · 按大类、栏目、标签或关键词筛选</p></div>
     <div class="filters">
-      <div class="filter-row" id="cat-tabs"><button type="button" class="cat-tab active" data-category="">全部</button><button type="button" class="cat-tab" data-category="专业技术">专业技术</button><button type="button" class="cat-tab" data-category="业余爱好">业余爱好</button></div>
-      <div class="filter-row" id="section-tabs"><button type="button" class="section-btn active" data-section="" data-parent="">全部栏目</button><button type="button" class="section-btn" data-section="电子技术" data-parent="专业技术">电子技术</button><button type="button" class="section-btn" data-section="单片机与嵌入式" data-parent="专业技术">单片机与嵌入式</button><button type="button" class="section-btn" data-section="仿真与计算" data-parent="专业技术">仿真与计算</button><button type="button" class="section-btn" data-section="编程语言" data-parent="专业技术">编程语言</button><button type="button" class="section-btn" data-section="建站与网页" data-parent="专业技术">建站与网页</button><button type="button" class="section-btn" data-section="旅行游记" data-parent="业余爱好">旅行游记</button><button type="button" class="section-btn" data-section="摄影与近摄" data-parent="业余爱好">摄影与近摄</button><button type="button" class="section-btn" data-section="读书与观影" data-parent="业余爱好">读书与观影</button><button type="button" class="section-btn" data-section="科技史与历史" data-parent="业余爱好">科技史与历史</button></div>
-      <input class="search-input" id="post-search" type="search" placeholder="搜索标题、摘要或正文…">
-      <div class="tag-filters"><button class="tag-btn active" data-tag-filter="">全部标签</button></div>
+      <div class="filter-row" id="cat-tabs" role="group" aria-label="按大类筛选"><button type="button" class="cat-tab active" data-category="" aria-pressed="true">全部</button><button type="button" class="cat-tab" data-category="专业技术" aria-pressed="false">专业技术</button><button type="button" class="cat-tab" data-category="业余爱好" aria-pressed="false">业余爱好</button></div>
+      <div class="filter-row" id="section-tabs" role="group" aria-label="按栏目筛选"><button type="button" class="section-btn active" data-section="" data-parent="" aria-pressed="true">全部栏目</button><button type="button" class="section-btn" data-section="电子技术" data-parent="专业技术" aria-pressed="false">电子技术</button><button type="button" class="section-btn" data-section="单片机与嵌入式" data-parent="专业技术" aria-pressed="false">单片机与嵌入式</button><button type="button" class="section-btn" data-section="仿真与计算" data-parent="专业技术" aria-pressed="false">仿真与计算</button><button type="button" class="section-btn" data-section="编程语言" data-parent="专业技术" aria-pressed="false">编程语言</button><button type="button" class="section-btn" data-section="建站与网页" data-parent="专业技术" aria-pressed="false">建站与网页</button><button type="button" class="section-btn" data-section="旅行游记" data-parent="业余爱好" aria-pressed="false">旅行游记</button><button type="button" class="section-btn" data-section="摄影与近摄" data-parent="业余爱好" aria-pressed="false">摄影与近摄</button><button type="button" class="section-btn" data-section="读书与观影" data-parent="业余爱好" aria-pressed="false">读书与观影</button><button type="button" class="section-btn" data-section="科技史与历史" data-parent="业余爱好" aria-pressed="false">科技史与历史</button></div>
+      <label class="field" for="post-search">关键词筛选<input class="search-input" id="post-search" type="search" placeholder="搜索标题、摘要或标签…"></label>
+      <div class="tag-filters" role="group" aria-label="按标签筛选"><button class="tag-btn active" data-tag-filter="" aria-pressed="true">全部标签</button><button class="tag-btn" data-tag-filter="电阻" aria-pressed="false">电阻</button><button class="tag-btn" data-tag-filter="色环" aria-pressed="false">色环</button><button class="tag-btn" data-tag-filter="误差" aria-pressed="false">误差</button><button class="tag-btn" data-tag-filter="读书笔记" aria-pressed="false">读书笔记</button><button class="tag-btn" data-tag-filter="观影记录" aria-pressed="false">观影记录</button><button class="tag-btn" data-tag-filter="Markdown" aria-pressed="false">Markdown</button><button class="tag-btn" data-tag-filter="RC" aria-pressed="false">RC</button><button class="tag-btn" data-tag-filter="时间常数" aria-pressed="false">时间常数</button><button class="tag-btn" data-tag-filter="数值计算" aria-pressed="false">数值计算</button><button class="tag-btn" data-tag-filter="截止频率" aria-pressed="false">截止频率</button><button class="tag-btn" data-tag-filter="单位换算" aria-pressed="false">单位换算</button><button class="tag-btn" data-tag-filter="JavaScript" aria-pressed="false">JavaScript</button><button class="tag-btn" data-tag-filter="输入校验" aria-pressed="false">输入校验</button><button class="tag-btn" data-tag-filter="NaN" aria-pressed="false">NaN</button><button class="tag-btn" data-tag-filter="GPIO" aria-pressed="false">GPIO</button><button class="tag-btn" data-tag-filter="定时器" aria-pressed="false">定时器</button><button class="tag-btn" data-tag-filter="数据手册" aria-pressed="false">数据手册</button></div>
     </div>
-    <div class="post-list" id="all-post-list"></div>
-    <p class="empty" id="filter-empty">还没有文章，等第一篇吧。</p>
-  </main>
+    <div class="post-list" id="all-post-list"><article class="post-row" data-post-row data-category="专业技术" data-section="电子技术" data-series="" data-tags="电阻|色环|误差" data-search="电阻色环识读：五环读数与误差速查 从色环位置判定四环与五环，逐环换算有效数字、倍率与误差档，附标准色码表与三组手算核对示例。 专业技术 电子技术 电阻 色环 误差">
+  <div class="post-date">2026-12-26</div>
+  <div class="post-main">
+    <h3><a href="posts/resistor-color-code.html">电阻色环识读：五环读数与误差速查</a></h3>
+    <p class="post-excerpt">从色环位置判定四环与五环，逐环换算有效数字、倍率与误差档，附标准色码表与三组手算核对示例。</p>
+    <div class="meta"><span class="cat">专业技术</span><span class="section-label">电子技术</span><span class="tag">电阻</span><span class="tag">色环</span><span class="tag">误差</span></div>
+  </div>
+</article>
+<article class="post-row" data-post-row data-category="业余爱好" data-section="读书与观影" data-series="" data-tags="读书笔记|观影记录|Markdown" data-search="读书与观影笔记怎么写：一套不含剧透的整理结构 用五个固定字段与一套不含剧透的摘要写法整理读书观影记录，与技术笔记共用日期、标签与归档规则。 业余爱好 读书与观影 读书笔记 观影记录 Markdown">
+  <div class="post-date">2026-12-26</div>
+  <div class="post-main">
+    <h3><a href="posts/reading-viewing-notes.html">读书与观影笔记怎么写：一套不含剧透的整理结构</a></h3>
+    <p class="post-excerpt">用五个固定字段与一套不含剧透的摘要写法整理读书观影记录，与技术笔记共用日期、标签与归档规则。</p>
+    <div class="meta"><span class="cat warm">业余爱好</span><span class="section-label">读书与观影</span><span class="tag">读书笔记</span><span class="tag">观影记录</span><span class="tag">Markdown</span></div>
+  </div>
+</article>
+<article class="post-row" data-post-row data-category="专业技术" data-section="仿真与计算" data-series="" data-tags="RC|时间常数|数值计算" data-search="一阶 RC 阶跃响应：解析解与数值计算对照 给出一阶 RC 充放电解析解与 1τ 至 5τ 比例表，并对照显式欧拉迭代的步长影响与截止频率一致性。 专业技术 仿真与计算 RC 时间常数 数值计算">
+  <div class="post-date">2026-12-26</div>
+  <div class="post-main">
+    <h3><a href="posts/rc-step-response.html">一阶 RC 阶跃响应：解析解与数值计算对照</a></h3>
+    <p class="post-excerpt">给出一阶 RC 充放电解析解与 1τ 至 5τ 比例表，并对照显式欧拉迭代的步长影响与截止频率一致性。</p>
+    <div class="meta"><span class="cat">专业技术</span><span class="section-label">仿真与计算</span><span class="tag">RC</span><span class="tag">时间常数</span><span class="tag">数值计算</span></div>
+  </div>
+</article>
+<article class="post-row" data-post-row data-category="专业技术" data-section="电子技术" data-series="" data-tags="RC|截止频率|单位换算" data-search="RC 低通截止频率：推导与手算示例 从容抗出发推导 f_c = 1/(2πRC)，给出两组手算与单位换算核对，并说明 −3 dB 与公式前提。 专业技术 电子技术 RC 截止频率 单位换算">
+  <div class="post-date">2026-12-26</div>
+  <div class="post-main">
+    <h3><a href="posts/rc-lowpass-cutoff.html">RC 低通截止频率：推导与手算示例</a></h3>
+    <p class="post-excerpt">从容抗出发推导 f_c = 1/(2πRC)，给出两组手算与单位换算核对，并说明 −3 dB 与公式前提。</p>
+    <div class="meta"><span class="cat">专业技术</span><span class="section-label">电子技术</span><span class="tag">RC</span><span class="tag">截止频率</span><span class="tag">单位换算</span></div>
+  </div>
+</article>
+<article class="post-row" data-post-row data-category="专业技术" data-section="编程语言" data-series="" data-tags="JavaScript|输入校验|NaN" data-search="JavaScript 表单数值输入的边界检查：从 NaN 到单位换算 比较 Number 与 parseFloat 的空值行为，给出判空、判有限、判范围的校验顺序，并核对 SI 单位换算与浮点显示。 专业技术 编程语言 JavaScript 输入校验 NaN">
+  <div class="post-date">2026-12-26</div>
+  <div class="post-main">
+    <h3><a href="posts/js-form-number-validation.html">JavaScript 表单数值输入的边界检查：从 NaN 到单位换算</a></h3>
+    <p class="post-excerpt">比较 Number 与 parseFloat 的空值行为，给出判空、判有限、判范围的校验顺序，并核对 SI 单位换算与浮点显示。</p>
+    <div class="meta"><span class="cat">专业技术</span><span class="section-label">编程语言</span><span class="tag">JavaScript</span><span class="tag">输入校验</span><span class="tag">NaN</span></div>
+  </div>
+</article>
+<article class="post-row" data-post-row data-category="专业技术" data-section="单片机与嵌入式" data-series="" data-tags="GPIO|定时器|数据手册" data-search="GPIO 与定时器入门：从数据手册到寄存器配置 以器件无关的通用流程梳理时钟、引脚复用、输出模式与预分频配置，附寄存器占位与配置顺序核对清单。 专业技术 单片机与嵌入式 GPIO 定时器 数据手册">
+  <div class="post-date">2026-12-26</div>
+  <div class="post-main">
+    <h3><a href="posts/gpio-timer-basics.html">GPIO 与定时器入门：从数据手册到寄存器配置</a></h3>
+    <p class="post-excerpt">以器件无关的通用流程梳理时钟、引脚复用、输出模式与预分频配置，附寄存器占位与配置顺序核对清单。</p>
+    <div class="meta"><span class="cat">专业技术</span><span class="section-label">单片机与嵌入式</span><span class="tag">GPIO</span><span class="tag">定时器</span><span class="tag">数据手册</span></div>
+  </div>
+</article></div>
+    <p class="empty" id="filter-empty" style="display:none">没有符合条件的文章，试试放宽筛选条件。</p>
+</main>
 <footer class="site-footer"><div class="wrap footer-inner">
   <span>用纯静态文件搭建 · 无需服务器 · 支持 RSS · © 2026 lilingbo</span>
-  <div class="footer-links"><a href="rss.xml">RSS</a><a href="posts.html">全部文章</a><a href="tools.html">工具索引</a></div>
+  <div class="footer-links"><a href="rss.xml">RSS</a><a href="posts.html">全部文章</a><a href="tools.html">工具索引</a><a href="index.html">返回首页</a></div>
 </div></footer>
 <script src="assets/app.js"></script>
 </body>

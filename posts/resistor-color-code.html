@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>电阻色环识读：五环读数与误差速查 · lilingbo 的个人空间</title>
+<meta name="description" content="从色环位置判定四环与五环，逐环换算有效数字、倍率与误差档，附标准色码表与三组手算核对示例。">
+<link rel="canonical" href="https://lilingbo721.github.io/posts/resistor-color-code.html">
+<meta property="og:site_name" content="lilingbo 的个人空间">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:type" content="article">
+<meta property="og:title" content="电阻色环识读：五环读数与误差速查 · lilingbo 的个人空间">
+<meta property="og:description" content="从色环位置判定四环与五环，逐环换算有效数字、倍率与误差档，附标准色码表与三组手算核对示例。">
+<meta property="og:url" content="https://lilingbo721.github.io/posts/resistor-color-code.html">
+<script type="application/ld+json">
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "电阻色环识读：五环读数与误差速查",
+    "description": "从色环位置判定四环与五环，逐环换算有效数字、倍率与误差档，附标准色码表与三组手算核对示例。",
+    "datePublished": "2026-12-26",
+    "dateModified": "2026-12-26",
+    "author": {
+      "@type": "Person",
+      "name": "lilingbo"
+    },
+    "mainEntityOfPage": "https://lilingbo721.github.io/posts/resistor-color-code.html",
+    "inLanguage": "zh-CN",
+    "articleSection": "电子技术",
+    "keywords": "电阻,色环,误差"
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "首页",
+        "item": "https://lilingbo721.github.io/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "专业技术",
+        "item": "https://lilingbo721.github.io/posts.html?category=%E4%B8%93%E4%B8%9A%E6%8A%80%E6%9C%AF"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "电阻色环识读：五环读数与误差速查",
+        "item": "https://lilingbo721.github.io/posts/resistor-color-code.html"
+      }
+    ]
+  }
+]
+</script>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="lilingbo 的个人空间" href="../rss.xml">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body id="top">
+<header class="site-header"><div class="wrap header-inner">
+  <a class="brand" href="../index.html"><span class="brand-mark"></span>lilingbo 的个人空间</a>
+  <nav class="nav" aria-label="主导航"><a href="../index.html">首页</a><a href="../posts.html" class="active" aria-current="page">文章</a><a href="../archive.html">归档</a><a href="../tools.html">工具</a><a href="../about.html">关于</a></nav>
+</div></header>
+<main class="wrap">
+    <article class="article">
+      <nav class="breadcrumb" aria-label="面包屑"><a href="../index.html">首页</a> / <a href="../posts.html?category=%E4%B8%93%E4%B8%9A%E6%8A%80%E6%9C%AF">专业技术</a> / <a href="../posts.html?category=%E4%B8%93%E4%B8%9A%E6%8A%80%E6%9C%AF&section=%E7%94%B5%E5%AD%90%E6%8A%80%E6%9C%AF">电子技术</a> / <span>电阻色环识读：五环读数与误差速查</span></nav>
+      <h1>电阻色环识读：五环读数与误差速查</h1>
+      <div class="article-meta"><div class="meta"><time datetime="2026-12-26">2026-12-26</time><span class="cat">专业技术</span><span class="section-label">电子技术</span><span class="tag">电阻</span><span class="tag">色环</span><span class="tag">误差</span></div></div>
+      <div class="article-layout">
+        <div class="prose"><h2 id="sec-1">一、先判断四环还是五环</h2>
+<p>读取色环电阻的第一步不是查表，而是确认环数与误差环的位置。常见插件电阻有四环与五环两种标法：四环为「两位有效数字 + 倍率 + 误差」，五环为「三位有效数字 + 倍率 + 误差」。误差环通常与前面的环间距略大，且颜色只可能是金、银或棕、红、绿、蓝、紫、灰之一；<strong>黑色不作误差环</strong>。</p>
+<p>标准误差档如下：金 ±5%、银 ±10%、棕 ±1%、红 ±2%、绿 ±0.5%、蓝 ±0.25%、紫 ±0.1%、灰 ±0.05%。如果末环为黑色，说明判读顺序有误，或该电阻采用其他标法，不能按 ±20% 估算。末环为金或银时，它同时是误差环，不应被误当作倍率环。</p>
+<p>实际读环时，先找间距略大的一端作为末环，再从另一端依次读前三环；若两端间距接近，可结合阻值系列判断：四环末环为金或银、五环末环为棕或红都是常见情形，而黑色末环不符合任一标准误差档。四环电阻常见于 ±5% 与 ±10% 精度，五环电阻多用于 ±1% 与 ±2% 等较高精度场合，但环数与精度并非严格绑定，仍应以误差环为准。</p>
+<h2 id="sec-2">二、标准色码对照表</h2>
+<p>色码表把颜色映射到有效数字、倍率与误差档三列。前三位有效数字环只允许黑到白；倍率环允许黑到白以及金、银；误差环只允许上节列出的标准误差档。</p>
+<div class="table-wrap"><table><thead><tr><th>颜色</th><th>有效数字</th><th>倍率</th><th>误差</th></tr></thead><tbody><tr><td>黑</td><td>0</td><td>×10⁰（1 Ω）</td><td>—</td></tr><tr><td>棕</td><td>1</td><td>×10¹（10 Ω）</td><td>±1%</td></tr><tr><td>红</td><td>2</td><td>×10²（100 Ω）</td><td>±2%</td></tr><tr><td>橙</td><td>3</td><td>×10³（kΩ）</td><td>—</td></tr><tr><td>黄</td><td>4</td><td>×10⁴（10 kΩ）</td><td>—</td></tr><tr><td>绿</td><td>5</td><td>×10⁵（100 kΩ）</td><td>±0.5%</td></tr><tr><td>蓝</td><td>6</td><td>×10⁶（MΩ）</td><td>±0.25%</td></tr><tr><td>紫</td><td>7</td><td>×10⁷（10 MΩ）</td><td>±0.1%</td></tr><tr><td>灰</td><td>8</td><td>×10⁸（100 MΩ）</td><td>±0.05%</td></tr><tr><td>白</td><td>9</td><td>×10⁹（1 GΩ）</td><td>—</td></tr><tr><td>金</td><td>—</td><td>×0.1</td><td>±5%</td></tr><tr><td>银</td><td>—</td><td>×0.01</td><td>±10%</td></tr></tbody></table></div>
+<p>四环读数公式为 <code>(D1 D2) × 倍率</code>，五环为 <code>(D1 D2 D3) × 倍率</code>。这里的 <code>D1 D2 D3</code> 是依次拼接的十进制数字，不是相加。倍率直接取表中的欧姆系数，例如棕对应 ×10，金对应 ×0.1。</p>
+<p>表中「误差」列为空的颜色不用于末环；「有效数字」列为空的金、银不用于前三环。倍率与有效数字两列可以交叉查阅，但同一颜色在不同位置含义不同：棕在有效数字环表示 1，在倍率环表示 ×10，在误差环表示 ±1%。把「颜色 → 含义」与「位置 → 角色」分开记，比死记整张表更不容易混淆。读完后可用标准阻值系列做量级检查：同一有效数字前缀下，相邻倍率之间相差 10 倍，若读数落在明显不常见的量级，优先复核倍率环。</p>
+<h2 id="sec-3">三、三组手算核对</h2>
+<h3 id="sec-3-1">棕 黑 黑 黑 棕 → 100 Ω ±1%</h3>
+<p>五环标法：前三位有效数字为 1、0、0，拼接得 100；第四环黑为 ×1；第五环棕为 ±1%。因此标称值 <code>100 × 1 = 100 Ω</code>，下限 99 Ω、上限 101 Ω。</p>
+<h3 id="sec-3-2">棕 黑 黑 棕 金 → 1 kΩ ±5%</h3>
+<p>同样是五环：前三环 1、0、0 得 100；第四环棕为 ×10；第五环金为 ±5%。标称值 <code>100 × 10 = 1000 Ω = 1 kΩ</code>，下限 950 Ω、上限 1050 Ω。注意末环金是误差环，不能把棕、金两环合并成另一组倍率。</p>
+<h3 id="sec-3-3">黄 紫 黑 银 棕 → 4.7 Ω ±1%</h3>
+<p>前三环 4、7、0 得 470；第四环银为 ×0.01；第五环棕为 ±1%。标称值 <code>470 × 0.01 = 4.7 Ω</code>，下限 4.653 Ω、上限 4.747 Ω。低阻值电阻常见银倍率环，读小数时先算完再换算单位，可避免小数点位置出错。</p>
+<h2 id="sec-4">四、用工具核对与常见误读</h2>
+<p>站内的<a href="../../tools/resistor.html">电阻色环计算器</a>按上述色码表计算标称值、误差档与上下限，默认值为棕黑黑黑棕（100 Ω ±1%），可与第一组手算结果直接对照。</p>
+<p>常见误读有三类：一是从错误一端读起，把误差环当成第一环；二是把四环的金银倍率规则套到五环的误差环上；三是把黑色末环按 ±20% 估算，而标准色码中并没有黑色误差档。遇到环色褪色时，应结合标称系列与电路功能判断，不要凭单一颜色强行给出结论。</p>
+<p>色环读数给出的是标称值与允许误差范围，并不等于实际阻值。若需要确认某只电阻是否在误差档内，可用万用表测量并与上下限比较；测量时表笔接触电阻引脚会引入接触电阻，低阻值（如 4.7 Ω）的测量误差会更明显。此外，电阻的额定功率与耐压不体现在色环中，需查器件规格书；色环只能回答「标称多少、允许偏差多少」这两个问题。</p>
+<h2 id="sec-5">小结</h2>
+<p>先定环数与误差环，再按「有效数字 → 倍率 → 误差」三步换算，最后用上下限检查量级是否合理。色环读数只依赖标准表与十进制乘法，手算与工具应当给出一致结果；若两者不一致，优先复核环序与误差环位置。</p>
+          <div class="post-nav"><a href="../posts/reading-viewing-notes.html">← 上一篇：读书与观影笔记怎么写：一套不含剧透的整理结构</a><span></span></div>
+          <a class="back-top" href="#top">返回顶部 ↑</a>
+        </div>
+        <aside class="toc" aria-label="文章目录"><div class="toc-title">目录</div><ol><li class=""><a href="#sec-1">一、先判断四环还是五环</a></li><li class=""><a href="#sec-2">二、标准色码对照表</a></li><li class=""><a href="#sec-3">三、三组手算核对</a></li><li class="toc-l3"><a href="#sec-3-1">棕 黑 黑 黑 棕 → 100 Ω ±1%</a></li><li class="toc-l3"><a href="#sec-3-2">棕 黑 黑 棕 金 → 1 kΩ ±5%</a></li><li class="toc-l3"><a href="#sec-3-3">黄 紫 黑 银 棕 → 4.7 Ω ±1%</a></li><li class=""><a href="#sec-4">四、用工具核对与常见误读</a></li><li class=""><a href="#sec-5">小结</a></li></ol></aside>
+      </div>
+    </article>
+</main>
+<footer class="site-footer"><div class="wrap footer-inner">
+  <span>用纯静态文件搭建 · 无需服务器 · 支持 RSS · © 2026 lilingbo</span>
+  <div class="footer-links"><a href="../rss.xml">RSS</a><a href="../posts.html">全部文章</a><a href="../tools.html">工具索引</a><a href="../index.html">返回首页</a></div>
+</div></footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>

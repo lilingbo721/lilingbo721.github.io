@@ -1,0 +1,39 @@
+  <div class="page-head"><h1>关于</h1><p>技术笔记、业余观察与顺手做的小工具</p></div>
+  <div class="article">
+    <div class="prose">
+      <p>这里存放电子技术、编程与建站方面的笔记，也记录旅行、摄影和读书。文章用 Markdown 写，推送后自动更新上线。</p>
+      <h2>这个站是怎么搭的</h2>
+      <p>纯静态文件，没有服务器和数据库。文章以 Markdown 存放在 <code>content/</code> 目录，由构建脚本生成静态页面后部署到 GitHub Pages；push 到 main 后由 GitHub Actions 自动完成构建与发布。</p>
+      <h2>栏目结构</h2>
+      <p>文章按「大类 → 固定栏目 → 自由标签」三层组织：</p>
+      <ul>
+        <li><strong>专业技术</strong>：电子技术 · 单片机与嵌入式 · 仿真与计算 · 编程语言 · 建站与网页</li>
+        <li><strong>业余爱好</strong>：旅行游记 · 摄影与近摄 · 读书与观影 · 科技史与历史</li>
+      </ul>
+      <h2>以后怎么加文章</h2>
+      <ol>
+        <li>在 <code>content/posts/</code> 新建 <code>YYYY-MM-DD-英文短名.md</code>；</li>
+        <li>填好下面的 front matter（<code>section</code> 从上面的固定栏目里选，<code>series</code> 可留空，<code>draft</code> 默认 false）与正文；</li>
+        <li>提交并推送到 main，GitHub Actions 自动构建并发布，列表、归档、RSS 与 sitemap 同步更新。</li>
+      </ol>
+      <div class="code-block">
+        <div class="code-bar"><span>front matter 示例</span><button class="copy-btn" type="button" data-label="复制">复制</button></div>
+        <pre><code>---
+title: 电阻色环识读：五环读数与误差速查
+date: 2026-12-26
+category: 专业技术
+section: 电子技术
+series:
+tags: [电阻, 色环, 误差]
+excerpt: 从色环位置判定四环与五环，逐环换算有效数字、倍率与误差档，附标准色码表与三组手算核对示例。
+draft: false
+---
+
+正文用 Markdown 写。</code></pre>
+      </div>
+      <h2>费用</h2>
+      <p>站点使用 GitHub Pages 与 HTTPS，无服务器与数据库支出；自定义域名需另行购买。</p>
+      <h2>联系与订阅</h2>
+      <p>可以通过 <a href="rss.xml">RSS</a> 订阅更新，也可以在 <a href="https://github.com/lilingbo721">GitHub</a> 查看仓库与提交记录。</p>
+    </div>
+  </div>

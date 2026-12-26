@@ -3,28 +3,83 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>RC 截止频率计算器 · 我的个人空间</title>
+<title>RC 截止频率计算器 · lilingbo 的个人空间</title>
+<meta name="description" content="按电阻 R 与电容 C 计算一阶 RC 低通截止频率 f_c = 1/(2πRC)，支持 kΩ 与 µF 单位，附手算核对示例。">
+<link rel="canonical" href="https://lilingbo721.github.io/tools/rc-filter.html">
+<meta property="og:site_name" content="lilingbo 的个人空间">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:type" content="website">
+<meta property="og:title" content="RC 截止频率计算器 · lilingbo 的个人空间">
+<meta property="og:description" content="按电阻 R 与电容 C 计算一阶 RC 低通截止频率 f_c = 1/(2πRC)，支持 kΩ 与 µF 单位，附手算核对示例。">
+<meta property="og:url" content="https://lilingbo721.github.io/tools/rc-filter.html">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "首页",
+      "item": "https://lilingbo721.github.io/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "工具与计算",
+      "item": "https://lilingbo721.github.io/tools.html"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "RC 截止频率计算器",
+      "item": "https://lilingbo721.github.io/tools/rc-filter.html"
+    }
+  ]
+}
+</script>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="lilingbo 的个人空间" href="../rss.xml">
 <link rel="stylesheet" href="../assets/style.css">
 </head>
-<body>
+<body id="top">
 <header class="site-header"><div class="wrap header-inner">
-  <a class="brand" href="../index.html"><span class="brand-mark"></span>我的个人空间</a>
-  <nav class="nav"><a href="../index.html">首页</a><a href="../posts.html">文章</a><a href="../archive.html">归档</a><a href="../tools.html" class="active">工具</a><a href="../about.html">关于</a></nav>
+  <a class="brand" href="../index.html"><span class="brand-mark"></span>lilingbo 的个人空间</a>
+  <nav class="nav" aria-label="主导航"><a href="../index.html">首页</a><a href="../posts.html">文章</a><a href="../archive.html">归档</a><a href="../tools.html" class="active" aria-current="page">工具</a><a href="../about.html">关于</a></nav>
 </div></header>
 <main class="wrap">
-  <div class="page-head"><h1>RC 低通截止频率</h1><p>f<sub>c</sub> = 1 / (2πRC)</p></div>
+  <div class="page-head"><h1>RC 低通截止频率</h1><p>一阶 RC 低通｜f<sub>c</sub> = 1 / (2πRC)</p></div>
   <div class="tool-panel">
     <div class="tool-box" id="rc-app">
       <div class="field-row">
-        <label class="field">电阻 R (kΩ)<input id="rc-r" type="number" step="any" value="10"></label>
-        <label class="field">电容 C (µF)<input id="rc-c" type="number" step="any" value="0.1"></label>
+        <label class="field">电阻 R (kΩ)<input id="rc-r" type="number" step="any" value="1"></label>
+        <label class="field">电容 C (µF)<input id="rc-c" type="number" step="any" value="1"></label>
       </div>
       <div class="result" id="rc-out">—</div>
       <p class="color-list" id="rc-detail"></p>
     </div>
   </div>
+  <section class="section">
+    <div class="section-head"><h2>公式与单位说明</h2></div>
+    <p class="formula-box">f<sub>c</sub> = 1 / (2πRC)　｜　τ = RC</p>
+    <p>输入 R 单位为 kΩ（10³ Ω），C 单位为 µF（10⁻⁶ F）；换算后 <code>R(kΩ) × C(µF) = τ(ms)</code>。截止频率处幅值降为输入的 1/√2（约 0.707，−3.01 dB），相位 −45°。公式假设理想电压源、忽略源阻抗与负载。推导见<a href="../posts/rc-lowpass-cutoff.html">RC 低通截止频率：推导与手算示例</a>。</p>
+  </section>
+  <section class="section">
+    <div class="section-head"><h2>手算用例</h2></div>
+    <ul class="cases">
+      <li><strong>1 kΩ + 1 µF</strong>：<code>RC = 10³ × 10⁻⁶ = 1 ms</code> → <code>f<sub>c</sub> = 1/(2π×0.001) ≈ 159.15 Hz</code>。</li>
+      <li><strong>10 kΩ + 0.1 µF</strong>：<code>RC = 10⁴ × 10⁻⁷ = 1 ms</code> → <code>f<sub>c</sub> ≈ 159.15 Hz</code>。</li>
+    </ul>
+  </section>
+  <section class="section">
+    <div class="section-head"><h2>非法输入提示</h2></div>
+    <p>空值、0 与负数提示「请输入大于 0 的数值」；含字母或其他非法字符提示「输入含非法字符，请检查」；超出可计算范围提示「数值过大，无法计算」。页面不输出 NaN。</p>
+  </section>
 </main>
-<footer class="site-footer"><div class="wrap footer-inner"><span>纯静态小工具 · 本地计算，不上传任何数据</span><div class="footer-links"><a href="../tools.html">工具索引</a><a href="resistor.html">电阻色环计算器</a><a href="../index.html">返回首页</a></div></div></footer>
+<footer class="site-footer"><div class="wrap footer-inner">
+  <span>纯静态小工具 · 本地计算，不上传任何数据</span>
+  <div class="footer-links"><a href="../tools.html">工具索引</a><a href="resistor.html">电阻色环计算器</a><a href="voltage-divider.html">分压电阻计算器</a><a href="../index.html">返回首页</a></div>
+</div></footer>
 <script src="../assets/app.js"></script>
 </body>
 </html>

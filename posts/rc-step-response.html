@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>一阶 RC 阶跃响应：解析解与数值计算对照 · lilingbo 的个人空间</title>
+<meta name="description" content="给出一阶 RC 充放电解析解与 1τ 至 5τ 比例表，并对照显式欧拉迭代的步长影响与截止频率一致性。">
+<link rel="canonical" href="https://lilingbo721.github.io/posts/rc-step-response.html">
+<meta property="og:site_name" content="lilingbo 的个人空间">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:type" content="article">
+<meta property="og:title" content="一阶 RC 阶跃响应：解析解与数值计算对照 · lilingbo 的个人空间">
+<meta property="og:description" content="给出一阶 RC 充放电解析解与 1τ 至 5τ 比例表，并对照显式欧拉迭代的步长影响与截止频率一致性。">
+<meta property="og:url" content="https://lilingbo721.github.io/posts/rc-step-response.html">
+<script type="application/ld+json">
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "一阶 RC 阶跃响应：解析解与数值计算对照",
+    "description": "给出一阶 RC 充放电解析解与 1τ 至 5τ 比例表，并对照显式欧拉迭代的步长影响与截止频率一致性。",
+    "datePublished": "2026-12-26",
+    "dateModified": "2026-12-26",
+    "author": {
+      "@type": "Person",
+      "name": "lilingbo"
+    },
+    "mainEntityOfPage": "https://lilingbo721.github.io/posts/rc-step-response.html",
+    "inLanguage": "zh-CN",
+    "articleSection": "仿真与计算",
+    "keywords": "RC,时间常数,数值计算"
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "首页",
+        "item": "https://lilingbo721.github.io/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "专业技术",
+        "item": "https://lilingbo721.github.io/posts.html?category=%E4%B8%93%E4%B8%9A%E6%8A%80%E6%9C%AF"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "一阶 RC 阶跃响应：解析解与数值计算对照",
+        "item": "https://lilingbo721.github.io/posts/rc-step-response.html"
+      }
+    ]
+  }
+]
+</script>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="lilingbo 的个人空间" href="../rss.xml">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body id="top">
+<header class="site-header"><div class="wrap header-inner">
+  <a class="brand" href="../index.html"><span class="brand-mark"></span>lilingbo 的个人空间</a>
+  <nav class="nav" aria-label="主导航"><a href="../index.html">首页</a><a href="../posts.html" class="active" aria-current="page">文章</a><a href="../archive.html">归档</a><a href="../tools.html">工具</a><a href="../about.html">关于</a></nav>
+</div></header>
+<main class="wrap">
+    <article class="article">
+      <nav class="breadcrumb" aria-label="面包屑"><a href="../index.html">首页</a> / <a href="../posts.html?category=%E4%B8%93%E4%B8%9A%E6%8A%80%E6%9C%AF">专业技术</a> / <a href="../posts.html?category=%E4%B8%93%E4%B8%9A%E6%8A%80%E6%9C%AF&section=%E4%BB%BF%E7%9C%9F%E4%B8%8E%E8%AE%A1%E7%AE%97">仿真与计算</a> / <span>一阶 RC 阶跃响应：解析解与数值计算对照</span></nav>
+      <h1>一阶 RC 阶跃响应：解析解与数值计算对照</h1>
+      <div class="article-meta"><div class="meta"><time datetime="2026-12-26">2026-12-26</time><span class="cat">专业技术</span><span class="section-label">仿真与计算</span><span class="tag">RC</span><span class="tag">时间常数</span><span class="tag">数值计算</span></div></div>
+      <div class="article-layout">
+        <div class="prose"><h2 id="sec-1">一、解析解与时间常数</h2>
+<p>对串联 RC 电路施加从 0 跃变到 <code>V_in</code> 的理想阶跃电压，电容初始电压为 0，由 KVL 可得 <code>RC · dV_c/dt + V_c = V_in</code>。其解为：</p>
+<p><code>V_c(t) = V_in · (1 − e^(−t/τ))</code>，其中 <code>τ = RC</code></p>
+<p>放电过程（初始电压 <code>V_in</code>，最终接地）为 <code>V_c(t) = V_in · e^(−t/τ)</code>。该解由常微分方程的齐次解与稳态特解相加得到：充电时稳态值为 <code>V_in</code>，初始偏差为 <code>−V_in</code>，故偏差按指数衰减；放电时稳态值为 0，初始偏差为 <code>V_in</code>。</p>
+<p>时间常数 <code>τ</code> 决定响应速度，与激励幅度无关。按指数函数计算，经过 1τ、2τ、3τ、5τ 时，充电完成比例分别约为 63.2%、86.5%、95.0%、99.3%；放电剩余比例分别为 36.8%、13.5%、5.0%、0.7%。工程上常把 5τ 视为基本达到稳态的时间，但严格来说指数函数只在无限远处才等于终值。若电容初始电压不为 0，可把响应写成一般式 <code>V_c(t) = V_∞ + (V_0 − V_∞) · e^(−t/τ)</code>，其中 <code>V_0</code> 为初值、<code>V_∞</code> 为终值。</p>
+<p>时间常数与低通截止频率满足 <code>τ = 1/(2π f_c)</code>，即 <code>f_c = 1/(2π τ)</code>，两者描述的是同一个一阶极点。</p>
+<h2 id="sec-2">二、手算对照表</h2>
+<p>取 <code>R = 10 kΩ</code>、<code>C = 0.1 µF</code>（示例待替换）：<code>τ = 10⁴ × 10⁻⁷ = 10⁻³ s = 1 ms</code>。</p>
+<div class="table-wrap"><table><thead><tr><th>时间 t</th><th>t/τ</th><th>充电比例 1 − e^(−t/τ)</th><th>放电比例 e^(−t/τ)</th><th>以 V_in = 5 V 计的充电值</th></tr></thead><tbody><tr><td>0 ms</td><td>0</td><td>0%</td><td>100%</td><td>0 V</td></tr><tr><td>1 ms</td><td>1</td><td>≈63.2%</td><td>≈36.8%</td><td>≈3.16 V</td></tr><tr><td>2 ms</td><td>2</td><td>≈86.5%</td><td>≈13.5%</td><td>≈4.33 V</td></tr><tr><td>3 ms</td><td>3</td><td>≈95.0%</td><td>≈5.0%</td><td>≈4.75 V</td></tr><tr><td>5 ms</td><td>5</td><td>≈99.3%</td><td>≈0.7%</td><td>≈4.97 V</td></tr></tbody></table></div>
+<p>表中百分比来自指数函数的理论值，不依赖任何仿真软件；<code>V_in = 5 V</code> 一列仅为说明比例换算的示例参数（示例待替换）。</p>
+<p>放电列同样可用于核对：若电容先充到 5 V 再经同一电阻放电，1 ms 后剩余 <code>5 × 36.8% ≈ 1.84 V</code>，5 ms 后剩余约 <code>0.035 V</code>。充放电两条曲线在时间轴上互为镜像，二者之和恒等于 <code>V_in</code>，这也是检查计算是否自洽的简单方法：任取同一时刻的充电值与放电值相加，都应回到阶跃幅度。</p>
+<p>若初始电压不为 0，例如从 1 V 跃变到 5 V，则 <code>V_c(t) = 5 − 4 e^(−t/τ)</code>，1τ 时不是 3.16 V，而是 <code>5 − 4 × 0.368 = 3.53 V</code>。可见 63.2% 这个比例只适用于「从 0 阶跃到终值」的情形，套用前必须先确认初始条件。</p>
+<h2 id="sec-3">三、数值迭代与步长影响</h2>
+<p>把微分方程改写为显式欧拉迭代：</p>
+<p><code>V_c[n+1] = V_c[n] + (Δt/τ) · (V_in − V_c[n])</code></p>
+<p>记 <code>α = Δt/τ</code>，递推式变成 <code>V_c[n+1] = (1 − α) V_c[n] + α V_in</code>。从零初始状态走一步，数值解为 <code>α · V_in</code>，而解析解在 <code>t = Δt</code> 处为 <code>(1 − e^(−α)) · V_in</code>。两者的一阶泰勒展开都为 <code>α · V_in</code>，因此步长越小越接近；具体偏差可直接由 <code>α − (1 − e^(−α))</code> 估算。</p>
+<p>当 <code>0 &lt; α &lt; 1</code> 时迭代稳定，且 <code>α</code> 越小越接近解析指数；当 <code>α = 0.5</code> 时仍稳定但一步就跨过 50% 差值，曲线明显偏离解析解；当 <code>α = 0.1</code> 时一步为 10%，与解析值 9.52% 的差距已明显缩小。当 <code>α ≥ 2</code> 时，系数 <code>|1 − α| ≥ 1</code>，迭代会出现振荡甚至发散；当 <code>1 ≤ α &lt; 2</code> 时虽不发散，但会出现非物理的上下摆动。因此显式欧拉要求 <code>Δt</code> 远小于 <code>τ</code>，工程上常取 <code>Δt ≤ τ/10</code> 作为起点（示例待替换），再按精度要求缩小，或用后向欧拉等隐式格式换取更大步长的稳定性。</p>
+<p>这里只讨论由递推式直接推出的稳定性条件，不写未经实跑的数值误差数字；实际计算时可用上表解析值作参照逐点比较。</p>
+<h2 id="sec-4">四、与截止频率的一致性检查</h2>
+<p>对 <code>τ = 1 ms</code> 应用 <code>f_c = 1/(2πτ)</code>，得 <code>f_c ≈ 159.15 Hz</code>，与《RC 低通截止频率：推导与手算示例》中 1 kΩ + 1 µF、10 kΩ + 0.1 µF 的结果一致。这一步用于交叉验证时域与频域两套公式：若两者不符，通常是单位换算或 2π 因子遗漏。</p>
+<p>反过来，若已知目标上升时间希望估算截止频率，可先从 <code>t ≈ 5τ</code> 估出 τ，再用 <code>f_c = 1/(2πτ)</code> 换算；需要更精确的误差界限时，直接按解析式的比例求解，而不要用经验倍数替代。</p>
+<h2 id="sec-5">小结</h2>
+<p>一阶 RC 的时域响应由单一参数 <code>τ = RC</code> 决定，解析解、数值迭代与频域截止频率三者互相印证。手算用 1τ~5τ 比例表快速估时域，用显式欧拉做数值迭代时先检查 <code>Δt/τ</code> 是否满足稳定性条件，再用解析解核对结果。</p>
+          <div class="post-nav"><a href="../posts/rc-lowpass-cutoff.html">← 上一篇：RC 低通截止频率：推导与手算示例</a><a href="../posts/reading-viewing-notes.html">下一篇：读书与观影笔记怎么写：一套不含剧透的整理结构 →</a></div>
+          <a class="back-top" href="#top">返回顶部 ↑</a>
+        </div>
+        <aside class="toc" aria-label="文章目录"><div class="toc-title">目录</div><ol><li class=""><a href="#sec-1">一、解析解与时间常数</a></li><li class=""><a href="#sec-2">二、手算对照表</a></li><li class=""><a href="#sec-3">三、数值迭代与步长影响</a></li><li class=""><a href="#sec-4">四、与截止频率的一致性检查</a></li><li class=""><a href="#sec-5">小结</a></li></ol></aside>
+      </div>
+    </article>
+</main>
+<footer class="site-footer"><div class="wrap footer-inner">
+  <span>用纯静态文件搭建 · 无需服务器 · 支持 RSS · © 2026 lilingbo</span>
+  <div class="footer-links"><a href="../rss.xml">RSS</a><a href="../posts.html">全部文章</a><a href="../tools.html">工具索引</a><a href="../index.html">返回首页</a></div>
+</div></footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JavaScript 表单数值输入的边界检查：从 NaN 到单位换算 · lilingbo 的个人空间</title>
+<meta name="description" content="比较 Number 与 parseFloat 的空值行为，给出判空、判有限、判范围的校验顺序，并核对 SI 单位换算与浮点显示。">
+<link rel="canonical" href="https://lilingbo721.github.io/posts/js-form-number-validation.html">
+<meta property="og:site_name" content="lilingbo 的个人空间">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:type" content="article">
+<meta property="og:title" content="JavaScript 表单数值输入的边界检查：从 NaN 到单位换算 · lilingbo 的个人空间">
+<meta property="og:description" content="比较 Number 与 parseFloat 的空值行为，给出判空、判有限、判范围的校验顺序，并核对 SI 单位换算与浮点显示。">
+<meta property="og:url" content="https://lilingbo721.github.io/posts/js-form-number-validation.html">
+<script type="application/ld+json">
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "JavaScript 表单数值输入的边界检查：从 NaN 到单位换算",
+    "description": "比较 Number 与 parseFloat 的空值行为，给出判空、判有限、判范围的校验顺序，并核对 SI 单位换算与浮点显示。",
+    "datePublished": "2026-12-26",
+    "dateModified": "2026-12-26",
+    "author": {
+      "@type": "Person",
+      "name": "lilingbo"
+    },
+    "mainEntityOfPage": "https://lilingbo721.github.io/posts/js-form-number-validation.html",
+    "inLanguage": "zh-CN",
+    "articleSection": "编程语言",
+    "keywords": "JavaScript,输入校验,NaN"
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "首页",
+        "item": "https://lilingbo721.github.io/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "专业技术",
+        "item": "https://lilingbo721.github.io/posts.html?category=%E4%B8%93%E4%B8%9A%E6%8A%80%E6%9C%AF"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "JavaScript 表单数值输入的边界检查：从 NaN 到单位换算",
+        "item": "https://lilingbo721.github.io/posts/js-form-number-validation.html"
+      }
+    ]
+  }
+]
+</script>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="lilingbo 的个人空间" href="../rss.xml">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body id="top">
+<header class="site-header"><div class="wrap header-inner">
+  <a class="brand" href="../index.html"><span class="brand-mark"></span>lilingbo 的个人空间</a>
+  <nav class="nav" aria-label="主导航"><a href="../index.html">首页</a><a href="../posts.html" class="active" aria-current="page">文章</a><a href="../archive.html">归档</a><a href="../tools.html">工具</a><a href="../about.html">关于</a></nav>
+</div></header>
+<main class="wrap">
+    <article class="article">
+      <nav class="breadcrumb" aria-label="面包屑"><a href="../index.html">首页</a> / <a href="../posts.html?category=%E4%B8%93%E4%B8%9A%E6%8A%80%E6%9C%AF">专业技术</a> / <a href="../posts.html?category=%E4%B8%93%E4%B8%9A%E6%8A%80%E6%9C%AF&section=%E7%BC%96%E7%A8%8B%E8%AF%AD%E8%A8%80">编程语言</a> / <span>JavaScript 表单数值输入的边界检查：从 NaN 到单位换算</span></nav>
+      <h1>JavaScript 表单数值输入的边界检查：从 NaN 到单位换算</h1>
+      <div class="article-meta"><div class="meta"><time datetime="2026-12-26">2026-12-26</time><span class="cat">专业技术</span><span class="section-label">编程语言</span><span class="tag">JavaScript</span><span class="tag">输入校验</span><span class="tag">NaN</span></div></div>
+      <div class="article-layout">
+        <div class="prose"><h2 id="sec-1">一、Number 与 parseFloat 的差异</h2>
+<p>浏览器表单取到的值始终是字符串，转为数字的方式会直接影响边界行为。<code>Number(&quot;&quot;)</code> 返回 <code>0</code>，空输入框会被当成合法的零；<code>parseFloat(&quot;&quot;)</code> 返回 <code>NaN</code>，但 <code>parseFloat(&quot;10k&quot;)</code> 会静默截断为 <code>10</code>，把非法单位吞掉。两者都不能单独作为严格校验。</p>
+<p>对计算器类页面，更稳妥的做法是先用正则确认输入只含数字、小数点与可选的科学计数法，再调用 <code>Number()</code> 并用 <code>Number.isFinite()</code> 排除 <code>Infinity</code> 与 <code>NaN</code>。正则拦住非法字符，<code>Number.isFinite()</code> 拦住溢出与空值误判，二者职责不同。</p>
+<p>还需区分全局 <code>isNaN()</code> 与 <code>Number.isNaN()</code>：<code>isNaN(&quot;10k&quot;)</code> 会先把字符串转成数字失败而返回 <code>true</code>，而 <code>Number.isNaN()</code> 只判断值是否严格等于 <code>NaN</code>，不会做隐式转换。另外，<code>type=&quot;number&quot;</code> 的输入框在用户键入非法字符时，浏览器可能把 <code>input.value</code> 返回为空字符串，看起来与「未填写」一致；若需要区分这两种情况，应使用 <code>input.validity.badInput</code> 判断，再给出对应的中文提示。</p>
+<h2 id="sec-2">二、先判空、再判有限、最后判范围</h2>
+<p>校验顺序建议固定为：判空 → 判字符格式 → 判有限与范围。提示文案直接说明原因，避免把所有错误都归为「输入错误」。</p>
+<div class="code-block"><div class="code-bar"><span>js</span><button class="copy-btn" type="button" data-label="复制">复制</button></div><pre><code>function readPositive(raw) {
+  var s = String(raw).trim();
+  if (s === &#39;&#39;) return { ok: false, error: &#39;请输入大于 0 的数值&#39; };
+  if (!/^[+]?(\d+\.?\d*|\.\d+)([eE][+-]?\d+)?$/.test(s)) {
+    return { ok: false, error: &#39;输入含非法字符，请检查&#39; };
+  }
+  var v = Number(s);
+  if (!Number.isFinite(v)) return { ok: false, error: &#39;数值过大，无法计算&#39; };
+  if (v &lt;= 0) return { ok: false, error: &#39;请输入大于 0 的数值&#39; };
+  return { ok: true, value: v };
+}</code></pre></div>
+<div class="table-wrap"><table><thead><tr><th>输入</th><th>判定</th><th>提示文案</th></tr></thead><tbody><tr><td><code>&quot;&quot;</code></td><td>空值</td><td>请输入大于 0 的数值</td></tr><tr><td><code>&quot;0&quot;</code>、<code>&quot;-3&quot;</code></td><td>非正</td><td>请输入大于 0 的数值</td></tr><tr><td><code>&quot;10k&quot;</code>、<code>&quot;abc&quot;</code></td><td>非法字符</td><td>输入含非法字符，请检查</td></tr><tr><td><code>&quot;1e400&quot;</code></td><td>溢出</td><td>数值过大，无法计算</td></tr><tr><td><code>&quot;1e3&quot;</code></td><td>合法</td><td>通过，值为 1000</td></tr></tbody></table></div>
+<p>校验通过后，把结果集中写回一处输出元素，并清除上一次的错误态样式，避免界面残留旧结果。</p>
+<h2 id="sec-3">三、单位换算与浮点显示</h2>
+<p>以 RC 截止频率 <code>f_c = 1/(2πRC)</code> 为例，输入框单位取 kΩ 与 µF，计算前必须统一到 SI 基本单位：<code>R(Ω) = R(kΩ) × 10³</code>、<code>C(F) = C(µF) × 10⁻⁶</code>。</p>
+<ul><li>1 kΩ + 1 µF：<code>R·C = 10³ × 10⁻⁶ = 10⁻³ s</code>，<code>f_c = 1/(2π × 10⁻³) ≈ 159.15 Hz</code>。</li><li>10 kΩ + 0.1 µF：<code>R·C = 10⁴ × 10⁻⁷ = 10⁻³ s</code>，<code>f_c ≈ 159.15 Hz</code>。</li></ul>
+<p>二进制浮点无法精确表示所有十进制小数，例如 <code>0.1 + 0.2</code> 并不等于 <code>0.3</code>。显示时统一使用 <code>toFixed(2)</code> 等固定小数位，再按需要去掉末尾多余的 0；不要用 <code>===</code> 直接比较浮点计算值，比较时可用一个很小的容差。对超大或超小结果设定上限检查，避免输出 <code>Infinity</code> 或科学计数法混杂在中文提示里。</p>
+<p>换算顺序也值得固定：先校验输入、再统一到 SI 基本单位、最后套公式并格式化结果。若先套公式再换算单位，很容易在 kΩ/Ω 与 µF/F 之间漏掉一次 10³ 或 10⁻⁶。把单位写在表单标签里（例如「电阻 R (kΩ)」），并在结果说明中同时给出中间量（如 τ = RC），能让用户自行核对量级。</p>
+<h2 id="sec-4">四、可复现输入用例表</h2>
+<p>用下表核对 <code>readPositive</code> 与后续换算（示例待替换，用于页面自测）：</p>
+<div class="table-wrap"><table><thead><tr><th>用例</th><th>R (kΩ)</th><th>C (µF)</th><th>期望输出</th></tr></thead><tbody><tr><td>正常一</td><td>1</td><td>1</td><td>159.15 Hz</td></tr><tr><td>正常二</td><td>10</td><td>0.1</td><td>159.15 Hz</td></tr><tr><td>空值</td><td>空</td><td>1</td><td>请输入大于 0 的数值</td></tr><tr><td>零值</td><td>0</td><td>1</td><td>请输入大于 0 的数值</td></tr><tr><td>负数</td><td>-1</td><td>1</td><td>请输入大于 0 的数值</td></tr><tr><td>非数字</td><td>10k</td><td>1</td><td>输入含非法字符，请检查</td></tr><tr><td>超大值</td><td>1e400</td><td>1</td><td>数值过大，无法计算</td></tr></tbody></table></div>
+<p>示例中还有一个容易忽略的细节：负数应以 <code>-</code> 开头单独判为非正数，而不是落进「非法字符」分支，否则用户会收到与问题不符的提示。对 <code>type=&quot;number&quot;</code> 的输入，还要接受 <code>1e3</code> 这类合法科学计数法，同时拒绝 <code>10k</code>、<code>1,000</code> 与全角数字。</p>
+<p>站内<a href="../../tools/rc-filter.html">RC 截止频率计算器</a>、<a href="../../tools/voltage-divider.html">分压电阻计算器</a>与<a href="../../tools/led-resistor.html">LED 限流电阻计算器</a>采用上述校验顺序，可逐条输入核对；其中 LED 工具还额外检查「供电电压必须高于正向压降」这一物理约束，说明数值校验之外仍需保留电路前提检查。</p>
+<h2 id="sec-5">小结</h2>
+<p>表单数值校验的核心是把「空、非法字符、非有限、非正数」分开处理，再在计算前统一 SI 单位。输入侧先拦住 <code>parseFloat</code> 的静默截断与 <code>Number(&quot;&quot;)</code> 的空值转换，输出侧用固定小数位处理浮点显示，页面就不会出现 NaN 或误导性读数。</p>
+          <div class="post-nav"><a href="../posts/gpio-timer-basics.html">← 上一篇：GPIO 与定时器入门：从数据手册到寄存器配置</a><a href="../posts/rc-lowpass-cutoff.html">下一篇：RC 低通截止频率：推导与手算示例 →</a></div>
+          <a class="back-top" href="#top">返回顶部 ↑</a>
+        </div>
+        <aside class="toc" aria-label="文章目录"><div class="toc-title">目录</div><ol><li class=""><a href="#sec-1">一、Number 与 parseFloat 的差异</a></li><li class=""><a href="#sec-2">二、先判空、再判有限、最后判范围</a></li><li class=""><a href="#sec-3">三、单位换算与浮点显示</a></li><li class=""><a href="#sec-4">四、可复现输入用例表</a></li><li class=""><a href="#sec-5">小结</a></li></ol></aside>
+      </div>
+    </article>
+</main>
+<footer class="site-footer"><div class="wrap footer-inner">
+  <span>用纯静态文件搭建 · 无需服务器 · 支持 RSS · © 2026 lilingbo</span>
+  <div class="footer-links"><a href="../rss.xml">RSS</a><a href="../posts.html">全部文章</a><a href="../tools.html">工具索引</a><a href="../index.html">返回首页</a></div>
+</div></footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>

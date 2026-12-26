@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>电容标称读数计算器 · lilingbo 的个人空间</title>
+<meta name="description" content="按 IEC 60062 常见三位数字码与误差字母换算电容标称容值、pF/nF/µF 单位与允许范围，纯本地计算，不上传数据。">
+<link rel="canonical" href="https://lilingbo721.github.io/tools/capacitor-code.html">
+<meta property="og:site_name" content="lilingbo 的个人空间">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:type" content="website">
+<meta property="og:title" content="电容标称读数计算器 · lilingbo 的个人空间">
+<meta property="og:description" content="按 IEC 60062 常见三位数字码与误差字母换算电容标称容值、pF/nF/µF 单位与允许范围，纯本地计算，不上传数据。">
+<meta property="og:url" content="https://lilingbo721.github.io/tools/capacitor-code.html">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "首页",
+      "item": "https://lilingbo721.github.io/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "工具与计算",
+      "item": "https://lilingbo721.github.io/tools.html"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "电容标称读数",
+      "item": "https://lilingbo721.github.io/tools/capacitor-code.html"
+    }
+  ]
+}
+</script>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="lilingbo 的个人空间" href="../rss.xml">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body id="top">
+<header class="site-header"><div class="wrap header-inner">
+  <a class="brand" href="../index.html"><span class="brand-mark"></span>lilingbo 的个人空间</a>
+  <nav class="nav" aria-label="主导航"><a href="../index.html">首页</a><a href="../posts.html">文章</a><a href="../archive.html">归档</a><a href="../tools.html" class="active" aria-current="page">工具</a><a href="../about.html">关于</a></nav>
+</div></header>
+<main class="wrap">
+  <div class="page-head"><h1>电容标称读数计算器</h1><p>三位数字码与误差字母｜按 IEC 60062 常见标法，单位 pF</p></div>
+  <div class="tool-panel">
+    <div class="tool-box" id="capacitor-code-app">
+      <div class="field-row">
+        <label class="field">三位数字码（如 104、473）<input id="cap-code" type="text" inputmode="numeric" maxlength="3" value="104" placeholder="104"></label>
+        <label class="field">误差字母<select id="cap-tol">
+          <option value="F">F（±1%）</option>
+          <option value="G">G（±2%）</option>
+          <option value="J" selected>J（±5%）</option>
+          <option value="K">K（±10%）</option>
+          <option value="M">M（±20%）</option>
+          <option value="N">N（±30%）</option>
+        </select></label>
+      </div>
+      <div class="result" id="cap-out">—</div>
+      <p class="color-list" id="cap-detail"></p>
+    </div>
+  </div>
+  <section class="section">
+    <div class="section-head"><h2>公式与单位说明</h2></div>
+    <p class="formula-box">C(pF) = (D1×10 + D2) × 10<sup>D3</sup>　｜　D3 = 9 时按 ×0.1</p>
+    <p>前两位为有效数字，第三位为 10 的幂次，基本单位为 pF（10⁻¹² F）；换算关系为 <code>1000 pF = 1 nF</code>、<code>1000 nF = 1 µF</code>。误差字母按 IEC 60062 常见标法：F ±1%、G ±2%、J ±5%、K ±10%、M ±20%、N ±30%。部分器件还使用字母或颜色表示耐压与介质，本工具仅解读容值与误差，未覆盖耐压字段。</p>
+  </section>
+  <section class="section">
+    <div class="section-head"><h2>手算用例</h2></div>
+    <ul class="cases">
+      <li><strong>104 / J</strong>：有效数字 10，倍率 10⁴ → <code>10 × 10⁴ = 100000 pF = 100 nF (0.1 µF) ±5%</code>，允许范围 95 ~ 105 nF。</li>
+      <li><strong>473 / K</strong>：有效数字 47，倍率 10³ → <code>47 × 10³ = 47000 pF = 47 nF ±10%</code>，允许范围 42.3 ~ 51.7 nF。</li>
+    </ul>
+  </section>
+  <section class="section">
+    <div class="section-head"><h2>非法输入提示</h2></div>
+    <p>空值提示「请输入大于 0 的数值」；不足 3 位、含字母或符号提示「输入含非法字符，请检查：请输入 3 位数字码」；未选标准误差字母提示「请选择标准误差字母」；结果溢出提示「数值过大，无法计算」。贴片电容还需结合器件资料确认标法，避免把耐压码当作容值码。</p>
+  </section>
+</main>
+<footer class="site-footer"><div class="wrap footer-inner">
+  <span>纯静态小工具 · 本地计算，不上传任何数据</span>
+  <div class="footer-links"><a href="../tools.html">工具索引</a><a href="ohm-law.html">欧姆定律与功率</a><a href="resistor.html">电阻色环计算器</a><a href="../index.html">返回首页</a></div>
+</div></footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://lilingbo721.github.io/sitemap.xml

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LED 限流电阻计算器 · lilingbo 的个人空间</title>
+<meta name="description" content="由供电电压、LED 正向压降与目标电流计算串联限流电阻及耗散功率，附手算示例，纯本地计算，不上传数据。">
+<link rel="canonical" href="https://lilingbo721.github.io/tools/led-resistor.html">
+<meta property="og:site_name" content="lilingbo 的个人空间">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:type" content="website">
+<meta property="og:title" content="LED 限流电阻计算器 · lilingbo 的个人空间">
+<meta property="og:description" content="由供电电压、LED 正向压降与目标电流计算串联限流电阻及耗散功率，附手算示例，纯本地计算，不上传数据。">
+<meta property="og:url" content="https://lilingbo721.github.io/tools/led-resistor.html">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "首页",
+      "item": "https://lilingbo721.github.io/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "工具与计算",
+      "item": "https://lilingbo721.github.io/tools.html"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "LED 限流电阻",
+      "item": "https://lilingbo721.github.io/tools/led-resistor.html"
+    }
+  ]
+}
+</script>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="lilingbo 的个人空间" href="../rss.xml">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body id="top">
+<header class="site-header"><div class="wrap header-inner">
+  <a class="brand" href="../index.html"><span class="brand-mark"></span>lilingbo 的个人空间</a>
+  <nav class="nav" aria-label="主导航"><a href="../index.html">首页</a><a href="../posts.html">文章</a><a href="../archive.html">归档</a><a href="../tools.html" class="active" aria-current="page">工具</a><a href="../about.html">关于</a></nav>
+</div></header>
+<main class="wrap">
+  <div class="page-head"><h1>LED 限流电阻计算器</h1><p>串联限流｜R = (V<sub>s</sub> − V<sub>f</sub>) / I</p></div>
+  <div class="tool-panel">
+    <div class="tool-box" id="led-resistor-app">
+      <div class="field-row">
+        <label class="field">供电电压 V<sub>s</sub> (V)<input id="led-vs" type="number" step="any" value="5"></label>
+        <label class="field">LED 正向压降 V<sub>f</sub> (V)<input id="led-vf" type="number" step="any" value="2"></label>
+        <label class="field">目标电流 I (mA)<input id="led-i" type="number" step="any" value="10"></label>
+      </div>
+      <div class="result" id="led-out">—</div>
+      <p class="color-list" id="led-detail"></p>
+    </div>
+  </div>
+  <section class="section">
+    <div class="section-head"><h2>公式与单位说明</h2></div>
+    <p class="formula-box">R = (V<sub>s</sub> − V<sub>f</sub>) / I　｜　P<sub>R</sub> = (V<sub>s</sub> − V<sub>f</sub>) × I</p>
+    <p>V<sub>s</sub> 为供电电压，V<sub>f</sub> 为 LED 在该电流下的正向压降，I 为目标电流（mA，换算为 A 后代入）。电阻耗散功率 P<sub>R</sub> 单位为 mW。必须满足 V<sub>s</sub> &gt; V<sub>f</sub>，否则电阻无法起到限流作用。V<sub>f</sub> 随器件与电流变化，实际选型请查所用 LED 数据手册并留足功率余量。</p>
+  </section>
+  <section class="section">
+    <div class="section-head"><h2>手算用例</h2></div>
+    <ul class="cases">
+      <li><strong>5 V / 2 V / 10 mA</strong>：压降 <code>5 − 2 = 3 V</code> → <code>R = 3 / 0.01 = 300 Ω</code>，<code>P<sub>R</sub> = 3 × 10 = 30 mW</code>。</li>
+      <li><strong>12 V / 2 V / 20 mA</strong>：压降 <code>12 − 2 = 10 V</code> → <code>R = 10 / 0.02 = 500 Ω</code>，<code>P<sub>R</sub> = 10 × 20 = 200 mW</code>。</li>
+    </ul>
+  </section>
+  <section class="section">
+    <div class="section-head"><h2>非法输入提示</h2></div>
+    <p>空值、0 与负数提示「请输入大于 0 的数值」；含非法字符提示「输入含非法字符，请检查」；超出可计算范围提示「数值过大，无法计算」；V<sub>s</sub> ≤ V<sub>f</sub> 时提示「供电电压必须高于 LED 正向压降」。</p>
+  </section>
+</main>
+<footer class="site-footer"><div class="wrap footer-inner">
+  <span>纯静态小工具 · 本地计算，不上传任何数据</span>
+  <div class="footer-links"><a href="../tools.html">工具索引</a><a href="voltage-divider.html">分压电阻计算器</a><a href="ohm-law.html">欧姆定律与功率</a><a href="../index.html">返回首页</a></div>
+</div></footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>
