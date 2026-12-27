@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 420" width="900" height="420" role="img" aria-label="时间胶囊、氚管与双盲原则的设定示意图">
+  <rect width="900" height="420" fill="#fafaf8"/>
+  <rect x="0.5" y="0.5" width="899" height="419" fill="none" stroke="#d8dcd6"/>
+  <rect x="0" y="0" width="900" height="48" fill="#176459"/>
+  <text x="28" y="30" fill="#ffffff" font-family="system-ui,'Microsoft YaHei',sans-serif" font-size="15" font-weight="600">时间胶囊 · 把一封信送到二十年后</text>
+  <text x="872" y="30" text-anchor="end" fill="#cde5df" font-family="ui-monospace,Consolas,monospace" font-size="11">TIME CAPSULE · 21 YEARS</text>
+
+  <!-- capsule cross-section -->
+  <rect x="28" y="72" width="300" height="242" rx="6" fill="#ffffff" stroke="#d8dcd6"/>
+  <text x="46" y="98" fill="#176459" font-family="system-ui,'Microsoft YaHei',sans-serif" font-size="12" font-weight="600">胶囊剖面</text>
+  <rect x="70" y="128" width="216" height="96" rx="38" fill="#eef2f0" stroke="#176459" stroke-width="1.5"/>
+  <line x1="108" y1="128" x2="108" y2="224" stroke="#176459"/>
+  <line x1="248" y1="128" x2="248" y2="224" stroke="#176459"/>
+  <circle cx="90" cy="140" r="2.5" fill="#176459"/>
+  <circle cx="90" cy="176" r="2.5" fill="#176459"/>
+  <circle cx="90" cy="212" r="2.5" fill="#176459"/>
+  <circle cx="266" cy="140" r="2.5" fill="#176459"/>
+  <circle cx="266" cy="176" r="2.5" fill="#176459"/>
+  <circle cx="266" cy="212" r="2.5" fill="#176459"/>
+  <rect x="132" y="150" width="52" height="52" fill="#ffffff" stroke="#66726e"/>
+  <line x1="140" y1="162" x2="176" y2="162" stroke="#66726e" stroke-width="1"/>
+  <line x1="140" y1="174" x2="176" y2="174" stroke="#66726e" stroke-width="1"/>
+  <line x1="140" y1="186" x2="168" y2="186" stroke="#66726e" stroke-width="1"/>
+  <circle cx="216" cy="176" r="14" fill="#8a5a22" opacity="0.18" stroke="#8a5a22"/>
+  <circle cx="216" cy="176" r="5" fill="#8a5a22"/>
+  <text x="178" y="254" text-anchor="middle" fill="#66726e" font-family="system-ui,'Microsoft YaHei',sans-serif" font-size="10.5">八只螺栓 · 橡胶密封圈 · 信纸 · 氚管 · 小相框</text>
+  <text x="46" y="294" fill="#66726e" font-family="system-ui,'Microsoft YaHei',sans-serif" font-size="11">不锈钢圆筒，埋在土里等二十年</text>
+
+  <!-- tritium decay -->
+  <rect x="344" y="72" width="240" height="242" rx="6" fill="#ffffff" stroke="#d8dcd6"/>
+  <text x="362" y="98" fill="#176459" font-family="system-ui,'Microsoft YaHei',sans-serif" font-size="12" font-weight="600">氚管计时</text>
+  <line x1="366" y1="170" x2="562" y2="170" stroke="#d8dcd6" stroke-width="1"/>
+  <path d="M366 170 C410 170 426 148 464 152 C500 156 520 170 562 170" fill="none" stroke="#8a5a22" stroke-width="1.8"/>
+  <circle cx="366" cy="170" r="7" fill="#8a5a22" opacity="0.85"/>
+  <circle cx="464" cy="152" r="5" fill="#8a5a22" opacity="0.45"/>
+  <circle cx="562" cy="170" r="4" fill="#8a5a22" opacity="0.16"/>
+  <text x="366" y="204" fill="#66726e" font-family="ui-monospace,Consolas,monospace" font-size="10">2019</text>
+  <text x="464" y="204" text-anchor="middle" fill="#66726e" font-family="ui-monospace,Consolas,monospace" font-size="10">半衰期</text>
+  <text x="562" y="204" text-anchor="end" fill="#66726e" font-family="ui-monospace,Consolas,monospace" font-size="10">2040</text>
+  <text x="362" y="246" fill="#66726e" font-family="system-ui,'Microsoft YaHei',sans-serif" font-size="11">不用电的计时器，</text>
+  <text x="362" y="268" fill="#66726e" font-family="system-ui,'Microsoft YaHei',sans-serif" font-size="11">亮度一年一年暗下去。</text>
+  <text x="362" y="294" fill="#66726e" font-family="system-ui,'Microsoft YaHei',sans-serif" font-size="11">挖出来时看它还亮不亮。</text>
+
+  <!-- double blind -->
+  <rect x="600" y="72" width="272" height="242" rx="6" fill="#ffffff" stroke="#d8dcd6"/>
+  <text x="618" y="98" fill="#176459" font-family="system-ui,'Microsoft YaHei',sans-serif" font-size="12" font-weight="600">双盲原则</text>
+  <rect x="618" y="126" width="104" height="96" rx="5" fill="#e8f1ee" stroke="#c6d9d3"/>
+  <text x="670" y="156" text-anchor="middle" fill="#176459" font-family="system-ui,'Microsoft YaHei',sans-serif" font-size="12" font-weight="600">人 A</text>
+  <text x="670" y="182" text-anchor="middle" fill="#1f2a27" font-family="system-ui,'Microsoft YaHei',sans-serif" font-size="11">知道埋在哪儿</text>
+  <text x="670" y="202" text-anchor="middle" fill="#66726e" font-family="system-ui,'Microsoft YaHei',sans-serif" font-size="10.5">不知道装了什么</text>
+  <rect x="750" y="126" width="104" height="96" rx="5" fill="#f6efe4" stroke="#e2d3bc"/>
+  <text x="802" y="156" text-anchor="middle" fill="#8a5a22" font-family="system-ui,'Microsoft YaHei',sans-serif" font-size="12" font-weight="600">人 B</text>
+  <text x="802" y="182" text-anchor="middle" fill="#1f2a27" font-family="system-ui,'Microsoft YaHei',sans-serif" font-size="11">知道装了什么</text>
+  <text x="802" y="202" text-anchor="middle" fill="#66726e" font-family="system-ui,'Microsoft YaHei',sans-serif" font-size="10.5">不知道埋在哪儿</text>
+  <line x1="724" y1="174" x2="748" y2="174" stroke="#66726e" stroke-dasharray="3 3"/>
+  <text x="736" y="248" text-anchor="middle" fill="#66726e" font-family="system-ui,'Microsoft YaHei',sans-serif" font-size="11">谁也别把两件事凑齐</text>
+  <text x="618" y="294" fill="#66726e" font-family="system-ui,'Microsoft YaHei',sans-serif" font-size="11">为了骗过时间，先骗过彼此的知情权。</text>
+
+  <rect x="28" y="332" width="844" height="56" rx="6" fill="#e8f1ee" stroke="#c6d9d3"/>
+  <text x="46" y="355" fill="#176459" font-family="system-ui,'Microsoft YaHei',sans-serif" font-size="11.5" font-weight="600">发件方必须知道快件位置的确定信息 · 目的性与携带信息 · 埋下去，挖出来，再埋，再失败</text>
+  <text x="46" y="376" fill="#66726e" font-family="system-ui,'Microsoft YaHei',sans-serif" font-size="11">图 2 · 设定示意：把「送到二十年后」拆成可推演、可试错的几步</text>
+</svg>
