@@ -1,10 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://lilingbo721.github.io/</loc><lastmod>2026-12-26</lastmod></url>
-  <url><loc>https://lilingbo721.github.io/posts.html</loc><lastmod>2026-12-26</lastmod></url>
-  <url><loc>https://lilingbo721.github.io/archive.html</loc><lastmod>2026-12-26</lastmod></url>
-  <url><loc>https://lilingbo721.github.io/tools.html</loc><lastmod>2026-12-26</lastmod></url>
-  <url><loc>https://lilingbo721.github.io/about.html</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://lilingbo721.github.io/</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://lilingbo721.github.io/posts.html</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://lilingbo721.github.io/archive.html</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://lilingbo721.github.io/tools.html</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://lilingbo721.github.io/about.html</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://lilingbo721.github.io/posts/we-live-in-nanjing.html</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://lilingbo721.github.io/posts/resistor-color-code.html</loc><lastmod>2026-12-26</lastmod></url>
   <url><loc>https://lilingbo721.github.io/posts/reading-viewing-notes.html</loc><lastmod>2026-12-26</lastmod></url>
   <url><loc>https://lilingbo721.github.io/posts/rc-step-response.html</loc><lastmod>2026-12-26</lastmod></url>
@@ -12,10 +13,10 @@
   <url><loc>https://lilingbo721.github.io/posts/js-form-number-validation.html</loc><lastmod>2026-12-26</lastmod></url>
   <url><loc>https://lilingbo721.github.io/posts/gpio-timer-basics.html</loc><lastmod>2026-12-26</lastmod></url>
   <url><loc>https://lilingbo721.github.io/posts/ai-agent-colleague-notes.html</loc><lastmod>2026-12-26</lastmod></url>
-  <url><loc>https://lilingbo721.github.io/tools/resistor.html</loc><lastmod>2026-12-26</lastmod></url>
-  <url><loc>https://lilingbo721.github.io/tools/rc-filter.html</loc><lastmod>2026-12-26</lastmod></url>
-  <url><loc>https://lilingbo721.github.io/tools/voltage-divider.html</loc><lastmod>2026-12-26</lastmod></url>
-  <url><loc>https://lilingbo721.github.io/tools/led-resistor.html</loc><lastmod>2026-12-26</lastmod></url>
-  <url><loc>https://lilingbo721.github.io/tools/ohm-law.html</loc><lastmod>2026-12-26</lastmod></url>
-  <url><loc>https://lilingbo721.github.io/tools/capacitor-code.html</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://lilingbo721.github.io/tools/resistor.html</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://lilingbo721.github.io/tools/rc-filter.html</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://lilingbo721.github.io/tools/voltage-divider.html</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://lilingbo721.github.io/tools/led-resistor.html</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://lilingbo721.github.io/tools/ohm-law.html</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://lilingbo721.github.io/tools/capacitor-code.html</loc><lastmod>2026-12-27</lastmod></url>
 </urlset>

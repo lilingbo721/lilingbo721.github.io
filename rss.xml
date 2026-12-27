@@ -2,7 +2,16 @@
 <rss version="2.0"><channel>
   <title>lilingbo 的个人空间</title><link>https://lilingbo721.github.io/</link>
   <description>技术笔记、业余观察与顺手做的小工具</description><language>zh-CN</language>
-  <lastBuildDate>Sat, 26 Dec 2026 00:00:00 GMT</lastBuildDate>
+  <lastBuildDate>Sun, 27 Dec 2026 00:00:00 GMT</lastBuildDate>
+    <item>
+      <title>读《我们生活在南京》：两个南京，一条 14.255 MHz</title>
+      <link>https://lilingbo721.github.io/posts/we-live-in-nanjing.html</link>
+      <guid isPermaLink="true">https://lilingbo721.github.io/posts/we-live-in-nanjing.html</guid>
+      <pubDate>Sun, 27 Dec 2026 00:00:00 GMT</pubDate>
+      <category>业余爱好</category>
+      <category>读书与观影</category>
+      <description>天瑞说符把跨时间通联写成了一道可以推演的工程题，也在废墟与烟火之间，留下关于等待、名字与挂念的温柔答案。</description>
+    </item>
     <item>
       <title>电阻色环识读：五环读数与误差速查</title>
       <link>https://lilingbo721.github.io/posts/resistor-color-code.html</link>

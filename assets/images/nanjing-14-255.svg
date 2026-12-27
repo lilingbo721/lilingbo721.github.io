@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 400" width="900" height="400" role="img" aria-label="2019 年与 2040 年两个南京通过 14.255 MHz 短波相连的时间轴示意">
+  <rect width="900" height="400" fill="#fafaf8"/>
+  <rect x="0.5" y="0.5" width="899" height="399" fill="none" stroke="#d8dcd6"/>
+  <rect x="0" y="0" width="900" height="48" fill="#176459"/>
+  <text x="28" y="30" fill="#ffffff" font-family="system-ui,'Microsoft YaHei',sans-serif" font-size="15" font-weight="600">两个南京，同一条频率</text>
+  <text x="872" y="30" text-anchor="end" fill="#cde5df" font-family="ui-monospace,Consolas,monospace" font-size="12">14.255 MHz · 21 YEARS</text>
+
+  <!-- left panel 2019 -->
+  <rect x="28" y="76" width="330" height="248" rx="6" fill="#ffffff" stroke="#d8dcd6"/>
+  <rect x="28" y="76" width="330" height="40" rx="6" fill="#e8f1ee"/>
+  <text x="46" y="102" fill="#176459" font-family="ui-monospace,Consolas,monospace" font-size="16" font-weight="600">2019</text>
+  <text x="342" y="101" text-anchor="end" fill="#66726e" font-family="system-ui,'Microsoft YaHei',sans-serif" font-size="11">晚自习之后 · 11:30 PM</text>
+  <g font-family="system-ui,'Microsoft YaHei',sans-serif" font-size="12.5" fill="#1f2a27">
+    <text x="46" y="148">梅花山庄 11 栋 804</text>
+    <text x="46" y="176">书架上落灰的 ICOM725</text>
+    <text x="46" y="204">数学卷子、电饭煲里的夜宵</text>
+    <text x="46" y="232">妈妈管它叫「收音机」</text>
+    <text x="46" y="260">「CQ CQ CQ，这里是 BG4MXH」</text>
+  </g>
+  <rect x="46" y="280" width="294" height="28" rx="4" fill="#f2f5f3" stroke="#d8dcd6"/>
+  <text x="60" y="299" fill="#66726e" font-family="system-ui,'Microsoft YaHei',sans-serif" font-size="11">灯火通明、车水马龙的南京</text>
+
+  <!-- right panel 2040 -->
+  <rect x="542" y="76" width="330" height="248" rx="6" fill="#ffffff" stroke="#d8dcd6"/>
+  <rect x="542" y="76" width="330" height="40" rx="6" fill="#f6efe4"/>
+  <text x="560" y="102" fill="#8a5a22" font-family="ui-monospace,Consolas,monospace" font-size="16" font-weight="600">2040</text>
+  <text x="856" y="101" text-anchor="end" fill="#8a5a22" font-family="system-ui,'Microsoft YaHei',sans-serif" font-size="11">双月升起之前</text>
+  <g font-family="system-ui,'Microsoft YaHei',sans-serif" font-size="12.5" fill="#1f2a27">
+    <text x="560" y="148">梅花山庄 11 栋 804</text>
+    <text x="560" y="176">同一台电台，比自己年纪还大</text>
+    <text x="560" y="204">蒲公英粥、劈好的柴、腌好的鱼</text>
+    <text x="560" y="232">沙发上不动的爸妈、703 的黄大爷</text>
+    <text x="560" y="260">「活人？有人吗？有人在吗？」</text>
+  </g>
+  <rect x="560" y="280" width="294" height="28" rx="4" fill="#f6efe4" stroke="#e2d3bc"/>
+  <text x="574" y="299" fill="#8a5a22" font-family="system-ui,'Microsoft YaHei',sans-serif" font-size="11">海水与丛林里的南京</text>
+
+  <!-- wave link -->
+  <path d="M366 200 C410 160 430 240 470 200 C490 180 500 220 536 200" fill="none" stroke="#176459" stroke-width="2"/>
+  <circle cx="450" cy="200" r="36" fill="#e8f1ee" stroke="#176459"/>
+  <text x="450" y="196" text-anchor="middle" fill="#176459" font-family="ui-monospace,Consolas,monospace" font-size="11" font-weight="600">14.255</text>
+  <text x="450" y="212" text-anchor="middle" fill="#176459" font-family="ui-monospace,Consolas,monospace" font-size="10">MHz</text>
+  <text x="450" y="264" text-anchor="middle" fill="#66726e" font-family="system-ui,'Microsoft YaHei',sans-serif" font-size="11">电离层反射</text>
+  <text x="450" y="282" text-anchor="middle" fill="#66726e" font-family="system-ui,'Microsoft YaHei',sans-serif" font-size="11">21 年</text>
+
+  <text x="28" y="368" fill="#66726e" font-family="system-ui,'Microsoft YaHei',sans-serif" font-size="11">图 1 · 设定示意：一台老电台，把同一座城的两个年代接在了一起</text>
+</svg>
